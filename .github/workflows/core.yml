@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 6ad748c42e83e2404fd775c9ac4f05b19c22fdc2
+          ref: f1fc9875308443d224f2bcc4488eff344b8af9d1
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -26,10 +26,32 @@ jobs:
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
           pip install playwright==1.58.0 pillow python-pptx reportlab python-docx openpyxl
           python -m playwright install ffmpeg
+      - uses: actions/checkout@v4
+        with:
+          repository: codvvex01/kgrv-ai-test
+          ref: af551bb1182aa683be94fa77065d10a697f5f19c
+          path: legacy3
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: codvvex01/kgrv-ai-test
+          ref: acc1a07c80f0f398ac58f96091183d1d2e0d9234
+          path: legacy2
+          persist-credentials: false
       - run: |
-          python -u engine/optics.py
+          fail=0
+          for v in legacy2 legacy3; do
+            timeout 75 python -u tests/upgrade.py "$v" "$RUNNER_TEMP/kgrv-ai-test" || fail=1
+          done
+          for script in core; do
+            if test -f tests/$script.py; then
+              echo "===== $script"
+              timeout 110 python -u tests/$script.py || fail=1
+            fi
+          done
+          exit "$fail"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: experiment
+          name: core-reports
           path: out
