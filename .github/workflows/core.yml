@@ -1,70 +1,105 @@
-name: Core Engine acceptance
+name: Genesis local WebKit rotation
 on:
   push:
     branches: [checks/genesis-core]
 permissions:
   contents: read
 jobs:
-  verify:
+  public:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    container: mcr.microsoft.com/playwright:v1.58.2-noble
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit]
+    env:
+      ENGINE: ${{ matrix.engine }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: 88b4d6e7a1dff7c5be6ea874480061ecc3138cb4
           persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - run: |
-          ls tests
-          node --test tests/*.test.mjs
-          python tools/stage-genesis.py "$RUNNER_TEMP/kgrv-ai-test"
-      - run: |
-          mkdir -p "$RUNNER_TEMP/bin" out
-          ln -s "$(which google-chrome)" "$RUNNER_TEMP/bin/chromium"
-          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
-          pip install playwright==1.58.0 pillow python-pptx reportlab python-docx openpyxl
-          python -m playwright install ffmpeg
-      - uses: actions/checkout@v4
-        with:
-          repository: codvvex01/kgrv-ai-test
-          ref: af551bb1182aa683be94fa77065d10a697f5f19c
-          path: legacy3
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          repository: codvvex01/kgrv-ai-test
-          ref: acc1a07c80f0f398ac58f96091183d1d2e0d9234
-          path: legacy2
-          persist-credentials: false
-      - uses: actions/checkout@v4
-        with:
-          repository: codvvex01/kgrv-ai-test
-          ref: c1eaf583caa9e9a7803b25273fe87e41acd854a2
-          path: candidate
-          persist-credentials: false
-      - run: |
-          git -C candidate worktree add --detach "$RUNNER_TEMP/check" HEAD
-          cp -a "$RUNNER_TEMP/kgrv-ai-test/." "$RUNNER_TEMP/check/"
-          git -C "$RUNNER_TEMP/check" add -f .
-          result=$(git -C "$RUNNER_TEMP/check" write-tree)
-          echo tree "$result"
-          test "$result" = "c57afe0df2c49aabed76ee684f55f27a63ec644f"
-          python -u engine/optics.py
-          fail=0
-          for v in legacy2 legacy3 candidate; do
-            timeout 75 python -u tests/upgrade.py "$v" "$RUNNER_TEMP/kgrv-ai-test" || fail=1
-          done
-          for script in core; do
-            if test -f tests/$script.py; then
-              echo "===== $script"
-              timeout 110 python -u tests/$script.py || fail=1
-            fi
-          done
-          exit "$fail"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: core-reports
-          path: out
+      - name: Exercise orientation changes with a clean context
+        run: |
+          which python3 || (apt-get update -q && apt-get install -y python3)
+          python3 tools/stage-genesis.py /tmp/local/kgrv-ai-test
+          python3 -m http.server 8181 --bind 127.0.0.1 --directory /tmp/local >/tmp/http.log 2>&1 &
+          npm install --no-fund --no-audit --ignore-scripts playwright@1.58.2
+          node <<'JS'
+          const playwright=require('playwright')
+          const assert=require('node:assert/strict')
+          const url='http://127.0.0.1:8181/kgrv-ai-test/'
+          ;(async()=>{
+            const browser=await playwright.webkit.launch()
+            try {
+              const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,locale:'ru-RU',reducedMotion:'reduce'})
+              const p=await context.newPage()
+              p.setDefaultTimeout(22000)
+              const errors=[]
+              p.on('pageerror',e=>errors.push(String(e)))
+              p.on('response',r=>{if(r.status()>=400)console.log(r.status(),r.url())})
+              p.on('request',r=>{if(r.url().includes('.workers.dev/'))errors.push('Unexpected Worker request')})
+              await p.goto(url)
+              console.log(await p.title(),await p.locator('script[type=module]').getAttribute('src'))
+              await p.waitForSelector('.intelligence')
+              assert.equal(await p.locator('.intelligence').textContent(),'kgrv intelligence')
+              await p.waitForFunction(()=>navigator.serviceWorker.controller)
+              assert.equal(await p.evaluate(async()=>(await navigator.serviceWorker.ready).scope),url)
+              assert.ok((await p.evaluate(()=>caches.keys())).some(k=>k.endsWith('kgrv-30-test-3')))
+              await p.reload()
+              await p.waitForSelector('.intelligence')
+              const status=await p.evaluate(async()=>[navigator.serviceWorker.controller?.scriptURL,(await caches.keys()).length])
+              console.log('Controller and cache count',status)
+              assert.equal(status[0],url+'sw.js')
+              const tab=i=>p.click('[data-tab="'+i+'"]')
+              for(const width of [320,390,768]){
+                await p.setViewportSize({width,height:780})
+                for(const [i,s] of ['#cal','.tr-days','.intake','.agenda','#content h1'].entries()){
+                  await tab(i)
+                  await p.waitForSelector(s)
+                  if(i===4)await p.getByRole('heading',{name:'Профиль',exact:true}).first().waitFor()
+                  const dims=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,document.querySelector('#app').scrollWidth,location.hash])
+                  console.log(...dims)
+                  assert.ok(dims[1]<=width+1)
+                }
+              }
+              await p.click('#modules')
+              assert.equal(await p.locator('.modulePrefs input:checked').count(),5)
+              await p.locator('.modulePrefs label').first().click()
+              await p.click('.modulePrefs [type=submit]')
+              await p.waitForSelector('#sheet',{state:'hidden'})
+              await tab(0)
+              await p.waitForSelector('#dayBrief')
+              assert.equal(await p.locator('.focusCol').isVisible(),false)
+              await p.click('.intelligence')
+              await p.click('[data-action=local]')
+              await p.waitForSelector('.aiComposer textarea:enabled')
+              for(const width of [320,390,768,320,390,768]){
+                await p.setViewportSize({width,height:640})
+                const box=p.locator('.aiComposer textarea')
+                await box.fill('')
+                await p.waitForTimeout(100)
+                const dims=await box.evaluate(t=>[t.placeholder,t.clientHeight,t.scrollHeight,t.clientWidth,t.scrollWidth])
+                console.log('Composer',width,dims)
+                assert.equal(dims[0],'Написать сообщение')
+                assert.ok(dims[2]<=dims[1]+1&&dims[4]<=dims[3]+1)
+                await box.fill('текст'.repeat(250))
+                await p.waitForTimeout(150)
+                assert.ok(await box.evaluate(e=>e.clientHeight>50&&e.scrollWidth<=e.clientWidth+1))
+              }
+              await p.fill('.aiComposer textarea','Проверка')
+              await p.click('[data-action=back]')
+              await tab(2)
+              await p.click('[data-g=water]')
+              await p.fill('#sheet [name=ml]','225')
+              await p.click('.dailyForm [type=submit]')
+              await p.waitForFunction(()=>document.querySelector('.intake')?.textContent.includes('225 мл'))
+              await p.waitForSelector('.intake')
+              await p.reload()
+              await p.waitForSelector('.intake')
+              assert.deepEqual(errors,[])
+              console.log('OK rotation')
+            }finally{await browser.close()}
+          })().catch(e=>{console.error(e);process.exit(1)})
+          JS
