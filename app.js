@@ -17,6 +17,17 @@ if(viewport){
  let frame=0,inset=0
  function measure(){
   frame=0
+  const top=viewport.scale===1?viewport.offsetTop:0
+  const root=document.documentElement
+  const h=viewport.scale===1?viewport.height:window.innerHeight
+  const open=document.querySelector('#sheet[open],#confirm[open]')
+  if(open){
+   root.style.setProperty('--sheet-height',h+'px')
+   for(const el of document.querySelectorAll('#sheet[open],#confirm[open]')){
+    el.style.top=top+'px'
+    el.style.bottom=Math.max(0,document.documentElement.clientHeight-top-h)+'px'
+   }
+  }
   const editing=document.activeElement?.matches('input,textarea,[contenteditable=true]')
   const gap=editing && viewport.scale===1?document.documentElement.clientHeight-viewport.height-viewport.offsetTop:0
   const next=gap>100?Math.round(gap):0
@@ -29,6 +40,7 @@ if(viewport){
  viewport.addEventListener('resize',queue)
  viewport.addEventListener('scroll',()=>{if(inset)queue()})
  document.addEventListener('focusin',queue)
+ for(const el of document.querySelectorAll('#sheet,#confirm'))new MutationObserver(queue).observe(el,{attributes:true,attributeFilter:['open']})
  document.addEventListener('focusout',queue)
 }
 // Refresh only a visible home screen after local midnight or timezone changes.

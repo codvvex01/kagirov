@@ -1,4 +1,4 @@
-import {data,form,change,toggle} from './daily.js'
+import {data,form,change,toggle as cardSwitch} from './daily.js'
 import {closeSheet} from './core.js'
 import {supportsVibration,updateVolume} from './signals.js'
 import {state,save,saveMedia,id,media,esc,icon,sheet,toast,go} from './core.js'
@@ -53,7 +53,7 @@ export function profile(host){
  $('#edit').onclick=()=>{
   const d=sheet(`<h2>Мой профиль</h2><form class="stack"><label>Имя<input value="${esc(p.name)}"></label><button class="btn primary">Сохранить</button><button type="button" class="btn" id="change">Выбрать фото</button>${p.avatar?'<button type="button" id="remove" class="btn danger">Удалить фото</button>':''}</form>`)
   d.querySelector('form').onsubmit=async e=>{e.preventDefault();p.name=d.querySelector('input').value.trim();await save();go(4)}
-  d.querySelector('#change').onclick=()=>{$('#pic').click();d.close()}
+  d.querySelector('#change').onclick=()=>{$('#pic').click();closeSheet()}
   if(p.avatar)d.querySelector('#remove').onclick=async()=>{const old=p.avatar;p.avatar=null;await saveMedia({del:[old]},true);go(4)}
  }
  host.querySelectorAll('[data-pref]').forEach(input=>{
@@ -70,9 +70,11 @@ export function profile(host){
  }
  $('#modules').onclick=()=>{
   const keys={sport:'Тренировка',meal:'Питание',water:'Вода',task:'Распорядок',health:'Восстановление'}
-  form('Карточки главной',Object.entries(keys).map(([k,l])=>toggle(k,l,!data().hidden.includes(k))).join(''),async v=>{
-   await change(d=>d.hidden=Object.keys(keys).filter(k=>!v[k]));closeSheet()
+  const hidden=new Set(data().hidden)
+  const switches=form('Карточки главной',Object.entries(keys).map(([k,l])=>cardSwitch(k,l,!hidden.has(k))).join(''),async v=>{
+   await change(d=>d.hidden=Object.keys(keys).filter(k=>v[k]!=='on'));if(switches.isConnected)closeSheet()
   },null,'Сохранить')
+  switches.classList.add('modulePrefs')
  }
  $('#privacy').onclick=()=>{
   const el=sheet('<h2>Разрешения и память</h2><section class="stack"><p>Выберите семейство моделей. Вы можете отозвать доступ и очистить память.</p><button class="btn" data-family="claude">Claude</button><button class="btn" data-family="chatgpt">GPT</button></section>')

@@ -49,6 +49,9 @@ with sync_playwright() as pw:
  g('back')
  g('resume')
  expect(loc('#sheet [name=kcal]').first).to_have_value('83')
+ submit()
+ assert len(rows('meal'))==1
+ fill('portionG','150')
  loc('.dailyForm [type=submit]').evaluate('b=>{b.click();b.click()}')
  expect(loc('.intake')).to_contain_text('173 ккал')
  assert len(rows('meal'))==2 and len(app.sent)==1

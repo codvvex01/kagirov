@@ -16,7 +16,7 @@ export function layout(name){
    <div class="aiProcessing between small" role="status" hidden><span>Обработка…</span><button class="aiLink">Отменить</button></div>
    <div class="aiDraftFiles aiFiles"></div><div class="aiFileNote small" role="status"></div>
    <div class="aiFileMenu glass" hidden></div>
-   <div class="aiComposer glass">${action('attach','plus','Добавить вложение','circle')}<textarea rows="1" disabled aria-label="Сообщение" placeholder="Написать ${name}…"></textarea>
+   <div class="aiComposer glass">${action('attach','plus','Добавить вложение','circle')}<textarea rows="1" disabled aria-label="Сообщение" placeholder="Написать сообщение"></textarea>
    ${action('send','up','Отправить','circle')}${action('stop','stop','Остановить генерацию','circle')}</div>
   </div>`
 }

@@ -52,7 +52,8 @@ class Workspace{
    if(!viewport||viewport.scale!==1)return
    d.style.height=viewport.height+'px'
    d.style.top=viewport.offsetTop+'px'
-   if(this.follow)this.bottom()
+   if(this.chat&&this.$('.aiComposer textarea'))this.resize()
+   else if(this.follow)this.bottom()
   }
   const queueFit=()=>{
    if(!this.fitFrame)this.fitFrame=requestAnimationFrame(()=>{this.fitFrame=0;fit()})
@@ -380,8 +381,13 @@ class Workspace{
  }
  resize(){
   const input=this.$('textarea')
-  input.style.height='auto'
-  input.style.height=input.scrollHeight+'px'
+  if(!input.value){
+   input.style.removeProperty('height')
+   input.scrollTop=0
+  }else if(!CSS.supports('field-sizing','content')){
+   input.style.height='auto'
+   input.style.height=input.scrollHeight+'px'
+  }
   if(this.follow)this.bottom()
  }
  sync(){
@@ -542,12 +548,12 @@ class Workspace{
   if(!retry&&!content)return
   const task=this.begin(150000)
   const input=this.$('textarea'),box=this.$('.aiMessages')
-  let answer='',pending,frame,queued='',error='',sent=false,scope,received
+  let answer='',pending,streamText,frame,queued='',error='',sent=false,scope,received
   const paint=()=>{
    frame=0
    if(!queued||!pending?.isConnected)return
    pending.classList.remove('waiting')
-   pending.querySelector('.aiText').append(document.createTextNode(queued))
+   streamText.appendData(queued)
    queued=''
    if(this.follow)this.bottom()
   }
@@ -597,6 +603,8 @@ class Workspace{
    pending.className='aiReply waiting'
    pending.innerHTML=`<div class="aiByline">${mark(this.key)}${modelFor(this.key,model)[1]}</div><div class="aiText"></div><span role="status">Готовлю ответ…</span>`
    if(question.files?.length)pending.querySelector('[role=status]').textContent='Отправляю вложения…'
+   streamText=document.createTextNode('')
+   pending.querySelector('.aiText').append(streamText)
    box.append(pending);this.bottom()
    if(scope.canEdit)pending.querySelector('[role=status]').textContent='Проверяю программу…'
    await api.generate({key:this.key,model,effort,messages,images:payload.images,signal:task.signal,append,onAccess:a=>this.setAccess(a)})

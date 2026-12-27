@@ -5,7 +5,7 @@ import json,re,sys,shutil
 root=Path(__file__).resolve().parents[1]
 out=Path(sys.argv[1]).resolve()
 assert root!=out and root not in out.parents and out.name=='kgrv-ai-test'
-version='kgrv-30-test-1'
+version='kgrv-30-test-2'
 sw=(root/'sw.js').read_text()
 files=re.findall('"([^"]+)"',sw.split(']')[0])+re.findall("'([^']+)'",sw.split('parsers=[')[1].split(']')[0])+['sw.js','ai/vendor/DOCUMENT-LICENSES.txt','ai/vendor/LICENSES.txt']
 out.mkdir(parents=True,exist_ok=True)

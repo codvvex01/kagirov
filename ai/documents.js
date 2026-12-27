@@ -159,7 +159,7 @@ self.onmessage=async({data:{file,ext,image}})=>{
  try{
   if(image){
    const {photo}=await import('./files.js')
-   const result=await photo(file,new AbortController().signal)
+   const result=await photo(file,new AbortController().signal,image===true?{}:image)
    return self.postMessage({result})
   }
   const data=new Uint8Array(await file.arrayBuffer())

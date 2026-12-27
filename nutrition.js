@@ -38,7 +38,7 @@ export function estimation(reply){
  check(Array.isArray(items)&&items.length<=30,err)
  check(items.length&&text(dishName),'Не удалось определить блюдо. Сделайте другое фото, уточните состав или добавьте вручную.')
  for(const item of items){
-  check(allowed(item,['name','estimatedGrams',...keys,'assumptions'])&&text(item.name)&&note(item.assumptions),err)
+  check(allowed(item,['name','estimatedGrams',...keys,'assumptions','basis'])&&(!Object.hasOwn(item,'basis')||['per100','whole'].includes(item.basis))&&text(item.name)&&note(item.assumptions),err)
   for(const k of ['estimatedGrams',...keys])check(item[k]===null||Number.isFinite(item[k])&&item[k]>=0&&item[k]<=100000,err)
  }
  if(rangeKcal!=null)check(Array.isArray(rangeKcal)&&rangeKcal.length===2&&rangeKcal.every(n=>Number.isFinite(n)&&n>=0&&n<=1e6)&&rangeKcal[0]<=rangeKcal[1]&&text(result.uncertaintyNote,700),err)

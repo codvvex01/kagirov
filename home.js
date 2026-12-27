@@ -76,7 +76,7 @@ function brief(host,date){
  (d.water?card('water','Вода',list.some(r=>r.kind==='water')?sum(list.filter(r=>r.kind==='water'),'ml')+' мл':'+ Добавить'):'')+
  card('task','Распорядок',tasks.length?tasks.filter(e=>e.status===1).length+' из '+tasks.length+' готово':'Открыть день')+
  (pending&&!d.hidden.includes('task')?button('done','<span>Отметить готовым</span><b>○ '+esc(pending.title)+'</b>','miniDaily'):'')+
- (health?card('health','Восстановление',health.hours?fmt(health.hours)+' ч сна':health.mood?'Самочувствие '+health.mood+'/5':'Запись за день'):'')+
+ card('health','Восстановление',!health?'+ Записать сон':health.hours?fmt(health.hours)+' ч сна':health.mood?'Самочувствие '+health.mood+'/5' : 'Запись за день')+
  '</div><div class="between">'+button('measure','+ Замер','accentLink')+button('all','Общий прогресс '+icon('arrowUpRight',16),'accentLink')+'</div>'
  actions(box,{done:()=>put(exception(pending,{status:1}),pending.row),meal:()=>go(5,{action:'meal'}),water:()=>go(5,{action:'water'}),task:()=>go(6),health:()=>go(6,{action:'health'}),measure:()=>go(3,'measure'),all:()=>go(7)})
 }
