@@ -16,9 +16,10 @@ function health(date,old=rows('health',date)[0]){
  Object.entries(rating).map(([k,l])=>select(k,l,['—','1','2','3','4','5'],String(r[k]))).join('')+
  dec('pulse','Пульс, уд/мин',r.pulse??'',true)+dec('activity','Активность, мин',r.activity??'',true)+'</div>'+note(r.note),
  async v=>{
-  const h=hours(v.start,v.end)
+  const same=v.start===r.start&&v.end===r.end
+  const h=same?r.hours:hours(v.start,v.end)
   const fields=Object.fromEntries(Object.keys(rating).map(k=>[k,v[k]==='—'?null:+v[k]]))
-  const row=stamped('health',{...v,...fields,name:'Восстановление',hours:h,startOffset:v.start?new Date(v.start).getTimezoneOffset():null,endOffset:v.end?new Date(v.end).getTimezoneOffset():null,pulse:v.pulse?number(v.pulse,260,20):null,activity:v.activity?number(v.activity,1440):null},old)
+  const row=stamped('health',{...v,...fields,name:'Восстановление',hours:h,startOffset:same?r.startOffset:v.start?new Date(v.start).getTimezoneOffset():null,endOffset:same?r.endOffset:v.end?new Date(v.end).getTimezoneOffset():null,pulse:v.pulse?number(v.pulse,260,20):null,activity:v.activity?number(v.activity,1440):null},old)
   check(validLife(row)&&(h||Object.values(fields).some(Boolean)||v.pulse||v.activity||v.note.trim()),'Добавьте показатель или заметку')
   check(!rows('health',v.date).some(x=>x.id!==old?.id),'На этот день уже есть запись')
   await put(row,old)
@@ -37,7 +38,7 @@ export function editTask(date,type,old,preset={}){
  select('repeat','Повторение',Object.values(repeats),repeats[x.repeat])+
  '<div class="days">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map((l,i)=>toggle('day'+(i+1),l,x.days.includes(i+1))).join('')+'</div>'+
  '<div class="grid2">'+dec('duration','Минут',x.duration)+dec('order','Порядок',x.order)+'</div>'+
- '<label>Описание или этапы цели<textarea maxlength="600" name="description">'+esc(x.description)+'</textarea></label>'+note(x.note)+
+ '<label>Описание или этапы цели (по одному на строку)<textarea maxlength="600" name="description">'+esc(x.description)+'</textarea></label>'+note(x.note)+
  toggle('remind','Напомнить в открытом приложении',x.remind)+'<p class="small muted">Укажите время. Напоминание использует звук успешного действия, если он включён. При закрытии или блокировке доставка не гарантируется.</p>',
  async v=>{
   const row=stamped('task',{name:v.name.trim(),type:v.type,date:v.date,time:v.time,category:v.category,description:v.description,note:v.note,remind:!!v.remind,order:number(v.order),duration:number(v.duration,1440),repeat:Object.keys(repeats).find(k=>repeats[k]===v.repeat),days:[1,2,3,4,5,6,7].filter(n=>v['day'+n]),exceptions:x.exceptions},old)
@@ -81,7 +82,7 @@ export function life(host,view){
    <div class="row"><button data-toggle aria-label="Готово" class="circle" aria-pressed="${status===1}">${status===1?icon('check'):status===2?'–':'○'}</button>
    <button data-edit class="grow"><small class="muted">${time||'Без времени'} · ${esc(r.category||r.type)} ${r.duration?' · '+r.duration+' мин':''}</small><b>${esc(title)}</b>
    <small>${states[status]}</small></button>${button('skip','Пропустить','small muted')}</div>
-   ${r.description?'<p>'+esc(r.description)+'</p>':''}
+   ${r.type==='Цель'?r.description.split('\n').map((line,j)=>line.trim()?toggle('step'+j,esc(line.replace(/^✓ /,'')),line.startsWith('✓ ')):'').join(''):r.description?'<p>'+esc(r.description)+'</p>':''}
    <div class="row">${button('up','↑ Выше','small muted')+button('down','↓ Ниже','small muted')+button('series','Серия','small muted')}</div></article>`).join('')||'<p class="empty">На этот день действий нет</p>'}</section>
   ${button('create',filter==='Уход'?'+ Процедура':'+ Добавить','btn primary')+button('templates','Шаблоны распорядка')}
   <details><summary>Все серии и история</summary>${rows('task').map((x,i)=>`<button class="line full" data-series="${i}">${esc(x.name)} · ${Object.values(x.exceptions).filter(e=>e.status===1).length} выполнено</button>`).join('')}</details></section>`
@@ -103,6 +104,13 @@ export function life(host,view){
   let drag=-1
   host.querySelectorAll('[data-idx]').forEach((a,i)=>{
    const e=items[i],update=status=>change(n=>upsert(n,exception(e,{status})))
+   a.querySelectorAll('[name^=step]').forEach(input=>input.onchange=guard(async()=>{
+    const r=e.row,lines=r.description.split('\n'),j=+input.name.slice(4)
+    lines[j]=(input.checked?'✓ ':'')+lines[j].replace(/^✓ /,'')
+    const row=stamped('task',{...r,description:lines.join('\n')},r)
+    try{check(validLife(row),'Сократите описание цели');await put(row,r)}
+    catch(err){input.checked=!input.checked;throw err}
+   }))
    a.querySelector('[data-edit]').onclick=()=>instance(e)
    a.querySelector('[data-toggle]').onclick=guard(()=>update(e.status===1?0:1))
    actions(a,{skip:()=>update(e.status===2?0:2),up:()=>reorder(i,i-1),down:()=>reorder(i,i+1),series:()=>editTask(d,null,e.row)})

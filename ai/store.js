@@ -198,7 +198,7 @@ function clean(key,c,rows){
  check(Array.isArray(rows))
  const messages=rows.map(({role,content,time,model,interrupted})=>{
   check(['user','assistant'].includes(role)&&text(content,role==='user'?draftLimit:maxAnswer)&&date(time))
-  check(model===undefined||model===''||modelFor(key,model))
+  check(model===undefined||model===''||modelFor('claude',model)||modelFor('chatgpt',model))
   return {role,content,time,model:model||'',interrupted:interrupted===true}
  })
  return {title:c.title,draft:c.draft,model:c.model,effort:c.effort,created:c.created,updated:c.updated,

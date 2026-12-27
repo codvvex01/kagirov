@@ -80,6 +80,7 @@ class Workspace{
   db.auditThreads().catch(()=>toast('Проверьте историю чатов и вложения. Исходные данные сохранены.'))
   this.hasSession=!!bearer
   if(d.privacy){
+   if(bearer&&navigator.onLine)this.refresh(bearer)
    await this.resume()
    return this.handle('settings')
   }
@@ -574,7 +575,7 @@ class Workspace{
    if(changed(saved,await db.preferences(this.key)))return toast('Разрешения изменились. Повторите запрос.')
    scope=request.scope
    // Exclude whole pairs after revocation, keeping the original pairing intact.
-   const safe=previous.map(row=>row.role==='assistant'&&(row.proposal||row.dailyProposal||row.model&&!modelFor(this.key,row.model)||row.shared?.some(k=>!saved[k]))
+   const safe=previous.map(row=>row.role==='assistant'&&(row.proposal||row.dailyProposal||row.model&&!modelFor(this.key,row.model)||row.shared?.some(k=>!saved[k]||k.endsWith('Read')))
     ?{...row,interrupted:true}:row)
    const messages=api.context(request.system,safe,payload.text)
    if(task.signal.aborted)return

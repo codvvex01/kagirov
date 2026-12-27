@@ -49,9 +49,13 @@ export function validFood(r){
  if(r.kind==='water')return Number.isFinite(r.ml)&&r.ml>0&&r.ml<=10000
  if(!text(r.name)||!text(r.group)||!sources.includes(r.source)||typeof r.note!=='string'||r.note.length>1200)return false
  if(r.images&&(!Array.isArray(r.images)||r.images.length>4||!r.images.every(k=>uid(k)&&k.startsWith('meal-'))))return false
- const validPart=x=>x&&keys.every(k=>portion({...x,...x.input})[k]===x[k])
+ const validPart=x=>{
+  if(!x||!Number.isFinite(x.amount)||!Number.isFinite(x.count)||!x.input||Object.keys(x.input).length!==keys.length||!keys.every(k=>Number.isFinite(x.input[k])))return false
+  const actual=portion({...x,...x.input})
+  return keys.every(k=>actual[k]===x[k])
+ }
  if(!r.items)return validPart(r)
- if(!Array.isArray(r.items)||!r.items.length||r.items.length>30||!r.items.every(validPart)||r.unit!=='г'||r.count!==1)return false
+ if(!Number.isFinite(r.amount)||!Number.isFinite(r.yieldG)||!Array.isArray(r.items)||!r.items.length||r.items.length>30||!r.items.every(x=>validPart(x)&&x.unit==='г')||r.unit!=='г'||r.count!==1)return false
  const actual=recipe(r.items,r.yieldG,r.amount)
  return keys.every(k=>r[k]===actual[k]&&Number.isFinite(r[k]))
 }

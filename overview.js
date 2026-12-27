@@ -14,12 +14,12 @@ export function series(source,key){
 function plot(label,unit,values){
  if(!values.length)return ''
  const mean=arr=>arr.reduce((s,x)=>s+x[1],0)/arr.length
- const max=Math.max(1,...values.map(v=>v[1]))
+ const max=Math.max(...values.map(v=>v[1]))
  const half=Math.floor(values.length/2)
  const delta=half?mean(values.slice(-half))-mean(values.slice(0,half)):0
  const step=Math.ceil(values.length/60)
  const pts=values.filter((_,i)=>i%step===0||i===values.length-1)
- return `<details class="trend"><summary>${esc(label)} · ${fmt(mean(values))} ${esc(unit)} <small class="muted">среднее за ${values.length} дн.</small><span class="bars" aria-hidden="true">${pts.map(([,v])=>`<i style="height:${Math.max(2,100*v/max)}%"></i>`).join('')}</span>
+ return `<details class="trend"><summary>${esc(label)} · ${fmt(mean(values))} ${esc(unit)} <small class="muted">среднее за ${values.length} дн.</small><span class="bars" aria-hidden="true">${pts.map(([,v])=>`<i style="height:${max?Math.max(0,100*v/max):0}%"></i>`).join('')}</span>
  <span class="between small muted">${values[0][0]}<span>Макс. ${fmt(max)}</span>${values.at(-1)[0]}</span></summary>
  ${half?`<p>Среднее за последние ${half} дн. с данными к первым ${half} · ${delta>0?'+':''}${fmt(delta)} ${esc(unit)}</p>`:''}
  ${values.map(([d,v])=>`<p>${d} · ${fmt(v)} ${esc(unit)}</p>`).join('')}</details>`
@@ -48,16 +48,23 @@ export function overview(host,view){
    }
   }
   const metrics=diaryMetrics()
+  const pounds=state.settings.unit==='фунт'
+  const scale=pounds?1/0.45359237:1
+  const chart=m=>{
+   const mass=m.id==='mass'
+   const records=measures.filter(x=>Number.isFinite(x.values[m.id]))
+   return plot(m.name,mass&&pounds?'фунт':m.unit,series(records.map(x=>({date:x.date,n:x.values[m.id]*(mass?scale:1)})),'n'))
+  }
   for(const key of new Set(measures.flatMap(m=>Object.keys(m.values))))if(!metrics.some(m=>m.id===key))metrics.push({id:key,name:key,unit:'см'})
   host.innerHTML=`<section class="gen"><h1>Общий прогресс</h1><div class="gStrip">${['День','7 дней','Месяц','Период'].map((l,i)=>button('span'+i,l)).join('')}</div>
   <div class="small muted">${start} — ${end} · Средние только по дням с записями</div>
-  <section class="panel stack"><h2>Спорт</h2>${sport.length?`<strong>Тренировок · ${sport.length}</strong>${plot('Объём','кг',series(sport.map(s=>({date:s.date,n:volume(s.exercises)})),'n'))}`:'Нет записей'}
+  <section class="panel stack"><h2>Спорт</h2>${sport.length?`<strong>Тренировок · ${sport.length}</strong>${plot('Объём',pounds?'фунт':'кг',series(sport.map(s=>({date:s.date,n:volume(s.exercises)*scale})),'n'))}`:'Нет записей'}
   ${button('sport','Спортивный прогресс')}</section>
   <section class="panel stack"><h2>Питание</h2>${meals.length?`<div class="big">${fmt(total.kcal)} ккал</div>${keys.map(k=>plot(nutrients[k],k==='kcal'?'ккал':'г',series(meals,k))).join('')}`:'Нет данных о питании'}
   ${plot('Вода','мл',series(water,'ml'))}
   <details><summary>Приёмы пищи · ${meals.length}</summary>${meals.sort((a,b)=>a.date.localeCompare(b.date)).map(r=>`<p class="line">${r.date} · ${esc(r.group)} · ${esc(r.name)} · ${fmt(r.kcal)} ккал</p>`).join('')}</details>
   <div class="grid2">${button('csv','CSV')+button('json','JSON')}</div></section>
-  <section class="panel stack"><h2>Замеры и фото</h2>${metrics.map(m=>plot(m.name,m.unit,series(measures.map(x=>({date:x.date,n:x.values[m.id]})),'n'))).join('')||'Замеров нет'}
+  <section class="panel stack"><h2>Замеры и фото</h2>${metrics.map(chart).join('')||'Замеров нет'}
   ${button('diary','Дневник')+button('photos','Фотодневник · '+state.photos.filter(filter).length)}</section>
   <section class="panel stack"><h2>Восстановление</h2>${[['hours','Сон','ч'],['quality','Качество сна','из 5'],['mood','Самочувствие','из 5'],['tired','Усталость','из 5'],['sore','Боль в мышцах','из 5'],['pulse','Пульс','уд/мин'],['activity','Активность','мин']].map(([k,l,u])=>plot(l,u,series(health,k))).join('')||'Нет данных'}</section>
   <section class="panel stack"><h2>Распорядок</h2>${plot('Выполнено','действий',series(complete,'n'))||'Нет данных'}

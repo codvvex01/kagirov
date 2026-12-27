@@ -1,6 +1,6 @@
-import {eventsFor} from './schedule.js'
+import {eventsFor,exception} from './schedule.js'
 import {installMap} from './optics.js'
-import {data,button,actions} from './daily.js'
+import {data,button,actions,put} from './daily.js'
 import {state,today,dateLabel,esc,icon,go} from './core.js'
 import {plan,week,weekday,add,calendar,begin,upcoming,program,doneAt} from './calendar.js'
 import {exerciseCount,setCount} from './editor.js'
@@ -71,11 +71,12 @@ function brief(host,date){
  const food=list.filter(r=>r.kind==='meal'),health=list.find(r=>r.kind==='health')
  const sum=(rows,k)=>fmt(rows.reduce((a,r)=>a+r[k],0))
  const card=(key,label,value)=>d.hidden.includes(key)?'':button(key,'<span>'+label+'</span><b>'+esc(value)+'</b>','miniDaily')
- const tasks=eventsFor(date)
+ const tasks=eventsFor(date),pending=tasks.find(e=>!e.status)
  box.innerHTML='<div class="dailyTiles">'+card('meal','Питание',food.length?sum(food,'kcal')+' ккал':'+ Записать еду')+
  (d.water?card('water','Вода',list.some(r=>r.kind==='water')?sum(list.filter(r=>r.kind==='water'),'ml')+' мл':'+ Добавить'):'')+
  card('task','Распорядок',tasks.length?tasks.filter(e=>e.status===1).length+' из '+tasks.length+' готово':'Открыть день')+
+ (pending&&!d.hidden.includes('task')?button('done','<span>Отметить готовым</span><b>○ '+esc(pending.title)+'</b>','miniDaily'):'')+
  (health?card('health','Восстановление',health.hours?fmt(health.hours)+' ч сна':health.mood?'Самочувствие '+health.mood+'/5':'Запись за день'):'')+
  '</div><div class="between">'+button('measure','+ Замер','accentLink')+button('all','Общий прогресс '+icon('arrowUpRight',16),'accentLink')+'</div>'
- actions(box,{meal:()=>go(5,{action:'meal'}),water:()=>go(5,{action:'water'}),task:()=>go(6),health:()=>go(6,{action:'health'}),measure:()=>go(3,'measure'),all:()=>go(7)})
+ actions(box,{done:()=>put(exception(pending,{status:1}),pending.row),meal:()=>go(5,{action:'meal'}),water:()=>go(5,{action:'water'}),task:()=>go(6),health:()=>go(6,{action:'health'}),measure:()=>go(3,'measure'),all:()=>go(7)})
 }

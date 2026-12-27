@@ -221,7 +221,7 @@ export function workoutRequest(prefs,question,previous,payload){
  if(requested&&!need.create&&!prefs.training)missing.push(permissions.training)
  if(requested&&!prefs.changes)missing.push(permissions.changes)
  const system=intro+'\n'+JSON.stringify(data)
- return {system,scope:{refs,missing,requested,shared:privacyFields.filter(k=>k!=='memory'&&prefs[k]===true),rev:programRevision(),canEdit,create:need.create,question:question.content,files:!!question.files?.length}}
+ return {system,scope:{refs,missing,requested,shared:privacyFields.filter(k=>k!=='memory'&&!Object.hasOwn(grants,k)&&prefs[k]===true),rev:programRevision(),canEdit,create:need.create,question:question.content,files:!!question.files?.length}}
 }
 
 // Only a complete, top-level, final protocol block from a live reply can

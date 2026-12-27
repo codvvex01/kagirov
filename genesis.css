@@ -26,12 +26,12 @@
 .netState{pointer-events:none;bottom:env(safe-area-inset-bottom);font-size:10px;width:auto;padding:2px 6px;border-radius:10px}
 @media(min-width:740px){.gen{max-width:780px;margin:auto}.dailyTiles{grid-template-columns:1fr 1fr}}
 @media(max-width:360px){.dailyForm .grid2{grid-template-columns:1fr}.gen .btn{padding-inline:12px}.miniDaily{padding:12px}}
-.intelligence{font-size:15px;font-weight:410;padding:0 12px;white-space:nowrap;letter-spacing:-.043em;background:transparent;backdrop-filter:var(--map,none);border:1px solid var(--p-glassBorder,var(--line));box-shadow:inset 0 1px 2px var(--line),inset 0 -2px 3px var(--line)}
+.intelligence{font-size:16px;font-weight:410;padding:0 15px;white-space:nowrap;letter-spacing:-.043em;background:transparent;backdrop-filter:var(--map,none);border:1px solid var(--p-glassBorder,var(--line));box-shadow:inset 0 1px 2px var(--line),inset 0 -2px 3px var(--line)}
 .intelligence b{font-weight:770}
 .home header .row{gap:7px}
 .home header{gap:7px}
 #aiSpace .aiName{letter-spacing:-.04em;font-size:1rem}
-@media(max-width:390px){.home .brand{gap:3px;letter-spacing:.04em}.home .brand svg{width:26px}.intelligence{padding-inline:9px;font-size:14px}.homeIdentity #date{font-size:11px}}
+@media(max-width:374px){.home .brand{gap:3px;letter-spacing:.04em}.home .brand svg{width:26px}.intelligence{padding-inline:9px;font-size:14px}.homeIdentity #date{font-size:11px}}
 @media(max-width:345px){.intelligence{font-size:13px;padding-inline:7px}.home header,.home header .row{gap:4px}.home .brand{font-size:16px}.home .brand svg{width:22px}#aiSpace .aiName{font-size:13px}}
 
 .dishes:empty{display:none}.dishes>div{flex:0 0 154px;text-align:center}.dishes img{width:154px;height:118px;object-fit:contain;border-radius:16px}.dishes button{font-size:.8rem;margin-inline:6px;color:var(--ui-action,var(--accent))}

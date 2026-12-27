@@ -62,6 +62,8 @@ export async function extend(request,prefs,question){
    request.scope.requested=false
   }
   request.scope.daily=daily
+  const shared=Object.keys(grants).filter(k=>Object.hasOwn(daily.ctx,grants[k]))
+  request.scope.shared=[...new Set([...(request.scope.shared||[]),...shared])]
   request.system+='\nДень '+daily.date+'. Выборка до 30 записей, без заметок. '+payload+'\n'+daily.rule
   if(daily.can){request.scope.requested=true;request.scope.canEdit=false}
  }
