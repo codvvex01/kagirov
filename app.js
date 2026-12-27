@@ -1,6 +1,6 @@
 import {initSound} from './signals.js'
 import {applyTheme} from './themes.js'
-import {today,state,media,initDB,closeSheet,toast,esc,confirmBox} from './core.js'
+import {journal,today,state,media,initDB,closeSheet,toast,esc,confirmBox} from './core.js'
 import {seed} from './catalog.js'
 import {initNav} from './nav.js'
 import {apply} from './appearance.js'
@@ -36,7 +36,7 @@ function checkDate(){
  clearTimeout(rollover)
  if(document.hidden)return
  const page=host.querySelector('.home')
- if(page && page.dataset.dateLocal!==today())home(page.parentElement)
+ if(page && page.dataset.dateLocal!==today())navigate(0,undefined,true)
  const midnight=new Date()
  midnight.setHours(24,0,0,50)
  rollover=setTimeout(checkDate,Math.max(50,midnight-Date.now()))
@@ -61,10 +61,32 @@ function prepareArt(){
   img.decode?.().catch(()=>{})
  }
 }
-let select,cleanup,seq=0
-async function route(i,view){
+const names=['home','training','progress','diary','profile','food','life','overview']
+const tab=[0,1,1,3,4,2,3,0]
+const positions=new Map()
+function readRoute(){
+ const [name,query]=location.hash.slice(1).split('?')
+ const i=names.indexOf(name)
+ const target=i>=0?i:/^[0-4]$/.test(name)?Number(name):name==='sport'?1:name==='nutrition'?5:name==='photos'?3:0
+ const params=new URLSearchParams(query)
+ const mode=params.get('view')
+ return [target,name==='photos'?'photos':['programs','history','photos'].includes(mode)?mode:params.has('date')?{date:params.get('date')}:undefined]
+}
+let select,cleanup,seq=0,active=-1
+function navigate(i,view,replace=false){
+ const screen=names[i]
+ if(!screen)return
+ const suffix=view?.date?'?date='+encodeURIComponent(view.date):['history','programs','photos'].includes(view)?'?view='+view:''
+ if(!replace&&active>=0)history.replaceState({...history.state,top:pane.scrollTop},'')
+ const dest='#'+screen+suffix
+ history[replace||location.hash===dest?'replaceState':'pushState']({screen,view},'',dest)
+ try{sessionStorage.setItem('kgrv:'+location.pathname,dest)}catch{}
+ return route(i,view)
+}
+async function route(i,view,restore){
  const token=++seq
- closeSheet();cleanup?.();cleanup=null;select(i)
+ if(active>=0)positions.set(active,pane.scrollTop)
+ closeSheet();cleanup?.();cleanup=null;select(tab[i]);active=i
  const root=document.createElement('div')
  let draw
  try{
@@ -73,10 +95,16 @@ async function route(i,view){
   if(i===2)draw=renderProgress
   if(i===3){const diary=await load(i);draw=diary.renderDiary;if(token===seq)cleanup=diary.cleanupDiary}
   if(i===4)draw=(await load(i)).profile
+  if(i===5)draw=(await import('./food.js')).food
+  if(i===6)draw=(await import('./life.js')).life
+  if(i===7)draw=(await import('./overview.js')).overview
   if(token!==seq)return
-  applyTheme(undefined,['home','training','progress','diary','profile'][i])
+  applyTheme(undefined,['home','training','progress','diary','profile','home','diary','progress'][i])
   pane.scrollTop=0;host.replaceChildren(root)
-  draw(root,view)
+  const off=draw(root,view)
+  if(typeof off==='function')cleanup=off
+  pane.scrollTop=restore??(view?0:positions.get(i)||0)
+  if(i===3&&view==='photos')pane.scrollTop=0
   if(i!==1&&!motion.matches&&state.settings.motion)root.animate([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:220*state.settings.motion,easing:'ease-out'})
  }catch(e){console.error(e);toast('Не удалось открыть раздел. Проверьте подключение и повторите.')}
 }
@@ -88,11 +116,33 @@ try{
    select(1)
    if(!await confirmBox('Выйти из редактора? Неподтверждённые изменения будут потеряны.','Выйти'))return
   }
-  route(i)
+  navigate([0,1,5,6,4][i])
  })
- window.addEventListener('forgego',e=>route(e.detail.index,e.detail.view))
+ window.addEventListener('forgego',e=>navigate(e.detail.index,e.detail.view))
  tick()
- await route(state.session?1:0)
+ journal().catch(e=>toast(e.message))
+ let last
+ try{last=sessionStorage.getItem('kgrv:'+location.pathname)}catch{}
+ if(!location.hash&&last&&!state.session)history.replaceState(null,'',last)
+ const [initial,view]=readRoute()
+ await navigate(state.session?1:initial,state.session?undefined:view,true)
+ window.addEventListener('popstate',()=>{
+  const modal=document.querySelector('dialog[open]:last-of-type')||[...document.querySelectorAll('dialog[open]')].at(-1)
+  if(modal||host.querySelector('[data-editor]')){
+   history.pushState({screen:names[active]},'','#'+names[active])
+   if(modal){if(modal.id==='sheet')closeSheet();else modal.requestClose?.()||(!modal.requestClose&&modal.close())}
+   else select(1)
+   return
+  }
+  const [i,v]=readRoute()
+  route(i,v,history.state?.top)
+  try{sessionStorage.setItem('kgrv:'+location.pathname,location.hash)}catch{}
+ })
+ const net=document.createElement('span')
+ net.className='netState';net.textContent='Без сети';net.setAttribute('role','status')
+ document.body.append(net)
+ const connectivity=()=>net.hidden=navigator.onLine
+ addEventListener('online',connectivity);addEventListener('offline',connectivity);connectivity()
  checkDate()
  document.addEventListener('visibilitychange',checkDate)
  window.addEventListener('pageshow',checkDate)

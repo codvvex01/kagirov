@@ -1,3 +1,4 @@
+import {data,button,actions} from './daily.js'
 import {state,today,dateLabel,esc,icon,go} from './core.js'
 import {plan,week,weekday,add,calendar,begin,upcoming,program,doneAt} from './calendar.js'
 import {exerciseCount,setCount} from './editor.js'
@@ -45,7 +46,7 @@ export function home(host){
  </article>
  ${s?`<button class="row full resumeSession" id="resume"><span class="resumeIcon">${icon('play',18)}</span><span class="grow"><small>${s.pausedAt?'На паузе':'Незавершённая тренировка'}</small><strong>Продолжить · ${esc(s.name)}</strong></span>${icon('right',17)}</button>`:''}
  ${next?`<button class="row full following" id="next"><span class="miniPlate"><img decoding="async" src="./forge.webp" alt=""></span><div class="grow"><div class="muted small">${label}</div><h3>${esc(next.day.name)}</h3></div>${icon('right',17)}</button>`:''}</div>
- <aside><div class="shortcuts glass">${[['hourglass','Таймер'],['timer','Секундомер'],['plates','Блины']].map(([key,v])=>`<button class="quick">${icon(key,25)}${v}</button>`).join('')}</div>
+ <aside><div id="dayBrief"></div><div class="shortcuts glass">${[['hourglass','Таймер'],['timer','Секундомер'],['plates','Блины']].map(([key,v])=>`<button class="quick">${icon(key,25)}${v}</button>`).join('')}</div>
  <button class="between full statTitle" id="stats"><h2>За неделю</h2>${icon('arrowUpRight',20)}</button>
  <div class="sums"><div class="weekRing" aria-label="По плану выполнено ${days.filter(x=>x.done).length} из ${days.length}"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="#432014" stroke-width="8"/><circle cx="40" cy="40" r="34" fill="none" stroke="var(--accent)" stroke-width="8" pathLength="100" stroke-dasharray="${progress*100} 100" transform="rotate(-90 40 40)"/></svg>${icon('bolt',26)}</div>
  ${nums.map(([label,n])=>`<div><b>${n}</b><span>${label}</span></div>`).join('')}</div>
@@ -54,5 +55,28 @@ export function home(host){
  on('#date,#cal',()=>calendar());on('[data-date]',b=>calendar(b.dataset.date,false))
  on('[data-ai]',b=>openAssistant(b.dataset.ai))
  on('#resume',()=>go(1));on('#begin',()=>today()===now?begin(item):home(host));on('#next',()=>calendar(next.date,false))
- on('.quick',(_,i)=>[timer,stopwatch,plates][i]());on('#stats,#latest',()=>go(2))
+ on('.quick',(_,i)=>[timer,stopwatch,plates][i]());on('#stats',()=>go(7));on('#latest',()=>go(2))
+ const update=()=>brief(host,now)
+ update()
+ document.addEventListener('dailychange',update)
+ return ()=>document.removeEventListener('dailychange',update)
+}
+
+function brief(host,date){
+ const d=data(),box=host.querySelector('#dayBrief')
+ if(!box)return
+ const list=d.rows.filter(r=>r.date===date)
+ const food=list.filter(r=>r.kind==='meal'),health=list.find(r=>r.kind==='health')
+ const sum=(rows,k)=>fmt(rows.reduce((a,r)=>a+r[k],0))
+ const card=(key,label,value)=>d.hidden.includes(key)?'':button(key,'<span>'+label+'</span><b>'+esc(value)+'</b>','miniDaily')
+ const life=d.rows.filter(r=>r.kind==='task'&&r.date<=date&&(
+   r.date===date||r.repeat==='daily'||r.repeat==='week'&&r.days.includes(weekday(date))))
+ const tasks=life.filter(r=>!r.exceptions[date]?.moved)
+ for(const r of d.rows.filter(r=>r.kind==='task'))for(const e of Object.values(r.exceptions))if(e.moved===date)tasks.push(r)
+ box.innerHTML='<div class="dailyTiles">'+card('meal','Питание',food.length?sum(food,'kcal')+' ккал':'+ Записать еду')+
+ (d.water?card('water','Вода',list.some(r=>r.kind==='water')?sum(list.filter(r=>r.kind==='water'),'ml')+' мл':'+ Добавить'):'')+
+ card('task','Распорядок',tasks.length?tasks.length+' на сегодня':'Открыть день')+
+ (health?card('health','Восстановление',health.hours?fmt(health.hours)+' ч сна':health.mood?'Самочувствие '+health.mood+'/5':'Запись за день'):'')+
+ '</div><div class="between">'+button('measure','+ Замер','accentLink')+button('all','Общий прогресс '+icon('arrowUpRight',16),'accentLink')+'</div>'
+ actions(box,{meal:()=>go(5,{action:'meal'}),water:()=>go(5,{action:'water'}),task:()=>go(6),health:()=>go(6,{action:'health'}),measure:()=>go(3,'measure'),all:()=>go(7)})
 }

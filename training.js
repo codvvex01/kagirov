@@ -52,6 +52,7 @@ function main(){
   const all=p?.days.flatMap(d=>d.exercises)||[]
   screen(({b,i})=>
     `<header class="between tr-head"><h1>Тренировки</h1>${i('История',()=>history(main),'history')}</header>
+    <div class="grid2">${b('Прогресс',()=>go(2),'btn')}${b('Дневник',()=>go(3),'btn')}</div>
     ${state.session?b('Продолжить тренировку',session,'btn primary','play'):''}
     <div class="tr-schedule">
       <section class="stack">

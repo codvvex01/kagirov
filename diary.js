@@ -70,7 +70,8 @@ export function cleanupDiary() {
   host=null
 }
 
-export function renderDiary(root) {
+export function renderDiary(root,view) {
+  if(view==='photos'||view==='measure')photos=view==='photos'
   cleanupDiary()
   host=root
   host.classList.add('diary')
@@ -86,6 +87,7 @@ export function renderDiary(root) {
   const box=host.querySelector('.dj-main')
   if (photos) gallery(box)
   else measurements(box)
+  if(view==='measure')editMeasure()
 }
 
 function empty(symbol,title,text) {
