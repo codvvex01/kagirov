@@ -1,3 +1,5 @@
+import {data,form,change,toggle} from './daily.js'
+import {closeSheet} from './core.js'
 import {supportsVibration,updateVolume} from './signals.js'
 import {state,save,saveMedia,id,media,esc,icon,sheet,toast,go} from './core.js'
 import {apply} from './appearance.js'
@@ -25,11 +27,13 @@ export function profile(host){
  ${range('Интенсивность стекла','glass')}${range('Плотность фона','opacity')}${range('Анимации','motion')}${range('Размер текста','font',14,21,1)}
  ${link('colors','Темы и цвета','settings')}</div>
  <h2 class="soundTitle">Звуки и уведомления</h2><div class="group">${link('sounds','Сигналы и громкость','audio')}</div></section>
- <section><h2>Управление данными</h2>
+ <section><h2>Модули и приватность</h2><div class="group">${link('modules','Карточки главной','settings')}${link('privacy','Доступ kgrv intelligence','shield')}</div>
+ <p>Разрешения и память хранятся отдельно для Claude и GPT. Фотографии и документы отправляются только по вашему выбору.</p>
+ <h2>Управление данными</h2>
  <div class="group">${link('backup','Полная копия с фото','download')}${link('lite','Копия без фотографий','copy')}${link('import','Импорт копии','upload')}<input type="file" id="file" accept=".json,application/json" hidden>${link('undo','Локальный снимок','history')}</div>
- <p>Данные хранятся на устройстве. Браузер может очистить хранилище. Регулярно сохраняйте копию отдельным файлом.</p>
+ <p>Данные хранятся на устройстве. Браузер может очистить хранилище. Сохраняйте копии отдельно. Переписки, вложения чатов и сессия не входят в копию профиля. Экспорт текста доступен в истории ИИ.</p>
  <div class="group">${link('wipe','Очистить данные','trash')}</div></section>
- </div></section>`
+ </div><p class="muted small">kgrv · 3.0</p></section>`
  pickers(host)
  const $=q=>host.querySelector(q)
  if(p.avatar)media(p.avatar).then(b=>{
@@ -63,6 +67,16 @@ export function profile(host){
    const {openStudio}=await import('./studio.js')
    if(host.isConnected)await openStudio(mode,()=>{for(const n of host.querySelectorAll('[data-pref][type=checkbox]'))n.checked=s[n.dataset.pref]})
   }catch{toast('Не удалось открыть настройки. Проверьте обновление приложения.')}
+ }
+ $('#modules').onclick=()=>{
+  const keys={sport:'Тренировка',meal:'Питание',water:'Вода',task:'Распорядок',health:'Восстановление'}
+  form('Карточки главной',Object.entries(keys).map(([k,l])=>toggle(k,l,!data().hidden.includes(k))).join(''),async v=>{
+   await change(d=>d.hidden=Object.keys(keys).filter(k=>!v[k]));closeSheet()
+  },null,'Сохранить')
+ }
+ $('#privacy').onclick=()=>{
+  const el=sheet('<h2>Разрешения и память</h2><section class="stack"><p>Выберите семейство моделей. Вы можете отозвать доступ и очистить память.</p><button class="btn" data-family="claude">Claude</button><button class="btn" data-family="chatgpt">GPT</button></section>')
+  el.querySelectorAll('[data-family]').forEach(b=>b.onclick=async()=>{closeSheet();const m=await import('./ai/shell.js?v=kgrv-2-2-1');m.openAssistant(b.dataset.family,false,true)})
  }
  $('#colors').onclick=()=>openStudio('colors')
  $('#sounds').onclick=()=>openStudio('sounds')

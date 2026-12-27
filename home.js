@@ -1,3 +1,4 @@
+import {eventsFor} from './schedule.js'
 import {installMap} from './optics.js'
 import {data,button,actions} from './daily.js'
 import {state,today,dateLabel,esc,icon,go} from './core.js'
@@ -35,7 +36,7 @@ export function home(host){
  <button class="glass intelligence" data-ai="unified" aria-label="kgrv intelligence"><b>kgrv</b> intelligence</button></div></header>
  <div class="between greeting wrap"><h1>${greeting}${state.profile.name?', '+esc(state.profile.name):''}!</h1>${status}</div>
  <div class="week">${week(start,7,now)}</div>
- <div class="dashboard"><div class="focusCol">
+ <div class="dashboard"><div class="focusCol" ${data().hidden.includes('sport')?'hidden':''}>
  <article class="hero${recovery?' recovery':''}">
  <img class="heroArt" fetchpriority="high" decoding="async" src="./${recovery?'recovery':'chrome'}.webp" alt="">
  <div class="eyebrow">${recovery?icon(rest?'moon':'check',17):'<i></i>'}${tag}</div>
@@ -70,13 +71,10 @@ function brief(host,date){
  const food=list.filter(r=>r.kind==='meal'),health=list.find(r=>r.kind==='health')
  const sum=(rows,k)=>fmt(rows.reduce((a,r)=>a+r[k],0))
  const card=(key,label,value)=>d.hidden.includes(key)?'':button(key,'<span>'+label+'</span><b>'+esc(value)+'</b>','miniDaily')
- const life=d.rows.filter(r=>r.kind==='task'&&r.date<=date&&(
-   r.date===date||r.repeat==='daily'||r.repeat==='week'&&r.days.includes(weekday(date))))
- const tasks=life.filter(r=>!r.exceptions[date]?.moved)
- for(const r of d.rows.filter(r=>r.kind==='task'))for(const e of Object.values(r.exceptions))if(e.moved===date)tasks.push(r)
+ const tasks=eventsFor(date)
  box.innerHTML='<div class="dailyTiles">'+card('meal','Питание',food.length?sum(food,'kcal')+' ккал':'+ Записать еду')+
  (d.water?card('water','Вода',list.some(r=>r.kind==='water')?sum(list.filter(r=>r.kind==='water'),'ml')+' мл':'+ Добавить'):'')+
- card('task','Распорядок',tasks.length?tasks.length+' на сегодня':'Открыть день')+
+ card('task','Распорядок',tasks.length?tasks.filter(e=>e.status===1).length+' из '+tasks.length+' готово':'Открыть день')+
  (health?card('health','Восстановление',health.hours?fmt(health.hours)+' ч сна':health.mood?'Самочувствие '+health.mood+'/5':'Запись за день'):'')+
  '</div><div class="between">'+button('measure','+ Замер','accentLink')+button('all','Общий прогресс '+icon('arrowUpRight',16),'accentLink')+'</div>'
  actions(box,{meal:()=>go(5,{action:'meal'}),water:()=>go(5,{action:'water'}),task:()=>go(6),health:()=>go(6,{action:'health'}),measure:()=>go(3,'measure'),all:()=>go(7)})

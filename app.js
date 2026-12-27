@@ -1,3 +1,4 @@
+import {eventsFor} from './schedule.js'
 import {initSound} from './signals.js'
 import {applyTheme} from './themes.js'
 import {journal,today,state,media,initDB,closeSheet,toast,esc,confirmBox} from './core.js'
@@ -120,6 +121,17 @@ try{
  })
  window.addEventListener('forgego',e=>navigate(e.detail.index,e.detail.view))
  tick()
+ let minute=''
+ const remind=()=>{
+  if(document.hidden)return
+  const time=new Date().toTimeString().slice(0,5),date=today()
+  if(minute===date+time)return
+  minute=date+time
+  if(eventsFor(date).some(e=>e.row.remind&&!e.status&&e.time===time))toast('Время запланированного действия','success')
+ }
+ setInterval(remind,15000)
+ document.addEventListener('visibilitychange',remind)
+ remind()
  journal().catch(e=>toast(e.message))
  let last
  try{last=sessionStorage.getItem('kgrv:'+location.pathname)}catch{}
