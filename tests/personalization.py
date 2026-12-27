@@ -19,6 +19,12 @@ with sync_playwright() as pw:
     c = browser.new_context(viewport=dict(width=390, height=844), is_mobile=True, has_touch=True, reduced_motion='reduce')
     p = c.new_page()
     p.set_default_timeout(6000)
+    # Evaluate a function directly via CDP. Avoid page-side eval under strict CSP.
+    def poll(expr,arg=None):
+        for tick in range(120):
+            if p.evaluate(expr,arg):return
+            p.wait_for_timeout(50)
+        raise AssertionError(expr)
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('request', lambda r: errors.append(r.url) if r.url.startswith('https://') else None)
@@ -36,7 +42,7 @@ with sync_playwright() as pw:
     p.wait_for_selector('#cal')
     assert not js("performance.getEntriesByType('resource').some(e=>e.name.includes('studio.'))")
     # Navigation filters the entire page once. Only the lens transform moves.
-    p.wait_for_function("""()=>getComputedStyle(document.querySelector('.nav-lens'))
+    poll("""()=>getComputedStyle(document.querySelector('.nav-lens'))
       .backdropFilter.includes('forge-nav-lens')""")
     rail = p.locator('.nav-rail')
     box = rail.bounding_box()
@@ -57,10 +63,10 @@ with sync_playwright() as pw:
     p.mouse.move(x, y)
     p.mouse.down()
     p.mouse.move(x + box['width']*.08, y, steps=24)
-    p.wait_for_function("checkOptics()>12")
+    poll("checkOptics()>12")
     assert rail.bounding_box() == box
     p.mouse.up()
-    p.wait_for_function("Math.abs(checkOptics())<.2")
+    poll("Math.abs(checkOptics())<.2")
     print('Tokens checked', js("""async()=>{
       const {fields,applyTheme,presets}=await import('./themes.js')
       const html=document.documentElement,nav=document.querySelector('#nav .nav-lens')
@@ -133,7 +139,7 @@ with sync_playwright() as pw:
     click('summary:has-text("Коллекция")')
     for i, button in enumerate(p.locator('[data-tone]').all()):
         button.click()
-        p.wait_for_function('n=>played.length===n',arg=i+1)
+        poll('n=>played.length===n',arg=i+1)
     assert js('played.length')==13
     click('[data-enable=sound]')
     click('[data-tone=Zen]')
@@ -160,7 +166,7 @@ with sync_playwright() as pw:
     p.select_option('[data-event=timer] [data-vib]','custom')
     p.fill('[data-event=timer] .pattern input','30, 20, 50')
     click('[data-play=timer]')
-    p.wait_for_function('n=>played.length===n',arg=14)
+    poll('n=>played.length===n',arg=14)
     assert js('buzz.at(-1)')==[30,20,50]
     click(close)
     for button in ['#backup','#lite']:
@@ -186,11 +192,11 @@ with sync_playwright() as pw:
       startRest(8)
       state.rest.end=Date.now()+4200;tick();tick()
     }""")
-    p.wait_for_function('n=>played.length===n',arg=2)
+    poll('n=>played.length===n',arg=2)
     js('expire()')
-    p.wait_for_function('n=>played.length===n',arg=3)
+    poll('n=>played.length===n',arg=3)
     js("startRest(1,'timer')")
-    p.wait_for_function('n=>played.length===n',arg=4)
+    poll('n=>played.length===n',arg=4)
     assert abs(js('played.at(-1)')-1)<.01
     print('OK offline restart, custom timer, automatic rest warning once and end signal')
     p.set_viewport_size(dict(width=320,height=660))

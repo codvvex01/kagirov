@@ -13,6 +13,7 @@ def point(dest):
  tmp=Path('next')
  tmp.symlink_to(dest,target_is_directory=True)
  tmp.replace('kgrv-ai-test')
+genesis='kgrv-30-test-1' in (base/'sw.js').read_text()
 point(base)
 class Handler(SimpleHTTPRequestHandler):
  def log_message(self,*a):pass
@@ -58,12 +59,17 @@ with sync_playwright() as pw:
   Object.assign(chat,{title:'Сохранить',count:1,last:Date.now()})
   await db.saveChat(chat,[[0,{role:'user',time:Date.now(),content:'Старое сообщение'}]])
  }''')
- p.click('[data-ai=claude]')
+ if genesis:
+  p.evaluate("""async()=>{
+    const d=await import('./daily.js?v=kgrv-30-test-1')
+    await d.change(n=>n.rows.push(d.stamped('water',{date:'2026-03-19',time:'12:00',ml:300})))
+  }""")
+ p.click('[data-ai=unified]' if genesis else '[data-ai=claude]')
  p.click('[data-action=local]')
  p.fill('.aiComposer textarea','Старый черновик')
  p.click('[data-action=back]')
  p.wait_for_timeout(300)
- assert p.evaluate("(async()=> (await caches.keys()).some(k=>k.endsWith('kgrv-22-test-6')))()")
+ assert ('kgrv-30-test-1' if genesis else 'kgrv-22-test-6') in str(p.evaluate('caches.keys()'))
  p.evaluate("""async()=>{
   const db=await import('./ai/store.js')
   const chat=db.newChat('chatgpt')
@@ -89,7 +95,7 @@ with sync_playwright() as pw:
  with p.expect_download(timeout=10000) as ev:
   p.evaluate("async()=>await (await import('./backup.js')).exportBackup(true)")
  old=ev.value.path().read_text()
- assert json.loads(old)['payload']['version']==1
+ assert json.loads(old)['payload']['version']==(2 if genesis else 1)
  chats=db_snapshot()
  before=p.evaluate("""async()=>{const {state}=await import('./core.js')
  await (await import('./training.js')).startWorkout(state.programs[0].days[0],undefined,state.programs[0].id)
@@ -97,40 +103,50 @@ with sync_playwright() as pw:
  assert json.loads(before)['session']
  c.route('https://**',lambda route:route.abort())
  point(build)
- print('starting update from 2.2')
+ print('starting update',base)
  print(p.evaluate("""async()=>{
   const reg=await navigator.serviceWorker.ready
-  const changed=new Promise(ok=>navigator.serviceWorker.addEventListener('controllerchange',()=>ok('new controller'),{once:true}))
   await reg.update()
-  return changed
+  await new Promise((ok,no)=>{
+   const timeout=setTimeout(()=>no(Error("install timeout")),25000)
+   function poll(){
+    if(!reg.waiting||reg.waiting.state!=='installed')return setTimeout(poll,50)
+    clearTimeout(timeout);ok()
+   }
+   poll()
+  })
+  return "ready, existing workout still controlled by old worker"
  }"""))
  assert p.evaluate("async()=>JSON.stringify((await import('./core.js')).state)")==before
+ p.close()
+ p=c.new_page()
+ p.wait_for_timeout(500)
  c.set_offline(True)
- p.reload()
+ p.goto(url)
  p.click('[data-tab="0"]')
  p.wait_for_selector('[data-ai=unified]')
  assert p.evaluate("getComputedStyle(document.querySelector('.nav-lens')).backgroundColor").startswith('rgba(0, 0, 0, 0)')
  assert db_snapshot()==chats
- print('OK 2.2 test-6 to Genesis offline restart with identical chat history, attachments, drafts, preferences, memory and session')
+ print('OK legacy test-6 to Genesis offline restart with identical chat history, attachments, drafts, preferences, memory and session')
  p.evaluate("async()=> (await import('./ai/store.js')).forgetToken('local-session-fixture')")
- assert p.evaluate("""async()=>{const {state,media}=await import('./core.js?v=kgrv-30-test-1')
+ assert p.evaluate("""async()=>{const {state,media}=await import('./core.js?v=kgrv-30-test-2')
  const ph=state.photos[0];return (await media(ph.id)).size>0&&(await media(ph.thumb)).size>0}""")
- assert p.evaluate("async()=> (await import('./core.js?v=kgrv-30-test-1')).state")==dict(json.loads(before),daily=None)
+ assert p.evaluate("async()=> (await import('./core.js?v=kgrv-30-test-2')).state")==({'daily':None,**json.loads(before)})
  assert p.evaluate("""async old=>{
-  const {inspect}=await import('./backup.js?v=kgrv-30-test-1')
+  const {inspect}=await import('./backup.js?v=kgrv-30-test-2')
   const result=await inspect(old)
   const bad=JSON.parse(old)
   bad.payload.data.photos=[]
   try{await inspect(JSON.stringify(bad));return false}catch{}
-  return result.put.length===2&&result.data.profile.name==='Запись'&&!result.data.daily
+  return result.put.length===2&&result.data.profile.name==='Запись'&&(result.data.daily?.rows.length===1||!result.data.daily)
  }""",old)
- print('OK 2.2 full export, 3.0 inspect and checksum rejection')
+ print('OK legacy full export, 3.0 inspect and checksum rejection')
  print('updated caches',p.evaluate('caches.keys()'))
- assert p.evaluate("async()=> (await caches.keys()).every(k=>k.endsWith('kgrv-30-test-1'))")
+ assert p.evaluate("async()=> (await caches.keys()).every(k=>k.endsWith('kgrv-30-test-2'))")
  c.set_offline(True)
  p.reload()
  p.click('[data-tab="0"]')
- p.evaluate("async()=> (await import('./ai/shell.js?v=kgrv-30-test-1')).openAssistant('claude')")
+ p.evaluate("async()=> (await import('./ai/shell.js?v=kgrv-30-test-2')).openAssistant('claude')")
  p.click('[data-action=local]')
  p.wait_for_selector('.aiComposer textarea:enabled')
  expect(p.locator('.aiComposer textarea')).to_have_value('Старый черновик')

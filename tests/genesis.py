@@ -78,6 +78,7 @@ with sync_playwright() as pw:
  tab(0);click('.intelligence')
  click('[data-action=model]')
  click('[data-id=claude-sonnet-5]')
+ p.wait_for_selector('#sheet',state='hidden')
  p.fill('.aiComposer textarea','Черновик')
  click('[data-action=model]')
  click('[data-id=gpt-6-luna]')

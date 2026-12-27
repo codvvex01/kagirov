@@ -7,6 +7,15 @@ import {exerciseCount,setCount} from './editor.js'
 import {volume,latestRecord,fmt} from './stats.js'
 import {timer,stopwatch,plates} from './tools.js'
 import {openAssistant} from './ai/shell.js?v=kgrv-2-2-1'
+// Completed sessions are replaced, never edited in place by the history editor.
+const records=new WeakMap()
+function currentRecord(rows){
+ const cached=records.get(rows)
+ if(cached&&cached.rows.length===rows.length&&rows.every((r,i)=>cached.rows[i]===r))return cached.value
+ const value=latestRecord(rows)
+ records.set(rows,{rows:rows.slice(),value})
+ return value
+}
 const logo=`<svg width="35" height="31" viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M1 33 12 3h9L10 33zM19 17 31 3h11L27 19l6 14H22l-5-12z"/></svg>`
 const headerDate=new Intl.DateTimeFormat('ru-RU',{weekday:'short',day:'numeric',month:'long'})
 export function home(host){
@@ -19,7 +28,7 @@ export function home(host){
  const scheduled=!!p?.days.length
  const rest=scheduled&&!item&&!complete
  const recent=state.history.filter(h=>h.date>=start&&h.date<=now)
- const record=latestRecord(state.history)
+ const record=currentRecord(state.history)
  const hour=new Date().getHours(),greeting=hour<5?'Доброй ночи':hour<12?'Доброе утро':hour<18?'Добрый день':'Добрый вечер'
  const title=focus?.name||(complete?'Тренировка завершена':rest?'День отдыха':p?'Нет тренировок':'Выберите программу')
  const tag=focus?'Сегодня':complete?'Выполнено':rest?'Восстановление':'Тренировки'
