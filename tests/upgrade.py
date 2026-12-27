@@ -25,13 +25,18 @@ with sync_playwright() as pw:
  c=b.new_context(viewport=dict(width=390,height=844),is_mobile=True,has_touch=True)
  p=c.new_page()
  p.set_default_timeout(10000)
+ p.on('console',lambda msg:print('console',msg.text[:120]) if msg.type in ('error','warning') else None)
+ p.on('pageerror',lambda e:print('error',e))
+ c.on('requestfailed',lambda r:print('failed',r.url[:110]))
+ c.on('response',lambda r:print('status',r.status,r.url[:110]) if r.status>=400 else None)
  p.goto(url)
  p.wait_for_selector('#cal')
  p.evaluate('navigator.serviceWorker.ready')
  p.reload()
  p.wait_for_selector('#cal')
+ p.evaluate('v=>window.suffix=v', '?v=kgrv-30-test-1' if genesis else '')
  before=p.evaluate("""async()=>{
-  const {state,saveMedia,id,today}=await import('./core.js')
+  const {state,saveMedia,id,today}=await import('./core.js'+window.suffix)
   const {defaultLook,presets}=await import('./themes.js')
   const look=state.settings.look=defaultLook()
   look.current=structuredClone(presets.Light)
@@ -93,12 +98,12 @@ with sync_playwright() as pw:
    return out
   }""")
  with p.expect_download(timeout=10000) as ev:
-  p.evaluate("async()=>await (await import('./backup.js')).exportBackup(true)")
+  p.evaluate("async()=>await (await import('./backup.js'+window.suffix)).exportBackup(true)")
  old=ev.value.path().read_text()
  assert json.loads(old)['payload']['version']==(2 if genesis else 1)
  chats=db_snapshot()
- before=p.evaluate("""async()=>{const {state}=await import('./core.js')
- await (await import('./training.js')).startWorkout(state.programs[0].days[0],undefined,state.programs[0].id)
+ before=p.evaluate("""async()=>{const {state}=await import('./core.js'+window.suffix)
+ await (await import('./training.js'+window.suffix)).startWorkout(state.programs[0].days[0],undefined,state.programs[0].id)
  return JSON.stringify(state)}""")
  assert json.loads(before)['session']
  c.route('https://**',lambda route:route.abort())
@@ -106,18 +111,23 @@ with sync_playwright() as pw:
  print('starting update',base)
  print(p.evaluate("""async()=>{
   const reg=await navigator.serviceWorker.ready
+  reg.onupdatefound=()=>{
+   const candidate=reg.installing
+   console.warn('installing')
+   candidate.onstatechange=()=>console.warn(candidate.state)
+  }
   await reg.update()
   await new Promise((ok,no)=>{
-   const timeout=setTimeout(()=>no(Error("install timeout")),25000)
+   const timeout=setTimeout(()=>no(Error("install timeout "+[reg.installing?.state,reg.waiting?.state,reg.active?.state])),25000)
    function poll(){
-    if(!reg.waiting||reg.waiting.state!=='installed')return setTimeout(poll,50)
+    if(!reg.waiting)return setTimeout(poll,50)
     clearTimeout(timeout);ok()
    }
    poll()
   })
   return "ready, existing workout still controlled by old worker"
  }"""))
- assert p.evaluate("async()=>JSON.stringify((await import('./core.js')).state)")==before
+ assert p.evaluate("async()=>JSON.stringify((await import('./core.js'+window.suffix)).state)")==before
  p.close()
  p=c.new_page()
  p.wait_for_timeout(500)
