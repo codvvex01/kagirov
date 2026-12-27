@@ -15,6 +15,7 @@ def point(dest):
  tmp.replace('kgrv-ai-test')
 source_version=(base/'sw.js').read_text().split("'")[1]
 genesis=source_version.startswith('kgrv-30-test-')
+target_version=(build/'sw.js').read_text().split("'")[1]
 point(base)
 class Handler(SimpleHTTPRequestHandler):
  # Checkout timestamps can be newer than the generated build. Simulate a
@@ -116,41 +117,32 @@ with sync_playwright() as pw:
  c.route('https://**',lambda route:route.abort())
  point(build)
  print('starting update',base)
- print(p.evaluate("""async()=>{
+ p.evaluate("""async()=>{
   const reg=await navigator.serviceWorker.ready
-  reg.onupdatefound=()=>{
-   const candidate=reg.installing
-   console.warn('installing')
-   candidate.onstatechange=()=>console.warn(candidate.state)
-  }
+  const change=new Promise(resolve=>navigator.serviceWorker.addEventListener('controllerchange',()=>resolve(true),{once:true}))
   await reg.update()
-  await new Promise((ok,no)=>{
-   const timeout=setTimeout(()=>no(Error("install timeout "+[reg.installing?.state,reg.waiting?.state,reg.active?.state])),25000)
-   function poll(){
-    if(!reg.waiting)return setTimeout(poll,50)
-    clearTimeout(timeout);ok()
-   }
-   poll()
-  })
-  return "ready, existing workout still controlled by old worker"
- }"""))
+  await Promise.race([change,new Promise((_,no)=>setTimeout(()=>no(Error("activation timeout")),20000))])
+ }""")
+ p.wait_for_timeout(300)
  assert p.evaluate("async()=>JSON.stringify((await import('./core.js'+window.suffix)).state)")==before
+ assert any(key.endswith(source_version) for key in p.evaluate("caches.keys()"))
  p.close()
  p=c.new_page()
  p.wait_for_timeout(500)
  c.set_offline(True)
  p.goto(url)
+ p.evaluate("v=>window.current=v",target_version)
  p.click('[data-tab="0"]')
  p.wait_for_selector('[data-ai=unified]')
  assert p.evaluate("getComputedStyle(document.querySelector('.nav-lens')).backgroundColor").startswith('rgba(0, 0, 0, 0)')
  assert db_snapshot()==chats
  print('OK legacy to Genesis offline restart with identical chat history, attachments, drafts, preferences, memory and session')
  p.evaluate("async()=> (await import('./ai/store.js')).forgetToken('local-session-fixture')")
- assert p.evaluate("""async()=>{const {state,media}=await import('./core.js?v=kgrv-30-test-3')
+ assert p.evaluate("""async()=>{const {state,media}=await import('./core.js?v='+window.current)
  const ph=state.photos[0];return (await media(ph.id)).size>0&&(await media(ph.thumb)).size>0}""")
- assert p.evaluate("async()=> (await import('./core.js?v=kgrv-30-test-3')).state")==({'daily':None,**json.loads(before)})
+ assert p.evaluate("async()=> (await import('./core.js?v='+window.current)).state")==({'daily':None,**json.loads(before)})
  assert p.evaluate("""async old=>{
-  const {inspect}=await import('./backup.js?v=kgrv-30-test-3')
+  const {inspect}=await import('./backup.js?v='+window.current)
   const result=await inspect(old)
   const bad=JSON.parse(old)
   bad.payload.data.photos=[]
@@ -159,11 +151,15 @@ with sync_playwright() as pw:
  }""",old)
  print('OK legacy full export, 3.0 inspect and checksum rejection')
  print('updated caches',p.evaluate('caches.keys()'))
- assert p.evaluate("async()=> (await caches.keys()).every(k=>k.endsWith('kgrv-30-test-3'))")
+ for attempt in range(60):
+  if p.evaluate("async()=> (await caches.keys()).every(k=>k.endsWith(window.current))"):break
+  p.wait_for_timeout(100)
+ else:raise AssertionError(p.evaluate('caches.keys()'))
  c.set_offline(True)
  p.reload()
+ p.evaluate("v=>window.current=v",target_version)
  p.click('[data-tab="0"]')
- p.evaluate("async()=> (await import('./ai/shell.js?v=kgrv-30-test-3')).openAssistant('claude')")
+ p.evaluate("async()=> (await import('./ai/shell.js?v='+window.current)).openAssistant('claude')")
  p.click('[data-action=local]')
  p.wait_for_selector('.aiComposer textarea:enabled')
  expect(p.locator('.aiComposer textarea')).to_have_value('Старый черновик')

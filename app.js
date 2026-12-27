@@ -1,3 +1,4 @@
+import {watchUpdates} from './update.js?v=kgrv-2-2-1'
 import {eventsFor} from './schedule.js'
 import {initSound} from './signals.js'
 import {applyTheme} from './themes.js'
@@ -173,5 +174,5 @@ try{
  window.addEventListener('focus',checkDate)
  const idle=window.requestIdleCallback||((fn)=>setTimeout(fn,120))
  idle(()=>{for(const i of [1,3,4])load(i).catch(()=>{});prepareArt()})
- if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>toast('Не удалось включить офлайн-режим'))
+ watchUpdates(state)
 }catch(e){host.innerHTML='<h1>kgrv</h1><p class="empty">Не удалось открыть локальное хранилище. Проверьте доступ к данным сайта и свободное место.<br>'+esc(e.message)+'</p><button class="btn full">Повторить</button>';host.querySelector('button').onclick=()=>location.reload()}

@@ -1,13 +1,18 @@
 """Generate a scope-locked static test deployment into a separate directory."""
 from pathlib import Path
-import json,re,sys,shutil
+import base64,hashlib,json,re,sys,shutil
 
 root=Path(__file__).resolve().parents[1]
 out=Path(sys.argv[1]).resolve()
 assert root!=out and root not in out.parents and out.name=='kgrv-ai-test'
-version='kgrv-30-test-3'
 sw=(root/'sw.js').read_text()
 files=re.findall('"([^"]+)"',sw.split(']')[0])+re.findall("'([^']+)'",sw.split('parsers=[')[1].split(']')[0])+['sw.js','ai/vendor/DOCUMENT-LICENSES.txt','ai/vendor/LICENSES.txt']
+# The worker, builder and all shipped assets contribute to this release.
+# Changing any of them invalidates the module graph without a manual bump.
+digest=hashlib.sha256(Path(__file__).read_bytes())
+for name in sorted(files):
+    digest.update(name.encode()+b'\0'+hashlib.sha256((root/name).read_bytes()).digest())
+version='kgrv-30-test-4-'+digest.hexdigest()[:16]
 out.mkdir(parents=True,exist_ok=True)
 (out/'.nojekyll').touch()
 for name in files:
@@ -26,7 +31,7 @@ for name in files:
     if name=='app.js':
         s=s.replace('const pane=',"""const testRoot=new URL('/kgrv-ai-test/',location.origin)
 if(new URL('./',import.meta.url).href!==testRoot.href||![testRoot.pathname,testRoot.pathname+'index.html'].includes(location.pathname))throw Error('Неверный путь тестовой версии')
-const pane=""").replace("register('./sw.js',{updateViaCache:'none'})","register(new URL('sw.js',testRoot),{scope:testRoot.href,updateViaCache:'none'})")
+const pane=""")
     if name=='sw.js':
         s=s.replace("const PREFIX='forge:'+ROOT+':'","if(ROOT!==new URL('/kgrv-ai-test/',self.location.origin).href)throw Error('Неверная область тестового кэша')\nconst PREFIX='kgrv-ai-test:'+ROOT+':'")
     if name=='core.js':
@@ -45,4 +50,9 @@ const pane=""").replace("register('./sw.js',{updateViaCache:'none'})","register(
     b.write_text(s)
 assert 'kgrv-ai-test.training' in (out/'core.js').read_text()
 assert 'kgrv-ai-test.chats' in (out/'ai/store.js').read_text()
+integrity={name:'sha256-'+base64.b64encode(hashlib.sha256((out/name).read_bytes()).digest()).decode()
+           for name in files if name!='sw.js'}
+worker=out/'sw.js'
+assert 'const INTEGRITY={}' in worker.read_text()
+worker.write_text(worker.read_text().replace('const INTEGRITY={}', 'const INTEGRITY='+json.dumps(integrity,sort_keys=True)))
 print(version,len(files))

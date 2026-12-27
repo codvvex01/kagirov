@@ -1,5 +1,6 @@
 const VERSION='kgrv-2-2-1'
 const FILES=[
+  "update.js",
   "backup-codec.js","validation.js","life.js","schedule.js","overview.js","daily.js","genesis.css","food.js","nutrition.js","vision.js",
   "themes.js","palette.css","signals.js","studio.js","studio.css","picker.js",
   "ai/api.js","ai/daily.js",
@@ -70,39 +71,93 @@ const parsers=['ai/vendor/pdf.js','ai/vendor/pdf.worker.js','ai/vendor/office.js
 const ROOT=self.registration.scope
 const PREFIX='forge:'+ROOT+':'
 const CACHE=PREFIX+VERSION
-// A new CacheStorage name alone does not invalidate shared HTTP caches.
-// Keep the request and lookup keys identical for the lifetime of a release.
-function asset(path){
+// Populated by the Pages builder. Cache.addAll commits the complete release
+// in one batch only after all responses pass their integrity checks.
+const INTEGRITY={}
+const documents=new Map()
+const valid=v=>typeof v==='string'&&/^kgrv-[a-z0-9-]{1,72}$/.test(v)
+function asset(path,version=VERSION){
  const url=new URL(path,ROOT)
- if(/\.(html|js|css)$/.test(path))url.searchParams.set('v',VERSION)
+ if(/\.(html|js|css)$/.test(path))url.searchParams.set('v',version)
  return url.href
 }
+const resource=path=>new Request(asset(path),{
+ cache:'reload',redirect:'error',credentials:'omit',integrity:INTEGRITY[path]||''
+})
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE)
- await cache.addAll(FILES.map(f=>new Request(asset(f),{cache:'reload'})))
+ await cache.addAll(FILES.map(resource))
  const index=await cache.match(asset('index.html'))
  if(!(await index.text()).includes('./app.js?v='+VERSION+'"'))throw Error('Несовместимая версия страницы')
- // Let every open workout finish on its original module graph.
- if(!self.registration.active)await self.skipWaiting()
+ await self.skipWaiting()
 })()))
+
+// Unidentified windows include pre-coordinator builds. Their lazy imports
+// must continue to resolve to their own release, even while offline.
+async function collect(){
+ const keys=await caches.keys()
+ const old=keys.filter(k=>k!==CACHE&&k.startsWith(PREFIX)&&valid(k.slice(PREFIX.length)))
+ if(!old.length)return
+ const live=(await self.clients.matchAll({includeUncontrolled:true,type:'window'}))
+  .filter(c=>c.url.startsWith(ROOT))
+ const ids=new Set(live.map(c=>c.id))
+ for(const id of documents.keys())if(!ids.has(id))documents.delete(id)
+ // The worker may have been evicted between checks. Ask still-open apps
+ // to reidentify. Older releases do not reply, so retain their assets.
+ const unknown=live.filter(c=>!documents.has(c.id))
+ if(unknown.length){
+  for(const client of unknown)client.postMessage({type:'kgrv:identify',scope:ROOT})
+  return
+ }
+ const needed=new Set(live.map(c=>PREFIX+documents.get(c.id)))
+ if(self.registration.installing||self.registration.waiting)return
+ await Promise.all(old.filter(k=>!needed.has(k)).map(k=>caches.delete(k)))
+}
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
- for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==CACHE)await caches.delete(key)
  await self.clients.claim()
+ await collect()
 })()))
+self.addEventListener('message',event=>{
+ const c=event.source,m=event.data
+ if(!c?.url?.startsWith(ROOT)||m?.type!=='kgrv:document'||!valid(m.version))return
+ documents.set(c.id,m.version)
+ c.postMessage({type:'kgrv:active',scope:ROOT,version:VERSION})
+ event.waitUntil(collect())
+})
+
+// Never introduce a newer index into an older module graph. Try a fresh
+// navigation with a bounded wait, falling back to the last complete shell.
+async function navigate(cache){
+ const controller=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),1500)
+ try{
+  const fresh=await fetch(new URL('index.html',ROOT),{cache:'no-store',redirect:'error',credentials:'omit',signal:controller.signal})
+  if(fresh.ok&&fresh.headers.get('Content-Type')?.includes('text/html')){
+   const html=await fresh.clone().text()
+   if(html.includes('./app.js?v='+VERSION+'"')&&html===await (await cache.match(asset('index.html')))?.text())return fresh
+  }
+ }catch{}finally{clearTimeout(timer)}
+ return await cache.match(asset('index.html'))||fetch(resource('index.html'))
+}
 self.addEventListener('fetch',event=>{
  const req=event.request
  if(req.method!=='GET'||req.headers.has('Authorization')||req.cache==='no-store'||!req.url.startsWith(ROOT))return
  const path=req.url.slice(ROOT.length).split(/[?#]/)[0]||'index.html'
  if(!FILES.includes(path)&&!parsers.includes(path))return
  event.respondWith((async()=>{
+  if(path==='index.html'&&req.mode==='navigate')return navigate(await caches.open(CACHE))
+  const version=new URL(req.url).searchParams.get('v')
+  if(valid(version)&&version!==VERSION){
+   const old=await caches.match(asset(path,version),{cacheName:PREFIX+version})
+   return old||fetch(req)
+  }
   const cache=await caches.open(CACHE)
   const hit=await cache.match(asset(path))
-  if(!hit&&parsers.includes(path)){
-   const response=await fetch(asset(path),{cache:'reload',redirect:'error'})
+  if(!hit){
+   const response=await fetch(resource(path))
    if(response.ok)await cache.put(asset(path),response.clone()).catch(()=>{})
    return response
   }
-  if(!hit)return fetch(req)
   const range=req.headers.get('Range')?.match(/^bytes=(\d+)-(\d*)$/)
   if(range){
    const data=await hit.arrayBuffer(),a=Number(range[1]),b=range[2]?Math.min(+range[2],data.byteLength-1):data.byteLength-1
