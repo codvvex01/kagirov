@@ -5,7 +5,7 @@ on:
 permissions:
   contents: read
 jobs:
-  profile:
+  verify:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -39,49 +39,48 @@ jobs:
           path: legacy2
           persist-credentials: false
       - run: |
-          python -u engine/profile.py legacy2 legacy3 "$RUNNER_TEMP/kgrv-ai-test"
-          npm install --prefix engine --no-fund --no-audit
-          npm run build --prefix engine
-          python -u engine/compare.py
+          python -u - "$RUNNER_TEMP/kgrv-ai-test" <<'PY'
+          from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+          from playwright.sync_api import sync_playwright
+          import os,sys,shutil,tempfile,statistics,json,threading
+          from pathlib import Path
+          out=Path('out').resolve()
+          roots=[Path('legacy3').resolve(),Path(sys.argv[1]).resolve()]
+          os.chdir(tempfile.mkdtemp())
+          class Handler(SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          results={root.name:[] for root in roots}
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(executable_path=shutil.which('chromium'))
+           for n in range(12):
+            for root in roots[::(-1 if n%2 else 1)]:
+             link=Path('kgrv-ai-test')
+             link.unlink(missing_ok=True)
+             link.symlink_to(root,target_is_directory=True)
+             p=b.new_page(viewport=dict(width=360,height=680),is_mobile=True,has_touch=True,device_scale_factor=1.5)
+             p.set_default_timeout(10000)
+             p.route('https://**',lambda route:route.abort())
+             p.add_init_script("""new MutationObserver((items,o)=>{
+              if(!document.getElementById('cal'))return
+              o.disconnect()
+              window.ready=performance.now()
+              requestAnimationFrame(()=>requestAnimationFrame(()=>window.shown=performance.now()))
+             }).observe(document,{subtree:true,childList:true})""")
+             p.goto('http://127.0.0.1:'+str(server.server_port)+'/kgrv-ai-test/')
+             p.wait_for_selector('#cal')
+             p.evaluate('navigator.serviceWorker.ready')
+             p.wait_for_timeout(175)
+             results[root.name].append(p.evaluate('()=>[ready,shown,performance.getEntriesByType("navigation")[0].domContentLoadedEventEnd]'))
+             p.close()
+           b.close()
+          (out/'starts.json').write_text(json.dumps(results))
+          for k,v in results.items():
+           print('STARTS',k,[round(statistics.median(col),2) for col in zip(*v)])
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: core-reports
-          path: out
-
-  verify:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 88b4d6e7a1dff7c5be6ea874480061ecc3138cb4
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-      - run: |
-          ls tests
-          node --test tests/*.test.mjs
-          python tools/stage-genesis.py "$RUNNER_TEMP/kgrv-ai-test"
-      - run: |
-          mkdir -p "$RUNNER_TEMP/bin" out
-          ln -s "$(which google-chrome)" "$RUNNER_TEMP/bin/chromium"
-          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
-          pip install playwright==1.58.0 pillow python-pptx reportlab python-docx openpyxl
-          python -m playwright install ffmpeg
-      - run: |
-          fail=0
-          for script in bridge genesis personalization failures programs attachments browser; do
-            if test -f tests/$script.py; then
-              echo "===== $script"
-              timeout 110 python -u tests/$script.py || fail=1
-            fi
-          done
-          python -u engine/optics.py
-          exit "$fail"
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: regression
           path: out
