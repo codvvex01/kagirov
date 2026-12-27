@@ -13,7 +13,8 @@ def point(dest):
  tmp=Path('next')
  tmp.symlink_to(dest,target_is_directory=True)
  tmp.replace('kgrv-ai-test')
-genesis='kgrv-30-test-1' in (base/'sw.js').read_text()
+source_version=(base/'sw.js').read_text().split("'")[1]
+genesis=source_version.startswith('kgrv-30-test-')
 point(base)
 class Handler(SimpleHTTPRequestHandler):
  # Checkout timestamps can be newer than the generated build. Simulate a
@@ -40,7 +41,7 @@ with sync_playwright() as pw:
  p.evaluate('navigator.serviceWorker.ready')
  p.reload()
  p.wait_for_selector('#cal')
- p.evaluate('v=>window.suffix=v', '?v=kgrv-30-test-1' if genesis else '')
+ p.evaluate('v=>window.suffix=v', '?v='+source_version if genesis else '')
  before=p.evaluate("""async()=>{
   const {state,saveMedia,id,today}=await import('./core.js'+window.suffix)
   const {defaultLook,presets}=await import('./themes.js')
@@ -72,7 +73,7 @@ with sync_playwright() as pw:
  }''')
  if genesis:
   p.evaluate("""async()=>{
-    const d=await import('./daily.js?v=kgrv-30-test-1')
+    const d=await import('./daily.js'+window.suffix)
     await d.change(n=>n.rows.push(d.stamped('water',{date:'2026-03-19',time:'12:00',ml:300})))
   }""")
  p.click('[data-ai=unified]' if genesis else '[data-ai=claude]')
@@ -80,7 +81,7 @@ with sync_playwright() as pw:
  p.fill('.aiComposer textarea','Старый черновик')
  p.click('[data-action=back]')
  p.wait_for_timeout(300)
- assert ('kgrv-30-test-1' if genesis else 'kgrv-22-test-6') in str(p.evaluate('caches.keys()'))
+ assert source_version in str(p.evaluate('caches.keys()'))
  p.evaluate("""async()=>{
   const db=await import('./ai/store.js')
   const chat=db.newChat('chatgpt')
