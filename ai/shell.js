@@ -25,11 +25,11 @@ const load=()=>module??=import('./chat.js?v=kgrv-2-2-1').catch(e=>{module=null;t
 const idle=window.requestIdleCallback||((fn)=>setTimeout(fn,120))
 idle(()=>load().catch(()=>{}))
 
-export async function openAssistant(key='claude',unified=false){
+export async function openAssistant(key='claude',unified=false,privacy=false){
  if(document.getElementById('aiSpace')||!Object.hasOwn(assistants,key))return
  const d=document.createElement('dialog')
  d.id='aiSpace'
- d.dataset.assistant=key;d.unified=unified
+ d.dataset.assistant=key;d.unified=unified;d.privacy=privacy
  d.setAttribute('aria-label','kgrv intelligence')
  d.innerHTML=`<div class="aiShell">
   <header class="aiHeader">

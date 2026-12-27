@@ -14,10 +14,7 @@ const valid=r=>{check(validFood(r));return r}
 const addTemplate=(d,r)=>upsert(d,stamped('template',{...r,images:[]}))
 async function record(r,old,saveAs,files=[]){
  valid(r)
- if(saveAs){
-  await change(d=>addTemplate(d,r))
- }
- await put(r,old,files)
+ await put(r,old,files,saveAs?d=>addTemplate(d,r):null)
 }
 function watch(f,calc){
  const out=f.querySelector('output')

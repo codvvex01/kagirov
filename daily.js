@@ -42,18 +42,23 @@ export function notify(message,undo){
  clearTimeout(n.expire);n.expire=setTimeout(()=>n.remove(),8500)
  n.querySelector('button').onclick=guard(async()=>{n.remove();await undo()})
 }
-export async function put(row,old,files=[]){
- const rev=await change(next=>upsert(next,row),undefined,{put:files})
+export async function put(row,old,files=[],extra){
+ const rev=await change(next=>{upsert(next,row);extra?.(next)},undefined,{put:files})
  closeSheet()
  notify('Записано',()=>change(d=>{d.rows=old?d.rows.map(r=>r.id===row.id?old:r):d.rows.filter(r=>r.id!==row.id)},rev,{del:files.map(([k])=>k)}))
 }
 export async function remove(row){
+ const files=[]
+ if(row.images?.length){
+  const {media}=await import('./core.js')
+  for(const k of row.images){const blob=await media(k);if(blob)files.push([k,blob])}
+ }
  const rev=await change(next=>{
   requireValue(next.rows.some(r=>r.id===row.id&&r.rev===row.rev))
   next.rows=next.rows.filter(r=>r.id!==row.id)
- })
+ },undefined,{del:row.images||[]})
  closeSheet()
- notify('Запись удалена',()=>change(d=>d.rows.push(row),rev))
+ notify('Запись удалена',()=>change(d=>d.rows.push(row),rev,{put:files}))
 }
 export function guard(fn){
  let busy=false

@@ -1,3 +1,4 @@
+import {extend,receiveDay,mountDaily} from './daily.js'
 import {assistantTheme} from '../themes.js'
 import {signal} from '../signals.js'
 import {icon,esc,toast,confirmBox} from '../core.js'
@@ -78,6 +79,10 @@ class Workspace{
   this.prefs=prefs
   db.auditThreads().catch(()=>toast('Проверьте историю чатов и вложения. Исходные данные сохранены.'))
   this.hasSession=!!bearer
+  if(d.privacy){
+   await this.resume()
+   return this.handle('settings')
+  }
   if(!bearer)return this.gate()
   // The local chat is usable while the server is checking access.
   const check=navigator.onLine?this.refresh(bearer):null
@@ -461,7 +466,7 @@ class Workspace{
   text.textContent=row.content
   if(user)attachHistory(this,el,row.files)
   if(!user&&!row.interrupted){
-   if(row.proposal){
+   if(row.proposal?.daily){mountDaily(text,row.proposal,this.chat,index).catch(()=>text.textContent='Предложение недоступно.')}else if(row.proposal){
     const chat=this.chat
     import('./proposal.js').then(m=>m.mountProposal(text,row.proposal,chat,index)).then(()=>{
      if(text.isConnected&&this.follow)this.bottom()
@@ -565,6 +570,8 @@ class Workspace{
     return toast('Настройки передачи данных изменились. Проверьте их перед отправкой.')
    }
    const request=workoutRequest(saved,question,previous.filter(r=>!r.model||modelFor(this.key,r.model)),payload.text)
+   if(!await extend(request,saved,question))return
+   if(changed(saved,await db.preferences(this.key)))return toast('Разрешения изменились. Повторите запрос.')
    scope=request.scope
    // Exclude whole pairs after revocation, keeping the original pairing intact.
    const safe=previous.map(row=>row.role==='assistant'&&(row.proposal||row.dailyProposal||row.model&&!modelFor(this.key,row.model)||row.shared?.some(k=>!saved[k]))
@@ -592,7 +599,7 @@ class Workspace{
    box.append(pending);this.bottom()
    if(scope.canEdit)pending.querySelector('[role=status]').textContent='Проверяю программу…'
    await api.generate({key:this.key,model,effort,messages,images:payload.images,signal:task.signal,append,onAccess:a=>this.setAccess(a)})
-   if(!task.signal.aborted)received=await receiveProposal(scope,answer,this.key)
+   if(!task.signal.aborted)received=receiveDay(scope.daily,answer,this.key)??await receiveProposal(scope,answer,this.key)
   }catch(e){
    if(e.status===401||e.status===403){this.setAccess(emptyAccess());this.hasSession=!!await db.token()}
    if(e.name==='QuotaExceededError'||e.message==='conflict')localError(e)
