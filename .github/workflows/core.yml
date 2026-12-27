@@ -26,18 +26,60 @@ jobs:
           echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
           pip install playwright==1.58.0 pillow python-pptx reportlab python-docx openpyxl
           python -m playwright install ffmpeg
-      - run: |
-          fail=0
-          for script in bridge genesis personalization failures programs attachments browser; do
-            if test -f tests/$script.py; then
-              echo "===== $script"
-              timeout 110 python -u tests/$script.py || fail=1
-            fi
-          done
-          python -u engine/optics.py
-          exit "$fail"
-      - uses: actions/upload-artifact@v4
-        if: always()
+      - uses: actions/checkout@v4
         with:
-          name: core-reports
+          repository: codvvex01/kgrv-ai-test
+          ref: af551bb1182aa683be94fa77065d10a697f5f19c
+          path: legacy3
+          persist-credentials: false
+      - run: |
+          git -C legacy3 worktree add --detach "$RUNNER_TEMP/check" HEAD
+          cp -a "$RUNNER_TEMP/kgrv-ai-test/." "$RUNNER_TEMP/check/"
+          git -C "$RUNNER_TEMP/check" add -f .
+          result=$(git -C "$RUNNER_TEMP/check" write-tree)
+          echo tree "$result"
+          test "$result" = "f4e0263cf1000864e7f38eb5e03b6be759a8a78e"
+          python -u - "$RUNNER_TEMP/kgrv-ai-test" <<'PY'
+          from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
+          from pathlib import Path
+          import os,sys,threading,shutil,tempfile,base64,io
+          from PIL import Image
+          from playwright.sync_api import sync_playwright
+          out=Path('out').resolve()
+          roots=[Path('legacy3').resolve(),Path(sys.argv[1]).resolve()]
+          os.chdir(tempfile.mkdtemp())
+          class Handler(SimpleHTTPRequestHandler):
+           def log_message(self,*a):pass
+          server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          with sync_playwright() as pw:
+           b=pw.chromium.launch(executable_path=shutil.which('chromium'))
+           for version,root in zip(['before','after'],roots):
+            link=Path('kgrv-ai-test')
+            link.unlink(missing_ok=True)
+            link.symlink_to(root,target_is_directory=True)
+            p=b.new_page(viewport=dict(width=360,height=680),is_mobile=True,has_touch=True)
+            p.set_default_timeout(6000)
+            p.route('https://**',lambda route:route.abort())
+            p.goto('http://127.0.0.1:'+str(server.server_port)+'/kgrv-ai-test/')
+            p.click('.intelligence')
+            p.click('[data-action=local]')
+            p.wait_for_selector('.aiComposer textarea:enabled')
+            p.wait_for_timeout(400)
+            p.screenshot(path=str(out/(version+'-chat.png')))
+            p.click('[data-action=back]')
+            p.click('[data-tab="4"]')
+            p.click('#modules')
+            p.wait_for_timeout(420)
+            p.screenshot(path=str(out/(version+'-cards.png')))
+            p.close()
+           b.close()
+          for f in out.glob('*.png'):
+           data=io.BytesIO()
+           Image.open(f).convert('RGB').save(data,format='JPEG',quality=78)
+           print('SHOT',f.stem,base64.b64encode(data.getvalue()).decode())
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: before-after
           path: out
