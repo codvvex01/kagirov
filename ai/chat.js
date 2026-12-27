@@ -1,3 +1,4 @@
+import {assistantTheme} from '../themes.js'
 import {signal} from '../signals.js'
 import {icon,esc,toast,confirmBox} from '../core.js'
 import {assistants,mark,modelFor,models,levels} from './models.js'
@@ -25,7 +26,7 @@ export async function start(key,dialog){
 class Workspace{
  constructor(key,dialog){
   this.key=key
-  this.name=assistants[key]
+  this.name='kgrv intelligence'
   this.dialog=dialog
   this.$=s=>this.dialog.querySelector(s)
   this.body=this.$('.aiBody')
@@ -68,9 +69,14 @@ class Workspace{
    if(document.hidden)this.flush().catch(localError)
    else this.sync()
   },opts)
+  if(d.unified){
+   this.recent=(await Promise.all(['claude','chatgpt'].map(db.latest))).filter(Boolean).sort((a,b)=>b.updated-a.updated)[0]
+   if(this.recent)this.key=this.recent.key
+  }
   const {prefs,bearer}=await db.startup(this.key)
   if(!d.open)return
   this.prefs=prefs
+  db.auditThreads().catch(()=>toast('Проверьте историю чатов и вложения. Исходные данные сохранены.'))
   this.hasSession=!!bearer
   if(!bearer)return this.gate()
   // The local chat is usable while the server is checking access.
@@ -201,7 +207,7 @@ class Workspace{
   this.page++
   this.chat=null
   this.body.innerHTML=`<section class="aiGate"><div class="aiOffer">
-   <div class="aiEmblem glass">${mark(this.key)}</div>
+   <span class="eyebrow">kgrv intelligence</span>
    <h1>kgrv <span>AI</span></h1>
    <p>Одна подписка для Claude и ChatGPT.<br>Разбирайте тренировки, следите за прогрессом и составляйте программы.</p>
    <div class="aiPrice between"><div><strong>30 дней</strong><small>Оплата вручную</small></div><b>$10</b></div>
@@ -260,14 +266,23 @@ class Workspace{
   finally{this.finish()}
  }
  async resume(){
-  const latest=await db.latest(this.key)
+  const latest=this.recent||await db.latest(this.key);this.recent=null
   await this.showChat(latest||db.newChat(this.key,this.prefs))
  }
- async select(model,effort){
-  this.chat.model=model;this.chat.effort=effort
+ async family(key){
+  if(this.key!==key)this.prefs=await db.preferences(key)
+  this.key=key
+  this.dialog.dataset.assistant=key
+  assistantTheme(key)
+ }
+ async select(model,effort,key=this.key){
+  await this.flush()
+  const chat={...this.chat,key,model,effort}
+  await db.saveChat(chat,null,{switchFrom:this.chat.key})
+  Object.assign(this.chat,chat)
+  await this.family(key)
   Object.assign(this.prefs,{model,effort})
-  await db.savePrefs(this.key,{model,effort})
-  await db.saveChat(this.chat)
+  await db.savePrefs(key,{model,effort})
   this.sync()
  }
  async flush(){
@@ -298,10 +313,12 @@ class Workspace{
   if(!this.dialog.open)return
   this.$('.aiFileMenu')?.hideMenu?.()
   const page=++this.page
+  await this.family(chat.key)
+  if(page!==this.page||!this.dialog.open)return
   this.chat=chat
   this.$('.aiName').title=db.titleOf(chat)
   this.follow=true
-  if(page!==1)this.body.innerHTML=layout(this.name)
+  if(page!==1)this.body.innerHTML=layout('kgrv intelligence')
   const input=this.$('textarea'),scroll=this.$('.aiScroll')
   input.maxLength=db.draftLimit
   input.disabled=false
@@ -348,7 +365,7 @@ class Workspace{
     ['chart','Разобрать прогресс','Помоги оценить прогресс в тренировках. Какие данные тебе нужны?'],
     ['moon','Спланировать отдых','Как спланировать восстановление между силовыми тренировками?']
    ]
-   box.innerHTML=`<section class="aiStart"><div class="aiEmblem glass">${mark(this.key)}</div>
+   box.innerHTML=`<section class="aiStart"><span class="eyebrow">kgrv intelligence</span>
     <h2>С чего начнём?</h2>
     ${suggestions.map(([glyph,title,text])=>`<button data-action="suggest" data-prompt="${text}">${icon(glyph,19)} ${title} ${icon('arrowUpRight',15)}</button>`).join('')}
    </section>`
@@ -434,7 +451,7 @@ class Workspace{
   this.copies.set(el,row.content)
   const user=row.role==='user'
   el.className=user?'aiUser':'aiReply'
-  el.innerHTML=`${user?'':`<div class="aiByline">${mark(this.key)}${modelFor(this.key,row.model)?.[1]||this.name}</div>`}
+  el.innerHTML=`${user?'':`<div class="aiByline">${Object.values(models).flat().find(r=>r[0]===row.model)?.[1]||this.name}</div>`}
    <div class="aiText"></div>
    ${row.interrupted?'<p class="small muted">Ответ прерван</p>':''}
    <div class="aiActions">${action('copy','copy','Копировать сообщение')}
@@ -547,10 +564,10 @@ class Workspace{
     this.prefs=saved
     return toast('Настройки передачи данных изменились. Проверьте их перед отправкой.')
    }
-   const request=workoutRequest(saved,question,previous,payload.text)
+   const request=workoutRequest(saved,question,previous.filter(r=>!r.model||modelFor(this.key,r.model)),payload.text)
    scope=request.scope
    // Exclude whole pairs after revocation, keeping the original pairing intact.
-   const safe=previous.map(row=>row.role==='assistant'&&(row.proposal||row.shared?.some(k=>!saved[k]))
+   const safe=previous.map(row=>row.role==='assistant'&&(row.proposal||row.dailyProposal||row.model&&!modelFor(this.key,row.model)||row.shared?.some(k=>!saved[k]))
     ?{...row,interrupted:true}:row)
    const messages=api.context(request.system,safe,payload.text)
    if(task.signal.aborted)return
