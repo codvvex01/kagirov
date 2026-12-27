@@ -95,8 +95,15 @@ export function composition(date,x={},old,images=[],back,remember){
  function calc(){
   const parts=[...f.querySelectorAll('fieldset')].map(r=>portion(Object.fromEntries([...r.querySelectorAll('[name]')].map(n=>[n.name,n.value]))))
   check(parts.length&&parts.length<=30&&parts.every(r=>r.unit==='г'),'Добавьте от 1 до 30 ингредиентов в граммах')
+  // A package size correction must not dilute values printed per 100 g.
+  if(estimate&&parts.length===1&&parts[0].basis===bases[0]&&f.elements.yieldG.value){
+   const item=parts[0]
+   parts[0]=portion({...item,...item.input,amount:f.elements.yieldG.value,count:1})
+  }
   const weight=f.elements.yieldG.value||parts.reduce((a,r)=>a+r.amount*r.count,0)
-  return recipe(parts,weight,f.elements.portionG.value||weight)
+  const value=recipe(parts,weight,f.elements.portionG.value||weight)
+  if(estimate&&!(parts.length===1&&parts[0].basis===bases[0]&&!f.elements.yieldG.value))check(value.amount<=value.yieldG,'Съеденная часть больше указанной массы. Уточните массу блюда.')
+  return value
  }
  const f=form(title,body,async v=>{
   if(estimate)check(v.portionG.trim(),'Укажите съеденную массу в граммах')

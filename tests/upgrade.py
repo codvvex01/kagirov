@@ -16,6 +16,12 @@ def point(dest):
 genesis='kgrv-30-test-1' in (base/'sw.js').read_text()
 point(base)
 class Handler(SimpleHTTPRequestHandler):
+ # Checkout timestamps can be newer than the generated build. Simulate a
+ # changed ETag, not a local If-Modified-Since false positive.
+ def do_GET(self):
+  if 'If-Modified-Since' in self.headers:del self.headers['If-Modified-Since']
+  if self.path.endswith('/sw.js'):print('serving',Path('kgrv-ai-test/sw.js').read_text().splitlines()[0])
+  super().do_GET()
  def log_message(self,*a):pass
 s=ThreadingHTTPServer(('127.0.0.1',0),Handler)
 threading.Thread(target=s.serve_forever,daemon=True).start()
@@ -137,7 +143,7 @@ with sync_playwright() as pw:
  p.wait_for_selector('[data-ai=unified]')
  assert p.evaluate("getComputedStyle(document.querySelector('.nav-lens')).backgroundColor").startswith('rgba(0, 0, 0, 0)')
  assert db_snapshot()==chats
- print('OK legacy test-6 to Genesis offline restart with identical chat history, attachments, drafts, preferences, memory and session')
+ print('OK legacy to Genesis offline restart with identical chat history, attachments, drafts, preferences, memory and session')
  p.evaluate("async()=> (await import('./ai/store.js')).forgetToken('local-session-fixture')")
  assert p.evaluate("""async()=>{const {state,media}=await import('./core.js?v=kgrv-30-test-2')
  const ph=state.photos[0];return (await media(ph.id)).size>0&&(await media(ph.thumb)).size>0}""")
