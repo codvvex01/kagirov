@@ -37,8 +37,8 @@ export function initNav(element,onChange) {
     <div aria-hidden="true" class="nav-lens"><canvas></canvas></div>
     ${tabs.map(([title,path],i)=>`<button type="button" data-tab="${i}"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg><span>${title}</span></button>`).join('')}
   </div>`;
+  element.toggleAttribute('data-glass-fallback',!mapsAvailable);
   const rail=element.querySelector('.nav-rail');
-  const body=element.querySelector('.nav-shell');
   const lens=rail.querySelector('.nav-lens');
   const buttons=[...rail.querySelectorAll('button')];
   const center={x:0,v:0}, elastic={x:0,v:0};
@@ -187,12 +187,10 @@ export function initNav(element,onChange) {
     amount=motionQuery.matches ? 0 : Number(getComputedStyle(root).getPropertyValue('--motion').trim() || 1);
     quality=root.dataset.quality || 'auto';
     if(mapsAvailable && quality!=='low' && !removeMaps) {
-      const clearBody=installMap(body,'forge-nav-body',6,8);
-      const clearLens=installMap(lens,'forge-nav-lens',9,12);
+      const clearLens=installMap(lens,'forge-nav-lens',5.5,16,1.52);
       const timer=document.getElementById('mini')
       const clearTimer=timer&&installMap(timer,'forge-mini',6,7)
       removeMaps=()=>{
-        clearBody();
         clearLens();
         clearTimer?.();
       };

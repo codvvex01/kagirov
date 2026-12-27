@@ -28,7 +28,7 @@ void main() {
   if(mask == 0.) {outPixel=vec4(0.);return;}
 
   // Radial surface slope of the convex edge, tangent to the central pane.
-  float bend = 1.-clamp(inset/(radius*(.29+press*.09)),0.,1.);
+  float bend = 1.-clamp(inset/(radius*.20),0.,1.);
   vec3 normal = vec3(dv/max(.1,len)*bend,sqrt(max(0.,1.-bend*bend)));
   vec3 ray = refract(vec3(0.,0.,-1.),normal,1./1.48);
   vec2 uv = gl_FragCoord.xy/size;
@@ -41,8 +41,8 @@ void main() {
   float light = dot(normal.xy,normalize(vec2(-.97+center*.19,.82)));
   float glint = pow(abs(light),7.);
   vec3 tint = mix(vec3(.96,.98,1.),vec3(1.),glint);
-  float alpha = min(.94,.004+edge*(.17+.65*abs(light))+fresnel*.19+glint*.54
-                        +bands.g*(.005+press*.004+bend*.155));
+  float alpha = min(.94,edge*(.18+.65*abs(light))+(fresnel-.04)*.25+glint*.66
+                        +bands.g*bend*(.23+press*.075));
   vec3 rgb = tint + (bands-bands.g)*.55;
   outPixel = vec4(clamp(rgb,0.,1.)*alpha,alpha)*mask;
 }`;
