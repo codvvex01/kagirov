@@ -78,6 +78,10 @@ export function initNav(element,onChange) {
     const sx=1+wide+amount*elastic.x;
     const sy=1+amount*((drag?.held ? .06:drag ? .035:0)-elastic.x*.48);
     lens.style.transform=`translate3d(${100*x}%,0,0) scale(${sx},${sy})`;
+    if(resizePending){
+      resizePending=false;
+      optics?.resize(quality,lensWidth,lensHeight);
+    }
     optics?.render(x,!!drag,dt);
   }
   function select(index) {
@@ -178,10 +182,12 @@ export function initNav(element,onChange) {
     else schedule();
   });
   const root=document.documentElement;
-  let lensWidth=0,lensHeight=0;
+  let lensWidth=0,lensHeight=0,resizePending=false;
   new ResizeObserver(([entry])=>{
     lensWidth=entry.contentRect.width;lensHeight=entry.contentRect.height;
-    optics?.resize(quality,lensWidth,lensHeight);schedule();
+    // WebKit can deliver a second rail size during this same observer pass.
+    // Write the canvas backing size only in the existing animation frame.
+    resizePending=true;schedule();
   }).observe(lens);
   async function settings(){
     amount=motionQuery.matches ? 0 : Number(getComputedStyle(root).getPropertyValue('--motion').trim() || 1);

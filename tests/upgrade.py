@@ -145,11 +145,11 @@ with sync_playwright() as pw:
  assert db_snapshot()==chats
  print('OK legacy to Genesis offline restart with identical chat history, attachments, drafts, preferences, memory and session')
  p.evaluate("async()=> (await import('./ai/store.js')).forgetToken('local-session-fixture')")
- assert p.evaluate("""async()=>{const {state,media}=await import('./core.js?v=kgrv-30-test-2')
+ assert p.evaluate("""async()=>{const {state,media}=await import('./core.js?v=kgrv-30-test-3')
  const ph=state.photos[0];return (await media(ph.id)).size>0&&(await media(ph.thumb)).size>0}""")
- assert p.evaluate("async()=> (await import('./core.js?v=kgrv-30-test-2')).state")==({'daily':None,**json.loads(before)})
+ assert p.evaluate("async()=> (await import('./core.js?v=kgrv-30-test-3')).state")==({'daily':None,**json.loads(before)})
  assert p.evaluate("""async old=>{
-  const {inspect}=await import('./backup.js?v=kgrv-30-test-2')
+  const {inspect}=await import('./backup.js?v=kgrv-30-test-3')
   const result=await inspect(old)
   const bad=JSON.parse(old)
   bad.payload.data.photos=[]
@@ -158,11 +158,11 @@ with sync_playwright() as pw:
  }""",old)
  print('OK legacy full export, 3.0 inspect and checksum rejection')
  print('updated caches',p.evaluate('caches.keys()'))
- assert p.evaluate("async()=> (await caches.keys()).every(k=>k.endsWith('kgrv-30-test-2'))")
+ assert p.evaluate("async()=> (await caches.keys()).every(k=>k.endsWith('kgrv-30-test-3'))")
  c.set_offline(True)
  p.reload()
  p.click('[data-tab="0"]')
- p.evaluate("async()=> (await import('./ai/shell.js?v=kgrv-30-test-2')).openAssistant('claude')")
+ p.evaluate("async()=> (await import('./ai/shell.js?v=kgrv-30-test-3')).openAssistant('claude')")
  p.click('[data-action=local]')
  p.wait_for_selector('.aiComposer textarea:enabled')
  expect(p.locator('.aiComposer textarea')).to_have_value('Старый черновик')
