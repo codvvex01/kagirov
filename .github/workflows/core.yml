@@ -11,10 +11,32 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 033659f23f36b44f9fcb30e563bc6131cc1589f2
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - run: |
+          ls tests
           node --test tests/*.test.mjs
           python tools/stage-genesis.py "$RUNNER_TEMP/kgrv-ai-test"
+      - run: |
+          mkdir -p "$RUNNER_TEMP/bin" out
+          ln -s "$(which google-chrome)" "$RUNNER_TEMP/bin/chromium"
+          echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
+          pip install playwright==1.58.0 pillow python-pptx reportlab python-docx openpyxl
+          python -m playwright install ffmpeg
+      - run: |
+          fail=0
+          for script in core genesis failures programs attachments personalization browser; do
+            if test -f tests/$script.py; then
+              echo "===== $script"
+              timeout 110 python -u tests/$script.py || fail=1
+            fi
+          done
+          exit "$fail"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: core-reports
+          path: out
