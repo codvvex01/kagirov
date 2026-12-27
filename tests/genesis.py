@@ -46,6 +46,9 @@ with sync_playwright() as pw:
  assert len(rows('meal'))==1
  assert app.sent[0]['messages'][-1]['content'][1]['image_url']['url'].startswith('data:image/jpeg;base64,')
  fill('kcal','83')
+ g('back')
+ g('resume')
+ expect(loc('#sheet [name=kcal]').first).to_have_value('83')
  loc('.dailyForm [type=submit]').evaluate('b=>{b.click();b.click()}')
  expect(loc('.intake')).to_contain_text('173 ккал')
  assert len(rows('meal'))==2 and len(app.sent)==1

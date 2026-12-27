@@ -55,7 +55,7 @@ with sync_playwright() as pw:
     original = snapshot()
     plan = original['programs'][0]
     for key, ids in families.items():
-        click('[data-ai='+key+']')
+        app.family(p,key)
         p.wait_for_selector('.aiComposer textarea')
         click('.aiHeader [data-action=settings]')
         for field in ['training', 'changes', 'historyAccess', 'progress', 'measurements']:
@@ -101,10 +101,11 @@ with sync_playwright() as pw:
     expect(loc('.tr-totals strong').last).to_have_text(str(total))
     print('OK saved', total, 'sets in place, training tab refreshed, history and measurements intact')
     c.set_offline(True)
+    click('[data-tab="0"]')
     p.reload()
     p.wait_for_selector('#cal')
     assert snapshot() == changed
-    click('[data-ai=chatgpt]')
+    app.family(p,'chatgpt')
     confirm('[data-undo]')
     expect(loc('.aiPlan')).to_contain_text('восстановлено')
     assert snapshot() == original
@@ -113,7 +114,7 @@ with sync_playwright() as pw:
     assert snapshot() == original
     assert js("async()=>{const {state,media}=await import('./core.js');return (await media(state.photos[0].id)).text()}") == 'sentinel'
     c.set_offline(False)
-    click('[data-ai=chatgpt]')
+    app.family(p,'chatgpt')
     expect(loc('.aiPlan')).to_contain_text('отменены')
     expect(loc('[data-apply],[data-undo]')).to_have_count(0)
     print('OK offline restart, durable undo, photo blob and replay prevention')

@@ -85,8 +85,14 @@ def mock(route):
         return route.fulfill(json={'ok': True}, headers=headers)
     assert path == 'chat/completions' and req.method == 'POST'
     sent.append(req.post_data_json)
-    assert len(req.post_data_buffer) <= 24000
-    if mode in (413, 429, 503):
+    content=sent[-1]['messages'][-1]['content']
+    if isinstance(content,list):
+        images=[x['image_url']['url'] for x in content if x['type']=='image_url']
+        assert 1<=len(images)<=4 and all(s.startswith('data:image/jpeg;base64,') and len(s)<=1048576+23 for s in images)
+        assert len(req.post_data_buffer)-sum(map(len,images))<=28096
+    else:
+        assert len(req.post_data_buffer) <= 24000
+    if mode in (401, 413, 429, 500, 503):
         return route.fulfill(status=mode, json={'error': 'mock'}, headers=headers)
     response = reply[reply.index('```kgrv'):] if req.post_data_json['messages'][-1]['content']=='Создай новую программу' else reply
     chunks = [json.dumps({'choices': [{'delta': {'content': t}}]}) for t in (response[:5], response[5:])]
@@ -98,6 +104,11 @@ def check_size(page):
     assert page.evaluate("""() => [...document.querySelectorAll('html,#aiSpace,.aiGate,.aiScroll,.aiHeader,.home header,.aiFooter')]
         .every(el=>el.scrollWidth<=el.clientWidth+1)""")
 
+
+def family(page,key):
+    # Explicit family entry still used from profile. Unified launcher has a separate mixed-history test.
+    page.wait_for_selector('#cal')
+    page.evaluate("async k=>(await import('./ai/shell.js?v=kgrv-2-2-1')).openAssistant(k)",key)
 
 def exercise(page):
     global mode
@@ -114,21 +125,19 @@ def exercise(page):
     def check_header():
         page.wait_for_selector('#cal')
         buttons = loc('.home header .row button')
-        assert buttons.evaluate_all("bs=>bs.map(b=>b.getAttribute('aria-label'))") == ['Календарь', 'Claude', 'ChatGPT']
-        for key in ['claude', 'chatgpt']:
-            logo = loc(f'[data-ai={key}] img')
-            expect(logo).to_be_visible()
-            logo.evaluate('el=>el.decode()')
-            click(f'[data-ai={key}]')
-            expect(loc('#aiSpace[open] [name=promo]')).to_be_visible()
-            click('[data-action=back]')
+        assert buttons.evaluate_all("bs=>bs.map(b=>b.getAttribute('aria-label'))") == ['Календарь', 'kgrv intelligence']
+        expect(loc('.intelligence img')).to_have_count(0)
+        expect(loc('.intelligence')).to_have_text('kgrv intelligence')
+        click('.intelligence')
+        expect(loc('#aiSpace[open] [name=promo]')).to_be_visible()
+        click('[data-action=back]')
     check_header()
     assert page.evaluate('async()=> (await navigator.serviceWorker.ready).scope') == url
     page.reload()
     check_header()
     assert page.evaluate('!!navigator.serviceWorker.controller')
     assert loc('#nav .nav-lens').is_visible()
-    for i, title in enumerate(['Тренировки', 'Прогресс', 'Дневник', 'Профиль'], 1):
+    for i, title in enumerate(['Тренировки', 'Питание', 'Жизнь', 'Профиль'], 1):
         click(f'[data-tab="{i}"]')
         expect(loc('#content h1')).to_have_text(title)
     click('[data-tab="0"]')
@@ -149,7 +158,7 @@ def exercise(page):
       await saveMedia({put:[[key,blob],[key+'-small',blob]]})
     }""")
     original = page.evaluate("async()=>JSON.stringify((await import('./core.js')).state)")
-    click('[data-ai=claude]')
+    family(page,'claude')
     check_size(page)
     fill('[name=promo]', 'invalid')
     click('.aiGate form button')
@@ -157,7 +166,8 @@ def exercise(page):
     fill('[name=promo]', 'test-only')
     click('.aiGate form button')
     click('[data-action=model]')
-    expect(loc('[data-do=model]:enabled')).to_have_count(1)
+    expect(loc('[data-do=model]:enabled')).to_have_count(2)
+    expect(loc('[data-do=model]')).to_have_count(17)
     click('[data-id=claude-sonnet-5]')
     click('[data-action=effort]')
     expect(loc('[data-do=effort]')).to_have_count(2)
@@ -246,7 +256,7 @@ def exercise(page):
     expect(loc('[data-do=open]')).to_have_count(1)
     click('.sheetClose')
     click('[data-action=back]')
-    click('[data-ai=chatgpt]')
+    family(page,'chatgpt')
     expect(loc('.aiComposer textarea')).to_have_value('')
     click('[data-action=model]')
     click('[data-id=gpt-6-luna]')
@@ -291,7 +301,7 @@ def exercise(page):
     click('[data-action=back]')
     page.context.set_offline(True)
     page.reload()
-    click('[data-ai=claude]')
+    family(page,'claude')
     expect(loc('.aiComposer textarea')).to_have_value('черновик')
     expect(loc('.aiConnection')).to_contain_text('Нет интернета')
     page.wait_for_selector('.aiReply table')
@@ -302,6 +312,7 @@ def exercise(page):
     expect(loc('#content h1')).to_have_text('Тренировки')
     click('[data-tab="0"]')
     click('[data-tab="3"]')
+    click('[data-g=diary]')
     loc('.dj-tabs button').last.click()
     expect(loc('.dj-tile img')).to_have_attribute('src', re.compile('^blob:'))
     loc('.dj-tile img').evaluate('img=>img.decode()')
@@ -314,7 +325,7 @@ def exercise(page):
     click('[data-tab="0"]')
     page.context.set_offline(False)
     page.reload()
-    click('[data-ai=claude]')
+    family(page,'claude')
     expect(loc('.aiComposer textarea')).to_have_value('без сети')
     expect(loc('[data-action=effort]')).to_contain_text('Высокий')
     # Simulate another tab revoking consent between opening a chat and sending.
@@ -332,11 +343,11 @@ def exercise(page):
         (await (await caches.open(k)).keys()).some(r=>r.url.includes('workers.dev')||r.headers.has('authorization'))))).some(Boolean)""")
     print('OK cancel, offline PWA restart, drafts, model preference, cache isolation')
     status['expires_at'] = 1
-    click('[data-ai=chatgpt]')
+    family(page,'chatgpt')
     expect(loc('.aiStatus')).to_contain_text('истекла')
     click('[data-action=back]')
     status['expires_at'] = None
-    click('[data-ai=chatgpt]')
+    family(page,'chatgpt')
     fill('.aiComposer textarea', 'Вопрос')
     count = len(sent)
     mode = 'revoked'
@@ -345,7 +356,7 @@ def exercise(page):
     assert len(sent) == count
     click('[data-action=back]')
     mode = 'ok'
-    click('[data-ai=claude]')
+    family(page,'claude')
     fill('[name=promo]', 'test-only')
     click('.aiGate form button')
     page.wait_for_selector('.aiComposer')
@@ -405,7 +416,7 @@ def check_startup(browser):
           window.calls=[]
           window.hold=new Promise(ok=>window.release=ok)
           const t=performance.now()
-          document.querySelector('[data-ai='+key+']').click()
+          document.querySelector('.intelligence').click()
           if(!document.querySelector('#aiSpace[open] .aiComposer'))throw Error('late shell')
           return performance.now()-t
         }""", key)
@@ -441,13 +452,13 @@ if __name__ == '__main__':
             check_size(mobile)
             mobile.click('[data-action=back]')
             check_size(mobile)
-            mobile.click('[data-ai=chatgpt]')
+            mobile.click('.intelligence')
         print('OK viewport checks')
         desktop = browser.new_page(viewport=dict(width=1280,height=800))
         desktop.set_default_timeout(5000)
         desktop.route(worker+'**', mock)
         desktop.goto(url)
-        desktop.click('[data-ai=chatgpt]')
+        desktop.click('.intelligence')
         desktop.click('[data-action=local]')
         expect(desktop.locator('.aiComposer textarea')).to_be_enabled()
         # Switch in the same event loop turn as an edit. The old editor must

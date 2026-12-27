@@ -123,7 +123,7 @@ with sync_playwright() as pw:
     click(close)
     click('[data-tab="0"]')
     for name in ['claude','chatgpt']:
-        click('[data-ai='+name+']')
+        app.family(p,name)
         p.wait_for_selector('#aiSpace')
         assert js("document.documentElement.style.getPropertyValue('--p-accent')")==('#0a141e80' if name=='claude' else '#ad3800')
         click('[data-action=back]')
@@ -176,7 +176,7 @@ with sync_playwright() as pw:
     js("async()=>await (await import('./core.js')).save(true)")
     c.set_offline(True)
     p.reload()
-    p.wait_for_selector('#cal')
+    p.wait_for_selector('#colors')
     assert js('document.documentElement.hasAttribute("data-light")')
     click('[data-tab="4"]')
     js("""async()=>{
