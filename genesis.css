@@ -34,3 +34,10 @@
 @media(max-width:390px){.home .brand{gap:3px;letter-spacing:.04em}.home .brand svg{width:26px}.intelligence{padding-inline:9px;font-size:14px}.homeIdentity #date{font-size:11px}}
 @media(max-width:345px){.intelligence{font-size:13px;padding-inline:7px}.home header,.home header .row{gap:4px}.home .brand{font-size:16px}.home .brand svg{width:22px}#aiSpace .aiName{font-size:13px}}
 
+.dishes:empty{display:none}.dishes>div{flex:0 0 154px;text-align:center}.dishes img{width:154px;height:118px;object-fit:contain;border-radius:16px}.dishes button{font-size:.8rem;margin-inline:6px;color:var(--ui-action,var(--accent))}
+.mealGroup{border-top:1px solid var(--line);padding-block:12px}
+.gen .line small{display:block;margin-top:5px}
+.intake{background-image:radial-gradient(ellipse at 108% -40%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 65%)!important}
+.intake .big small{font-size:1.15rem;letter-spacing:-.03em}
+.dailyForm output{font-size:1.16rem}
+

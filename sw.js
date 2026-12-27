@@ -1,6 +1,6 @@
 const VERSION='kgrv-2-2-1'
 const FILES=[
-  "daily.js","genesis.css",
+  "daily.js","genesis.css","food.js","nutrition.js","vision.js",
   "themes.js","palette.css","signals.js","studio.js","studio.css","picker.js",
   "ai/api.js",
   "ai/attachments.js",
