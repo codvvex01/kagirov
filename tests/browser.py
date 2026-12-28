@@ -9,13 +9,16 @@ import threading
 from playwright.sync_api import sync_playwright, expect
 
 
+stage=os.environ.get('KGRV_STAGE')
+mount='/kgrv-ai-test' if stage else '/kagirov'
+
 class Handler(SimpleHTTPRequestHandler):
     def do_GET(self):
         # Serve the production subpath. Simulate an edge with stale home.js
         # at the old URL, even for a brand new browser profile.
-        if not self.path.startswith('/kagirov/'):
+        if not self.path.startswith(mount+'/'):
             return self.send_error(404)
-        self.path = self.path[len('/kagirov'):]
+        self.path = self.path[len(mount):]
         if self.path == '/home.js':
             self.send_response(200)
             self.send_header('Content-Type', 'text/javascript')
@@ -28,11 +31,11 @@ class Handler(SimpleHTTPRequestHandler):
         pass
 
 
-os.chdir(Path(__file__).resolve().parents[1])
+os.chdir(stage or Path(__file__).resolve().parents[1])
 server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
 threading.Thread(target=server.serve_forever, daemon=True).start()
 origin = f'http://127.0.0.1:{server.server_port}'
-url = origin + '/kagirov/'
+url = origin + mount + '/'
 worker = 'https://kgrv-ai.kagirovvv768.workers.dev/v1/'
 status = dict(active=True, expires_at=None, requests_today=2, limits={'requests_per_day': 12})
 models = [dict(id='claude-sonnet-5', efforts=['high', 'extra']), dict(id='gpt-6-luna', efforts=[]), dict(id='other')]
@@ -129,6 +132,7 @@ def exercise(page):
         expect(loc('.intelligence img')).to_have_count(0)
         expect(loc('.intelligence')).to_have_text('kgrv intelligence')
         click('.intelligence')
+        click('.prCode summary')
         expect(loc('#aiSpace[open] [name=promo]')).to_be_visible()
         click('[data-action=back]')
     check_header()
@@ -160,6 +164,7 @@ def exercise(page):
     original = page.evaluate("async()=>JSON.stringify((await import('./core.js?v=kgrv-31-9106c6b226c799d9')).state)")
     family(page,'claude')
     check_size(page)
+    click('.prCode summary')
     fill('[name=promo]', 'invalid')
     click('.aiGate form button')
     expect(loc('.aiStatus')).to_contain_text('Проверьте промокод')
@@ -366,6 +371,7 @@ def exercise(page):
     click('[data-action=back]')
     mode = 'ok'
     family(page,'claude')
+    click('.prCode summary')
     fill('[name=promo]', 'test-only')
     click('.aiGate form button')
     page.wait_for_selector('.aiComposer')
@@ -383,11 +389,10 @@ def check_startup(browser):
     page.set_default_timeout(6000)
     page.on('pageerror', lambda e: failures.append(str(e)))
     page.route(worker+'**', mock)
-    page.goto(url)
-    page.wait_for_selector('#cal')
+    page.goto(url+'manifest.webmanifest')
     # Upgrade a v1 database containing a session, archive, message and draft.
     page.evaluate("""() => new Promise((ok,no)=>{
-      const req=indexedDB.open('kgrv-ai',1)
+      const req=indexedDB.open(location.pathname.includes('kgrv-ai-test')?'kgrv-ai-test.chats':'kgrv-ai',1)
       req.onupgradeneeded=()=>{
         const db=req.result
         const prefs=db.createObjectStore('prefs')
@@ -407,6 +412,8 @@ def check_startup(browser):
       req.onsuccess=()=>{req.result.close();ok()}
       req.onerror=()=>no(req.error)
     })""")
+    page.goto(url)
+    page.wait_for_selector('html[data-plan=premium] #cal')
     # Hold both network reads open. No generation while access is pending.
     page.evaluate("""()=>{
       const original=window.fetch
@@ -468,7 +475,9 @@ if __name__ == '__main__':
         desktop.route(worker+'**', mock)
         desktop.goto(url)
         desktop.click('.intelligence')
-        desktop.click('[data-action=local]')
+        desktop.click('.prCode summary')
+        desktop.fill('[name=promo]', 'test-only')
+        desktop.click('.prCode button')
         expect(desktop.locator('.aiComposer textarea')).to_be_enabled()
         # Switch in the same event loop turn as an edit. The old editor must
         # stop accepting keystrokes while IndexedDB commits the draft.

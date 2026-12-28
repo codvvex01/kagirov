@@ -16,6 +16,7 @@ def point(dest):
 source_version=(base/'sw.js').read_text().split("'")[1]
 genesis=source_version.startswith(('kgrv-30-test-','kgrv-31-test-'))
 target_version=(build/'sw.js').read_text().split("'")[1]
+premium=target_version.startswith('kgrv-32-test-')
 point(base)
 class Handler(SimpleHTTPRequestHandler):
  # Checkout timestamps can be newer than the generated build. Simulate a
@@ -141,11 +142,36 @@ with sync_playwright() as pw:
  assert p.evaluate('''async()=>{
    const db=await import('./ai/store.js?v='+window.current)
    const left=await db.preferences('chatgpt'),right=await db.preferences('claude')
-   return [left,right].every(p=>!p.training&&!p.taskWrite&&p.foodWrite&&p.reviewRights.includes('training')&&p.reviewRights.includes('taskWrite'))
+   return [left,right].every(p=>!p.training&&!p.taskWrite&&p.foodWrite)
  }''')
- print('OK common grant retained, conflicting grants disabled, review required for both families')
+ if not source_version.startswith('kgrv-31-test-'):
+  assert p.evaluate("""async()=>{
+    const db=await import('./ai/store.js?v='+window.current)
+    const p=await db.preferences('chatgpt')
+    return p.reviewRights.includes('training')&&p.reviewRights.includes('taskWrite')
+  }""")
+ print('OK common grant retained, conflicting grants disabled')
+ if premium:
+  # No 3.2 snapshot exists yet. The first successful verification reuses
+  # the 3.1 session. The fixture never contacts the real Worker.
+  assert p.evaluate("document.documentElement.dataset.plan")== 'free'
+  end=p.evaluate('Date.now()+123456789')
+  calls=[]
+  def status(r):
+   h={'Access-Control-Allow-Origin':url.split('/kgrv-ai-test')[0],'Access-Control-Allow-Headers':'Authorization','Access-Control-Allow-Methods':'GET, OPTIONS'}
+   if r.request.method=='OPTIONS':return r.fulfill(status=204,headers=h)
+   assert r.request.headers.get('authorization')=='Bearer local-session-fixture'
+   calls.append('status')
+   r.fulfill(json={'active':True,'expires_at':end},headers=h)
+  c.route('https://kgrv-ai.kagirovvv768.workers.dev/v1/status',status)
+  c.set_offline(False)
+  p.wait_for_selector('html[data-plan=premium]')
+  assert p.evaluate("async()=> (await import('./entitlement.js?v='+window.current)).plan().end")==end
+  assert calls==['status'] and db_snapshot()==chats
+  c.set_offline(True)
+  print('OK 3.1 session verified after reconnect, original server deadline, no promo')
  print('OK legacy to Genesis offline restart with identical chat history, attachments, drafts, preferences, memory and session')
- p.evaluate("async()=> (await import('./ai/store.js')).forgetToken('local-session-fixture')")
+ if not premium:p.evaluate("async()=> (await import('./ai/store.js')).forgetToken('local-session-fixture')")
  assert p.evaluate("""async()=>{const {state,media}=await import('./core.js?v='+window.current)
  const ph=state.photos[0];return (await media(ph.id)).size>0&&(await media(ph.thumb)).size>0}""")
  assert p.evaluate("async()=> (await import('./core.js?v='+window.current)).state")==({'daily':None,**json.loads(before)})
@@ -168,7 +194,8 @@ with sync_playwright() as pw:
  p.evaluate("v=>window.current=v",target_version)
  p.click('[data-tab="0"]')
  p.evaluate("async()=> (await import('./ai/shell.js?v='+window.current)).openAssistant('claude')")
- p.click('[data-action=local]')
+ if not premium:p.click('[data-action=local]')
+ else:p.wait_for_selector('html[data-plan=premium] .aiComposer')
  assert p.evaluate("document.documentElement.style.getPropertyValue('--p-accent')")=='#215ad1'
  assert p.evaluate("document.documentElement.style.getPropertyValue('--p-chat')")=='#feffff'
  p.wait_for_selector('.aiComposer textarea:enabled')

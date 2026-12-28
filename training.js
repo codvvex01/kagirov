@@ -1,3 +1,4 @@
+import {need} from './entitlement.js?v=kgrv-31-9106c6b226c799d9'
 import {signal} from './signals.js?v=kgrv-31-9106c6b226c799d9'
 import {records} from './stats.js?v=kgrv-31-9106c6b226c799d9'
 import { state, save, today, dateLabel, id, esc, icon, toast, confirmBox, go } from './core.js?v=kgrv-31-9106c6b226c799d9'
@@ -19,6 +20,7 @@ function advance(s,current){
 }
 export async function startWorkout(day,isoDate=today(),programId=''){
   if(state.session){go(1);return}
+  if(programId&&!need('edit',programId===state.activeId))return
   if(!day?.exercises.some(e=>e.sets.length))return toast('Добавьте упражнение с подходами')
   const s={
     id:id(),name:day.name,date:today(),scheduled:isoDate,dayId:day.id||'',programId,

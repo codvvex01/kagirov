@@ -60,6 +60,9 @@ def pages(ctx):
     ctx.set_default_timeout(12000)
     ctx.route('https://**',lambda route:route.abort())
     ctx.add_init_script("""if(location.pathname.startsWith('/kgrv-ai-test/')){
+      navigator.serviceWorker.addEventListener('message',e=>{
+       if(e.source===navigator.serviceWorker.controller&&e.data?.type==='kgrv:active')window.observedVersion=e.data.version
+      })
       window.opens=+(sessionStorage.getItem('counter')||'0')+1
       sessionStorage.setItem('counter',opens)
     }""")
@@ -148,6 +151,7 @@ with sync_playwright() as pw:
     wait(fresh,lambda:current(fresh)==version(c))
     fresh.wait_for_selector('#cal')
     active(q,version(c))
+    wait(q,lambda:q.evaluate('window.observedVersion')==version(c))
     assert q.evaluate('opens')==count and current(q)==version(b)
     expect(q.locator('.aiComposer textarea')).to_have_value('Незавершённый черновик')
     assert fresh.evaluate('opens') in (1,2)
@@ -181,6 +185,9 @@ with sync_playwright() as pw:
     deploy(d)
     workout.evaluate("dispatchEvent(new Event('online'))")
     active(workout,version(d))
+    # A cache key exists as soon as installation starts. Require a reply
+    # from the real controller before cutting connectivity.
+    wait(workout,lambda:workout.evaluate('window.observedVersion')==version(d))
     workout.wait_for_timeout(500)
     assert workout.evaluate('opens')==1 and current(workout)==version(c)
     assert workout.evaluate("async v=>(await import('./core.js?v='+v)).state.session.id",version(c))==before

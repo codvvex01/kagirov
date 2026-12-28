@@ -1,3 +1,4 @@
+import {need,plan} from './entitlement.js?v=kgrv-31-9106c6b226c799d9'
 import {sheet,closeSheet,icon} from './core.js?v=kgrv-31-9106c6b226c799d9'
 import {button,actions,field,guard} from './daily.js?v=kgrv-31-9106c6b226c799d9'
 import {prepare,transformPhoto} from './ai/files.js?v=kgrv-31-9106c6b226c799d9'
@@ -13,6 +14,7 @@ function read(blob){
  return new Promise((ok,no)=>{const reader=new FileReader();reader.onload=()=>ok(reader.result);reader.onerror=no;reader.readAsDataURL(blob)})
 }
 export function analyze(date){
+ if(!need('vision'))return
  const draft=drafts.get(date)||{pics:[],originals:[],edits:[],note:'',model:''},pics=draft.pics
  drafts.clear();drafts.set(date,draft)
  const urls=[]
@@ -91,6 +93,7 @@ export function analyze(date){
  async function load(){
   btn('retry').hidden=btn('access').hidden=true
   model.replaceChildren(new Option('Выберите модель',''));sync()
+  if(plan().mock){status.textContent='В проверке тарифов отправка фотографий отключена.';return}
   if(!navigator.onLine){status.textContent='Без сети доступен ручной ввод.';btn('retry').hidden=false;return}
   status.textContent='Проверяем доступ…'
   const c=new AbortController(),timer=setTimeout(()=>c.abort(),15000)
@@ -111,7 +114,7 @@ export function analyze(date){
   composition(date,draft.result,null,[...pics],done=>done?drafts.delete(date):analyze(date),value=>{draft.result=value})
  }
  async function send(){
-  if(btn('send').disabled)return
+  if(btn('send').disabled||!need('vision'))return
   task=new AbortController()
   let timeout=false,reply=''
   const timer=setTimeout(()=>{timeout=true;task.abort()},150000)

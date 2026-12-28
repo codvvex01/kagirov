@@ -1,3 +1,4 @@
+import {requirePlan} from '../entitlement.js?v=kgrv-31-9106c6b226c799d9'
 import {id,state,esc,today,confirmBox,programRevision} from '../core.js?v=kgrv-31-9106c6b226c799d9'
 import {add} from '../calendar.js?v=kgrv-31-9106c6b226c799d9'
 import {field,rows,data,fmt,stamped,upsert,change,text,isTime,isDate,requireValue as check,guard} from '../daily.js?v=kgrv-31-9106c6b226c799d9'
@@ -116,6 +117,7 @@ export async function mountDaily(node,p,chat,index){
     },receipt.rev)
     await paint();return
    }
+   requirePlan('ai')
    const edited={...c}
    for(const input of box.querySelectorAll('input'))edited[input.name]=input.valueAsNumber
    const checkMeal=row.kind==='meal'?' · '+edited.grams+' г · ≈ '+edited.kcal+' ккал · Б/Ж/У '+keys.slice(1).map(k=>edited[k]).join('/'):''
@@ -127,6 +129,7 @@ export async function mountDaily(node,p,chat,index){
    check(await proposalStatus(chat,index,p.id)==='pending'&&p.rev===programRevision(),'Данные изменились. Запросите заново.')
    const next=convert(scope,edited)
    await change(d=>{
+    requirePlan('ai')
     check(!d.operations.some(x=>x.id===p.id))
     const before=d.rows.find(x=>x.id===row.id)
     if(d.operations.length)delete d.operations.at(-1).before

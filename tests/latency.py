@@ -26,7 +26,10 @@ with sync_playwright() as pw:
   p.goto(site)
   p.wait_for_selector('#cal')
   js=p.evaluate
+  cold=js("performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd")
   js('navigator.serviceWorker.ready')
+  p.reload()
+  p.wait_for_selector('#cal')
   js("""async()=>{
     window.v=new URL(document.querySelector('script[type=module]').src).searchParams.get('v')
     const db=await import('./ai/store.js?v='+v)
@@ -62,15 +65,23 @@ with sync_playwright() as pw:
   p.wait_for_selector('.intelligence')
   opening=js("""async()=>{const out=[];for(let i=0;i<20;i++){
    const t=performance.now();document.querySelector('.intelligence').click();await tick()
+   while(!document.querySelector('[data-action=local]:enabled')){if(performance.now()-t>5000)throw Error('gate');await tick()}
+   await tick()
    out.push(performance.now()-t)
-   while(!document.querySelector('[data-action=local]:enabled'))await tick()
    document.querySelector('[data-action=back]').click();await tick()
   }return out}""")
-  p.click('.intelligence');p.click('[data-action=local]')
+  chat=js("""async()=>{const out=[];for(let i=0;i<10;i++){
+    document.querySelector('.intelligence').click()
+    while(!document.querySelector('[data-action=local]:enabled'))await tick()
+    const t=performance.now();document.querySelector('[data-action=local]').click()
+    while(!document.querySelector('.aiReply')){if(performance.now()-t>5000)throw Error('chat');await tick()}
+    await tick();out.push(performance.now()-t)
+    if(i<9){document.querySelector('[data-action=back]').click();await tick()}
+  }return out}""")
   p.wait_for_selector('.aiReply')
   scroll=js("""async()=>{const el=document.querySelector('.aiScroll'),s=sample(80)
    for(let n=0;n<80;n++){el.scrollTop-=10;await tick()}return s}""")
-  print(json.dumps(dict(build=js('v'),boot=round(boot,1),tabs=quant(tabs),drag=quant(drag),open=quant(opening),scroll=quant(scroll),long=js('long.length'),heapMB=round(js('performance.memory.usedJSHeapSize')/1e6,1),articles=p.locator('article').count())))
+  print(json.dumps(dict(build=js('v'),cold=round(cold,1),warm=round(boot,1),chat=quant(chat),maxTask=js('Math.max(0,...long)'),tabs=quant(tabs),drag=quant(drag),open=quant(opening),scroll=quant(scroll),long=js('long.length'),heapMB=round(js('performance.memory.usedJSHeapSize')/1e6,1),articles=p.locator('article').count())))
   c.close()
  b.close()
 server.shutdown()

@@ -280,7 +280,7 @@ export function settings(view){
    await db.clearAssistant(key);closeSheet();view.prefs=await db.preferences(key)
    await view.showChat(db.newChat(key))
   },
-  access:()=>{closeSheet();return view.connect()},
+  access:()=>{closeSheet();return view.handle('upgrade')},
   logout:async()=>{
    if(!await confirmBox('Завершить общую сессию? Для возврата понадобится действующий промокод. Локальные чаты сохранятся.', 'Выйти'))return
    closeSheet();await view.signOut()

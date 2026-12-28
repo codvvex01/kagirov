@@ -12,7 +12,7 @@ files=re.findall('"([^"]+)"',sw.split(']')[0])+re.findall("'([^']+)'",sw.split('
 digest=hashlib.sha256(Path(__file__).read_bytes())
 for name in sorted(files):
     digest.update(name.encode()+b'\0'+hashlib.sha256((root/name).read_bytes()).digest())
-version='kgrv-31-test-'+digest.hexdigest()[:16]
+version='kgrv-32-test-'+digest.hexdigest()[:16]
 out.mkdir(parents=True,exist_ok=True)
 (out/'.nojekyll').touch()
 for name in files:
@@ -41,10 +41,15 @@ const pane=""")
         s=s.replace("open('kgrv-ai',3)","open('kgrv-ai-test.chats',3)").replace("'kgrv-ai'","'kgrv-ai-test'")
     if name in ['backup.js','editor.js']:
         s=s.replace("'FORGE'","'KGRV_AI_TEST'")
-    if name=='ai/chat.js':
-        s=s.replace('<div class="aiPrice','<p class="small">Тестовый сайт использует действующий сервер. Активация расходует промокод.</p><div class="aiPrice')
+    if name=='entitlement.js':
+        # The production module has no preview adapter or URL switch.
+        s=s.replace('export const trial=null',"""const previewKey='kgrv-ai-test:preview'
+export const trial={
+ read(){try{const mode=localStorage.getItem(previewKey);return ['free','premium'].includes(mode)?mode:''}catch{return ''}},
+ set(mode){if(mode)localStorage.setItem(previewKey,mode);else localStorage.removeItem(previewKey)}
+}""")
     if name=='profile.js':
-        s=s.replace('kgrv · 3.1','kgrv · 3.1 · Тест · отдельные локальные данные')
+        s=s.replace('kgrv · 3.2','kgrv · 3.2 · Тест · отдельные локальные данные')
     s=s.replace('kgrv-31-9106c6b226c799d9',version)
     if name!='sw.js':
         s=re.sub(r"""(['"])(\.{1,2}/[\w/.-]+\.(?:js|css))\1""",lambda m:m[0] if m[2]=='./sw.js' else m[1]+m[2]+'?v='+version+m[1],s)

@@ -1,3 +1,4 @@
+import {startPlan,taskType,plan} from './entitlement.js?v=kgrv-31-9106c6b226c799d9'
 import {watchUpdates} from './update.js?v=kgrv-31-9106c6b226c799d9'
 import {eventsFor} from './schedule.js?v=kgrv-31-9106c6b226c799d9'
 import {initSound} from './signals.js?v=kgrv-31-9106c6b226c799d9'
@@ -124,7 +125,31 @@ async function route(i,view,restore){
 }
 try{
  await initDB(seed)
+ await startPlan()
  initSound(state,media)
+ document.addEventListener('stylechange',apply)
+ let lastPaid=plan().paid
+ document.addEventListener('planchange',()=>{
+  if(active===4)import('./premium.js?v=kgrv-31-9106c6b226c799d9').then(m=>m.refreshCard())
+  if(lastPaid===plan().paid)return
+  lastPaid=plan().paid
+  apply()
+  document.dispatchEvent(new Event('dailychange'))
+  const current=active
+  if([2,7].includes(current)){
+   const refresh=()=>{
+    if(active!==current)return
+    const modal=document.querySelector('dialog[open]')
+    if(modal)modal.addEventListener('close',refresh,{once:true})
+    else route(current,undefined,pane.scrollTop)
+   }
+   refresh()
+  }
+  if(active===3){
+   const slots=document.querySelector('[data-slots]')
+   if(slots)slots.textContent=state.photos.length+(lastPaid?' фото':' из 10 фото')
+  }
+ })
  apply();select=initNav(document.querySelector('#nav'),async i=>{
   if(host.querySelector('[data-editor]')){
    select(1)
@@ -140,7 +165,7 @@ try{
   const time=new Date().toTimeString().slice(0,5),date=today()
   if(minute===date+time)return
   minute=date+time
-  if(eventsFor(date).some(e=>e.row.remind&&!e.status&&e.time===time))toast('Время запланированного действия','success')
+  if(eventsFor(date).some(e=>(!taskType(e.row.type)||plan().paid)&&e.row.remind&&!e.status&&e.time===time))toast('Время запланированного действия','success')
  }
  setInterval(remind,15000)
  document.addEventListener('visibilitychange',remind)

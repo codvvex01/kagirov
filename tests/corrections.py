@@ -37,10 +37,10 @@ with sync_playwright() as pw:
     p.evaluate('palette.applyTheme(palette.presets.Original)')
     p.click('.intelligence')
     a=p.locator('.aiPrice a')
-    expect(a).to_have_text('Купить подписку')
+    expect(a).to_have_text('Получить Premium')
     expect(a).to_have_attribute('href','https://t.me/kgrv091')
     expect(p.locator('.aiPrice b')).to_have_text('$12')
-    expect(p.locator('.aiPrice strong')).to_have_text('30 дней')
+    expect(p.locator('.aiPrice strong')).to_have_text('За 30 дней')
     assert all(t not in p.locator('.aiGate').inner_text() for t in ['$10','Срок и лимиты','Одна подписка для'])
     for theme in p.evaluate('Object.keys(palette.presets)'):
         p.evaluate('name=>palette.applyTheme(palette.presets[name])',theme)

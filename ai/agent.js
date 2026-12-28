@@ -1,3 +1,4 @@
+import {need} from '../entitlement.js?v=kgrv-31-9106c6b226c799d9'
 import {forModel} from './access.js?v=kgrv-31-9106c6b226c799d9'
 import {action,requested} from './intent.js?v=kgrv-31-9106c6b226c799d9'
 import {diagnose} from './diagnostics.js?v=kgrv-31-9106c6b226c799d9'
@@ -327,6 +328,7 @@ export async function mountAgent(node,p,chat,index){
      else next[i][input.name]=input.type==='number'?input.valueAsNumber:input.value
     }
    }
+   if(!need('ai'))return
    prepare(await authorized(p,chat),p.scope,next,true)
    if(JSON.stringify(next)!==JSON.stringify(steps)){
     await paint(next)

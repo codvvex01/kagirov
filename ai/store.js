@@ -268,10 +268,24 @@ export async function clearAssistant(key){
 // A session belongs to both assistants and is never part of chat exports.
 const sessionKey='session'
 export const token=()=>read('prefs',s=>s.get(sessionKey))
-export const setToken=value=>transaction(['prefs'],'readwrite',s=>{s.put(value,sessionKey)})
-export const forgetToken=value=>transaction(['prefs'],'readwrite',s=>{
+const planKey='premium:1:status'
+export const planSnapshot=()=>transaction(['prefs'],'readonly',s=>Promise.all([result(s.get(sessionKey)),result(s.get(planKey))]))
+export async function writePlan(bearer,value){
+ let ok=false
+ await transaction(['prefs'],'readwrite',s=>{
+  const req=s.get(sessionKey)
+  req.onsuccess=()=>{if(bearer&&req.result===bearer){s.put(value,planKey);ok=true}}
+ })
+ return ok
+}
+export const setToken=value=>transaction(['prefs'],'readwrite',s=>{s.delete(planKey);s.put(value,sessionKey)})
+export const forgetToken=(value,expired=false)=>transaction(['prefs'],'readwrite',s=>{
  const req=s.get(sessionKey)
- req.onsuccess=()=>{if(req.result===value)s.delete(sessionKey)}
+ req.onsuccess=()=>{if(req.result===value){
+  s.delete(sessionKey)
+  if(expired)s.put({active:false,end:null},planKey)
+  else s.delete(planKey)
+ }}
 })
 
 // These markers belong to a locally generated reply. Import never restores them.

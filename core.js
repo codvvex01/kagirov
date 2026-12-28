@@ -1,3 +1,4 @@
+import {requirePlan} from './entitlement.js?v=kgrv-31-9106c6b226c799d9'
 import {signal} from './signals.js?v=kgrv-31-9106c6b226c799d9'
 import {icon} from './icons.js?v=kgrv-31-9106c6b226c799d9'
 export {icon}
@@ -81,6 +82,7 @@ let committing
 export const programRevision=()=>revision
 export const lastProgramChange=()=>read(planKey)
 export function commitProgram(expected,patch,receipt){
+ if(!receipt.undone)requirePlan('ai')
  if(committing||revision!==expected)throw Error('conflict')
  const pending=saveMedia({plan:{expected,patch,receipt}})
  committing=pending
