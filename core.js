@@ -75,7 +75,8 @@ export const snapshot=()=>read('previous')
 export const save=(important=false)=>saveMedia({},important)
 // Program proposals use the same serialized writer and revision guard as the editor.
 // Their undo record is program-only: restoring it cannot roll back workouts or media.
-const planKey='ai:lastProgram'
+const planKey='ai:lastProgram',agentKey='ai:lastAgent:1'
+export const lastAgentChange=()=>read(agentKey)
 let committing
 export const programRevision=()=>revision
 export const lastProgramChange=()=>read(planKey)
@@ -111,6 +112,11 @@ export function saveMedia({put=[],del=[],wipe=false,plan},important=false){
    }
    if(plan){
     const {programs,activeId,moves}=plan.patch
+    if(plan.receipt.agent){
+     data.put(plan.receipt,agentKey)
+     data.put({rev:revision+1,value:{...old.value,programs,activeId,moves,daily:plan.patch.daily}},'current')
+     return
+    }
     data.put(plan.receipt,planKey)
     data.put({rev:revision+1,value:{...old.value,programs,activeId,moves}},'current')
     return
@@ -118,7 +124,7 @@ export function saveMedia({put=[],del=[],wipe=false,plan},important=false){
    if(wipe){
     files.clear()
     data.delete('previous')
-    data.delete(planKey)
+    data.delete(planKey);data.delete(agentKey)
    }else if(important&&old){
     // Retain media of current and previous snapshots only. Explicit photo
     // deletion still removes both sizes immediately in this transaction.

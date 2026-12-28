@@ -33,7 +33,7 @@ export function profile(host){
  <div class="group">${link('backup','Полная копия с фото','download')}${link('lite','Копия без фотографий','copy')}${link('import','Импорт копии','upload')}<input type="file" id="file" accept=".json,application/json" hidden>${link('undo','Локальный снимок','history')}</div>
  <p>Данные хранятся на устройстве. Браузер может очистить хранилище. Сохраняйте копии отдельно. Переписки, вложения чатов и сессия не входят в копию профиля. Экспорт текста доступен в истории ИИ.</p>
  <div class="group">${link('wipe','Очистить данные','trash')}</div></section>
- </div><p class="muted small">kgrv · 3.0</p></section>`
+ </div><p class="muted small">kgrv · 3.1 · Intelligence Evolution</p></section>`
  pickers(host)
  const $=q=>host.querySelector(q)
  if(p.avatar)media(p.avatar).then(b=>{

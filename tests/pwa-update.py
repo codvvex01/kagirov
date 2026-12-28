@@ -88,7 +88,15 @@ with sync_playwright() as pw:
     p=pages(ctx)
     print('Reopened persistent profile',current(p))
     active(p,version(a))
-    assert p.evaluate('opens')==1
+    if (old/'update.js').exists():
+        # A controlled Genesis window supports the activation handshake.
+        wait(p,lambda:current(p)==version(a))
+        p.wait_for_selector('#cal')
+        p.wait_for_timeout(600)
+        assert p.evaluate('opens') in (1,2)
+        print('OK Genesis startup on current version, openings',p.evaluate('opens'))
+    else:
+        assert p.evaluate('opens')==1
     # The archived page predates update listeners. Let it keep its UI.
     if current(p)==version(old):
         ctx.set_offline(True)

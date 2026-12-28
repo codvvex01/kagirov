@@ -47,7 +47,7 @@ async function transaction(stores,mode,run){
 const read=(store,fn)=>transaction([store],'readonly',s=>result(fn(s)))
 const range=(chat,from=0,to=Infinity)=>IDBKeyRange.bound([chat.id,from],[chat.id,to])
 export const list=key=>read('chats',s=>s.index('assistant').getAll(key))
-export const messages=(chat,from=0,to=Infinity)=>read('messages',s=>s.getAll(range(chat,from,to)))
+export const messages=(chat,from=0,to=Infinity)=>chat.temporary?Promise.resolve(structuredClone(chat.transcript.slice(from,to+1))):read('messages',s=>s.getAll(range(chat,from,to)))
 const defaults=()=>({memory:{},enabled:false,training:false})
 export const preferences=async key=>(await read('prefs',s=>s.get(key)))||defaults()
 export async function startup(key){
@@ -71,16 +71,19 @@ export async function latest(key){
  return latest
 }
 // Model changes in a stale tab must never restore an old consent or memory.
-export const savePrefs=(key,patch)=>transaction(['prefs'],'readwrite',s=>{
+export const savePrefs=(key,patch,expected)=>transaction(['prefs'],'readwrite',(s,t)=>{
  const req=s.get(key)
- req.onsuccess=()=>s.put({memory:{},enabled:false,training:false,...req.result,...patch},key)
+ req.onsuccess=()=>{
+  if(expected&&JSON.stringify(req.result||defaults())!==JSON.stringify(expected))return t.abort()
+  s.put({memory:{},enabled:false,training:false,...req.result,...patch},key)
+ }
 })
 
 // Serialize draft snapshots with message writes. Never replace a newer
 // revision from another tab, or recreate a chat deleted in another tab.
 let queue=Promise.resolve()
 const fileKeys=chat=>IDBKeyRange.bound([chat.id],[chat.id,[]])
-export const attachment=(chat,file)=>read('files',s=>s.get([chat.id,file.id]))
+export const attachment=(chat,file)=>chat.temporary?Promise.resolve(chat.blobs.get(file.id)):read('files',s=>s.get([chat.id,file.id]))
 export const preview=row=>(row?.content?.trim()||row?.files?.map(f=>f.name).join(', ')||'').slice(0,120)
 function change(chat,rows,{add=[],drop=[],source,switchFrom}={}){
  const snapshot=structuredClone(chat),batch=rows&&structuredClone(rows)
@@ -114,6 +117,12 @@ function change(chat,rows,{add=[],drop=[],source,switchFrom}={}){
 export function saveChat(chat,rows,changes){
  chat.updated=Date.now()
  if(rows?.length)chat.preview=preview(rows.at(-1)[1])
+ if(chat.temporary){
+  for(const [i,row] of rows||[])chat.transcript[i]=structuredClone(row)
+  for(const f of changes?.add||[])chat.blobs.set(f.id,f)
+  for(const f of changes?.drop||[])chat.blobs.delete(f.id)
+  return Promise.resolve()
+ }
  return change(chat,rows,changes)
 }
 
@@ -314,4 +323,28 @@ export async function auditThreads(){
    }
   }
  })
+}
+
+// Independent versioned records in the existing prefs store. Never enumerate
+// arbitrary keys (the same store holds the bearer). Updates are serialized by IDB.
+const records=new Set(['memory','routing','usage','dismissals','jobs'])
+function recordKey(name){
+ if(!records.has(name))throw Error('unknown record')
+ return 'evolution:1:'+name
+}
+export const loadRecord=name=>read('prefs',s=>s.get(recordKey(name)))
+export async function modifyRecord(name,edit){
+ const key=recordKey(name)
+ let next
+ await transaction(['prefs'],'readwrite',(s,t)=>{
+  const req=s.get(key)
+  req.onsuccess=()=>{
+   try{
+    next=edit(req.result)
+    if(!next)return t.abort()
+    s.put(next,key)
+   }catch{t.abort()}
+  }
+ })
+ return next
 }

@@ -12,7 +12,7 @@ files=re.findall('"([^"]+)"',sw.split(']')[0])+re.findall("'([^']+)'",sw.split('
 digest=hashlib.sha256(Path(__file__).read_bytes())
 for name in sorted(files):
     digest.update(name.encode()+b'\0'+hashlib.sha256((root/name).read_bytes()).digest())
-version='kgrv-30-test-4-'+digest.hexdigest()[:16]
+version='kgrv-31-test-'+digest.hexdigest()[:16]
 out.mkdir(parents=True,exist_ok=True)
 (out/'.nojekyll').touch()
 for name in files:
@@ -44,7 +44,7 @@ const pane=""")
     if name=='ai/chat.js':
         s=s.replace('<div class="aiPrice','<p class="small">Тестовый сайт использует действующий сервер. Активация расходует промокод.</p><div class="aiPrice')
     if name=='profile.js':
-        s=s.replace('kgrv · 3.0','kgrv · 3.0 · Тест · отдельные локальные данные')
+        s=s.replace('kgrv · 3.1','kgrv · 3.1 · Тест · отдельные локальные данные')
     s=s.replace('kgrv-30-0d0806a002ef1b4e',version)
     if name!='sw.js':
         s=re.sub(r"""(['"])(\.{1,2}/[\w/.-]+\.(?:js|css))\1""",lambda m:m[0] if m[2]=='./sw.js' else m[1]+m[2]+'?v='+version+m[1],s)

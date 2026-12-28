@@ -7,7 +7,7 @@ const docs='.pdf,.docx,.txt,.md,.xlsx,.csv,.pptx,.json,.html,.css,.js,.ts,.py,.x
 const size=n=>n<1024?n+' Б':n<1048576?Math.ceil(n/1024)+' КБ':(n/1048576).toFixed(1)+' МБ'
 const warning='Для этой модели сервер не подтвердил анализ фото. Снимки остаются на устройстве.'
 const label=f=>f.ext.toUpperCase()+' · '+size(f.size)
-const supported=view=>view.access.vision?.has(view.chat?.model)
+const supported=view=>view.chat?.auto?view.access.vision?.size>0:view.access.vision?.has(view.chat?.model)
 function asURL(blob){
  return new Promise((ok,no)=>{
   const reader=new FileReader()

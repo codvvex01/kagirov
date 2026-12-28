@@ -8,7 +8,7 @@ export const action=(act,glyph,title,cls='')=>`<button type="button" class="${cl
 export function layout(name){
  return `<div class="aiChoices">
   <button class="glass" data-action="model" disabled>Выберите модель ${icon('down',14)}</button>
-  <button class="glass" data-action="effort" hidden></button></div>
+  <button class="glass" data-action="effort" hidden></button><button class="glass" data-action="tools" aria-label="Инструменты" disabled>Ещё</button></div>
   <div class="aiScroll"><div class="aiMessages"></div></div>
   <div class="aiFooter">
    ${action('bottom','down','К последнему сообщению','circle aiJump')}
