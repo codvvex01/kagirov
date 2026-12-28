@@ -13,7 +13,6 @@ export const policies=Object.freeze({
 })
 export const freeThemes=['Original','AMOLED','Light']
 export const taskType=type=>type==='Задача'||type==='Привычка'
-export const trial=null
 let receipt=null,phase='checking',expiry,channel,pending,last=0,previous='',sequence=0
 const online=()=>typeof navigator==='undefined'||navigator.onLine!==false
 export function describe(r,mode,now=Date.now(),network=online()){
@@ -23,9 +22,7 @@ export function describe(r,mode,now=Date.now(),network=online()){
   phase:!network?'offline':mode|| (paid?'active':expired?'expired':'free')}
 }
 export function plan(){
- const mock=trial?.read()
- const status=describe(mock?mock==='premium'?{active:true,end:null}:null:receipt,mock?'':phase)
- return {...status,mock}
+ return describe(receipt,phase)
 }
 export function allows(key,value=0){
  if(!Object.hasOwn(policies,key))return false
@@ -39,7 +36,7 @@ export function allows(key,value=0){
 }
 export function need(key,value){
  if(allows(key,value))return true
- import('./premium.js?v=kgrv-31-9106c6b226c799d9').then(m=>m.offer(key))
+ import('./premium.js?v=kgrv-32-654eb4bbc68cd3f7').then(m=>m.offer(key))
  return false
 }
 export function requirePlan(key,value){
@@ -70,14 +67,14 @@ function publish(){
  clearTimeout(expiry)
  const state=plan()
  if(state.remaining>0)expiry=setTimeout(publish,Math.min(state.remaining+10,2e9))
- const next=[state.paid,state.phase,state.end,state.start,state.mock].join('/')
+ const next=[state.paid,state.phase,state.end,state.start].join('/')
  if(next===previous)return
  if(!state.paid&&(previous.startsWith('true/')||state.expired))suspend(true)
  previous=next
  document.documentElement.dataset.plan=state.paid?'premium':'free'
  document.dispatchEvent(new CustomEvent('planchange',{detail:state}))
 }
-const store=()=>import('./ai/store.js?v=kgrv-31-9106c6b226c799d9')
+const store=()=>import('./ai/store.js?v=kgrv-32-654eb4bbc68cd3f7')
 async function load(){
  const seq=++sequence,db=await store()
  const [bearer,r]=await db.planSnapshot()
@@ -102,7 +99,7 @@ export async function sessionChanged(){
 }
 export async function verifyPlan(force=false){
  if(pending)return pending
- if(trial?.read()||!online())return publish()
+ if(!online())return publish()
  if(!force&&Date.now()-last<60000)return publish()
  const controller=new AbortController()
  const timer=setTimeout(()=>controller.abort(),12000)
@@ -110,7 +107,7 @@ export async function verifyPlan(force=false){
   const db=await store(),bearer=await db.token()
   if(!bearer)return load()
   phase='checking';publish()
-  const api=await import('./ai/api.js?v=kgrv-31-9106c6b226c799d9')
+  const api=await import('./ai/api.js?v=kgrv-32-654eb4bbc68cd3f7')
   await api.readStatus(controller.signal,bearer)
  })().catch(e=>{phase=[401,403].includes(e.status)?'':'error';publish()})
  .finally(()=>{pending=null;clearTimeout(timer)})
@@ -134,10 +131,4 @@ export async function startPlan(){
  document.addEventListener('visibilitychange',resume)
  window.addEventListener('pageshow',e=>{if(e.persisted)resume()})
  try{if(await load())verifyPlan(true)}catch{phase='error';publish()}
-}
-export function simulate(mode){
- if(!trial)return
- trial.set(mode)
- publish();channel?.postMessage('status')
- if(!trial.read())verifyPlan(true)
 }

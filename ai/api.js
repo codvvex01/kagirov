@@ -1,6 +1,6 @@
-import {confirmed,sessionChanged,trial,plan} from '../entitlement.js?v=kgrv-31-9106c6b226c799d9'
-import {available,modelFor,levels} from './models.js?v=kgrv-31-9106c6b226c799d9'
-import {token,setToken,forgetToken,maxAnswer} from './store.js?v=kgrv-31-9106c6b226c799d9'
+import {confirmed,sessionChanged,plan} from '../entitlement.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {available,modelFor,levels} from './models.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {token,setToken,forgetToken,maxAnswer} from './store.js?v=kgrv-32-654eb4bbc68cd3f7'
 
 const origin='https://kgrv-ai.kagirovvv768.workers.dev/v1/'
 const errors={
@@ -47,7 +47,6 @@ export async function serverError(response,path){
 }
 
 async function request(path,bearer,signal,body){
- if(trial?.read())throw new ApiError(403,'В тестовом режиме запросы к серверу отключены.')
  if(path!=='activate'&&!bearer)throw new ApiError(401)
  const headers={}
  if(bearer)headers.Authorization='Bearer '+bearer

@@ -1,6 +1,6 @@
-import {taskType,requirePlan,plan} from './entitlement.js?v=kgrv-31-9106c6b226c799d9'
-import {state,id,commitDaily,programRevision,today,iso,toast,esc,icon,sheet,closeSheet} from './core.js?v=kgrv-31-9106c6b226c799d9'
-import {add} from './calendar.js?v=kgrv-31-9106c6b226c799d9'
+import {taskType,requirePlan,plan} from './entitlement.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {state,id,commitDaily,programRevision,today,iso,toast,esc,icon,sheet,closeSheet} from './core.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {add} from './calendar.js?v=kgrv-32-654eb4bbc68cd3f7'
 
 export const blank=()=>({version:1,rows:[],groups:['Завтрак','Обед','Ужин','Перекус'],water:true,quick:[200,350,500],hidden:[],operations:[]})
 export const data=()=>state.daily||blank()
@@ -64,7 +64,7 @@ export async function put(row,old,files=[],extra){
 export async function remove(row){
  const files=[]
  if(row.images?.length){
-  const {media}=await import('./core.js?v=kgrv-31-9106c6b226c799d9')
+  const {media}=await import('./core.js?v=kgrv-32-654eb4bbc68cd3f7')
   for(const k of row.images){const blob=await media(k);if(blob)files.push([k,blob])}
  }
  const rev=await change(next=>{

@@ -1,13 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {active,bytes,catalog,context,readReply,validateSelection} from '../ai/api.js?v=kgrv-31-9106c6b226c799d9'
-import {models} from '../ai/models.js?v=kgrv-31-9106c6b226c799d9'
-import {sharedData} from '../ai/workout.js?v=kgrv-31-9106c6b226c799d9'
-import {parseProgram} from '../ai/commands.js?v=kgrv-31-9106c6b226c799d9'
-import {parseData} from '../ai/store.js?v=kgrv-31-9106c6b226c799d9'
-import {state} from '../core.js?v=kgrv-31-9106c6b226c799d9'
-import {seed} from '../catalog.js?v=kgrv-31-9106c6b226c799d9'
-import {validProgram} from '../editor.js?v=kgrv-31-9106c6b226c799d9'
+import {active,bytes,catalog,context,readReply,validateSelection} from '../ai/api.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {models} from '../ai/models.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {sharedData} from '../ai/workout.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {parseProgram} from '../ai/commands.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {parseData} from '../ai/store.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {state} from '../core.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {seed} from '../catalog.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {validProgram} from '../editor.js?v=kgrv-32-654eb4bbc68cd3f7'
 
 test('model and effort allowlists plus expiry',()=>{
  const ids=Object.values(models).flat().map(x=>x[0])

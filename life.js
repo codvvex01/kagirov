@@ -1,8 +1,8 @@
-import {plan as tariff,need,lock,taskType} from './entitlement.js?v=kgrv-31-9106c6b226c799d9'
-import {today,go,esc,icon,sheet,closeSheet,confirmBox,toast,programRevision} from './core.js?v=kgrv-31-9106c6b226c799d9'
-import {plan,add,calendar} from './calendar.js?v=kgrv-31-9106c6b226c799d9'
-import {button,actions,form,number,rows,data,fmt,dec,field,select,toggle,put,remove,guard,stamped,change,upsert,dateBar,dayView,requireValue as check,text,isDate} from './daily.js?v=kgrv-31-9106c6b226c799d9'
-import {kinds,repeats,states,defaultTask,validLife,eventsFor,exception,hours} from './schedule.js?v=kgrv-31-9106c6b226c799d9'
+import {plan as tariff,need,lock,taskType} from './entitlement.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {today,go,esc,icon,sheet,closeSheet,confirmBox,toast,programRevision} from './core.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {plan,add,calendar} from './calendar.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {button,actions,form,number,rows,data,fmt,dec,field,select,toggle,put,remove,guard,stamped,change,upsert,dateBar,dayView,requireValue as check,text,isDate} from './daily.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {kinds,repeats,states,defaultTask,validLife,eventsFor,exception,hours} from './schedule.js?v=kgrv-32-654eb4bbc68cd3f7'
 
 const dateField=d=>field('date','Дата',d,'date','required')
 const title=x=>field('name','Название',x,'text','required maxlength="120"')

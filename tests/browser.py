@@ -111,7 +111,7 @@ def check_size(page):
 def family(page,key):
     # Explicit family entry still used from profile. Unified launcher has a separate mixed-history test.
     page.wait_for_selector('#cal')
-    page.evaluate("async k=>(await import('./ai/shell.js?v=kgrv-31-9106c6b226c799d9')).openAssistant(k)",key)
+    page.evaluate("async k=>(await import('./ai/shell.js?v=kgrv-32-654eb4bbc68cd3f7')).openAssistant(k)",key)
 
 def exercise(page):
     global mode
@@ -150,7 +150,7 @@ def exercise(page):
     print('OK 5 tabs, dock and calendar')
     # Seed a non-empty local history, a measurement and both photo sizes.
     page.evaluate("""async()=>{
-      const {state,saveMedia,id,today}=await import('./core.js?v=kgrv-31-9106c6b226c799d9')
+      const {state,saveMedia,id,today}=await import('./core.js?v=kgrv-32-654eb4bbc68cd3f7')
       const row=structuredClone(state.programs[0].days[0])
       row.exercises[0].sets[0].done=true
       row.exercises[0].sets[0].weight=20
@@ -161,7 +161,7 @@ def exercise(page):
       const blob=await new Promise(r=>document.createElement('canvas').toBlob(r,'image/jpeg'))
       await saveMedia({put:[[key,blob],[key+'-small',blob]]})
     }""")
-    original = page.evaluate("async()=>JSON.stringify((await import('./core.js?v=kgrv-31-9106c6b226c799d9')).state)")
+    original = page.evaluate("async()=>JSON.stringify((await import('./core.js?v=kgrv-32-654eb4bbc68cd3f7')).state)")
     family(page,'claude')
     check_size(page)
     click('.prCode summary')
@@ -200,12 +200,12 @@ def exercise(page):
     expect(loc('.aiPlanDetails')).to_contain_text('Планка')
     click('[data-apply]')
     click('#confirm [value=cancel]')
-    assert original == page.evaluate("async()=>JSON.stringify((await import('./core.js?v=kgrv-31-9106c6b226c799d9')).state)")
+    assert original == page.evaluate("async()=>JSON.stringify((await import('./core.js?v=kgrv-32-654eb4bbc68cd3f7')).state)")
     click('[data-apply]')
     click('#confirm [value=ok]')
     page.wait_for_selector('[data-undo]')
     assert original == page.evaluate("""async()=>{
-      const v=structuredClone((await import('./core.js?v=kgrv-31-9106c6b226c799d9')).state)
+      const v=structuredClone((await import('./core.js?v=kgrv-32-654eb4bbc68cd3f7')).state)
       if(v.programs.pop().name!=='Новая')throw Error()
       return JSON.stringify(v)
     }""")
@@ -331,7 +331,7 @@ def exercise(page):
     expect(loc('.dj-tile img')).to_have_attribute('src', re.compile('^blob:'))
     loc('.dj-tile img').evaluate('img=>img.decode()')
     assert original == page.evaluate("""async()=>{
-      const {state,media}=await import('./core.js?v=kgrv-31-9106c6b226c799d9')
+      const {state,media}=await import('./core.js?v=kgrv-32-654eb4bbc68cd3f7')
       const v=structuredClone(state)
       if(!await media(v.photos[0].id)||v.programs.pop().name!=='Новая')throw Error()
       return JSON.stringify(v)
@@ -343,7 +343,7 @@ def exercise(page):
     expect(loc('.aiComposer textarea')).to_have_value('без сети')
     expect(loc('[data-action=effort]')).to_contain_text('Высокий')
     # Simulate another tab revoking consent between opening a chat and sending.
-    page.evaluate("""async()=> (await import('./ai/store.js?v=kgrv-31-9106c6b226c799d9')).savePrefs('claude',{enabled:false,training:false})""")
+    page.evaluate("""async()=> (await import('./ai/store.js?v=kgrv-32-654eb4bbc68cd3f7')).savePrefs('claude',{enabled:false,training:false})""")
     before = len(sent)
     click('[data-action=send]')
     expect(loc('#notice')).to_contain_text('Настройки передачи данных изменились')
@@ -379,7 +379,7 @@ def exercise(page):
     click('[data-do=logout]')
     click('#confirm [value=ok]')
     expect(loc('.aiStatus')).to_contain_text('завершена')
-    assert page.evaluate("async()=>!(await (await import('./ai/store.js?v=kgrv-31-9106c6b226c799d9')).token())")
+    assert page.evaluate("async()=>!(await (await import('./ai/store.js?v=kgrv-32-654eb4bbc68cd3f7')).token())")
     assert not failures, failures
     print('OK expiry, revocation, logout; no page errors')
 

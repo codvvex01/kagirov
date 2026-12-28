@@ -1,13 +1,13 @@
-import {plan,need,restoreStyle,paused} from './entitlement.js?v=kgrv-31-9106c6b226c799d9'
-import {data,form,change,toggle as cardSwitch} from './daily.js?v=kgrv-31-9106c6b226c799d9'
-import {closeSheet} from './core.js?v=kgrv-31-9106c6b226c799d9'
-import {supportsVibration,updateVolume} from './signals.js?v=kgrv-31-9106c6b226c799d9'
-import {state,save,saveMedia,id,media,esc,icon,sheet,toast,go} from './core.js?v=kgrv-31-9106c6b226c799d9'
-import {apply} from './appearance.js?v=kgrv-31-9106c6b226c799d9'
-import {resizePhoto} from './diary.js?v=kgrv-31-9106c6b226c799d9'
-import {exportBackup,importBackup,rollback,wipe} from './backup.js?v=kgrv-31-9106c6b226c799d9'
-import {pickers,fillRange} from './controls.js?v=kgrv-31-9106c6b226c799d9'
-import {refreshCard} from './premium.js?v=kgrv-31-9106c6b226c799d9'
+import {plan,need,restoreStyle,paused} from './entitlement.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {data,form,change,toggle as cardSwitch} from './daily.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {closeSheet} from './core.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {supportsVibration,updateVolume} from './signals.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {state,save,saveMedia,id,media,esc,icon,sheet,toast,go} from './core.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {apply} from './appearance.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {resizePhoto} from './diary.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {exportBackup,importBackup,rollback,wipe} from './backup.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {pickers,fillRange} from './controls.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {refreshCard} from './premium.js?v=kgrv-32-654eb4bbc68cd3f7'
 export function profile(host){
  const s=state.settings,p=state.profile
  const options=(label,k,items)=>`<div class="setting">${label}<select data-caption="${label}" data-pref="${k}">${Object.entries(items).map(([v,n])=>`<option value="${v}" ${s[k]===v?'selected':''}>${n}</option>`).join('')}</select></div>`
@@ -72,7 +72,7 @@ export function profile(host){
  })
  const openStudio=async mode=>{
   try{
-   const {openStudio}=await import('./studio.js?v=kgrv-31-9106c6b226c799d9')
+   const {openStudio}=await import('./studio.js?v=kgrv-32-654eb4bbc68cd3f7')
    if(host.isConnected)await openStudio(mode,()=>{refreshCard();for(const n of host.querySelectorAll('[data-pref][type=checkbox]'))n.checked=s[n.dataset.pref]})
   }catch{toast('Не удалось открыть настройки. Проверьте обновление приложения.')}
  }
@@ -85,7 +85,7 @@ export function profile(host){
   switches.classList.add('modulePrefs')
  }
  $('#privacy').onclick=()=>{
-  import('./ai/shell.js?v=kgrv-31-9106c6b226c799d9').then(m=>m.openAssistant('claude',true,true))
+  import('./ai/shell.js?v=kgrv-32-654eb4bbc68cd3f7').then(m=>m.openAssistant('claude',true,true))
  }
  $('#colors').onclick=()=>openStudio('colors')
  $('#sounds').onclick=()=>openStudio('sounds')

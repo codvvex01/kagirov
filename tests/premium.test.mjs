@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {describe,allows,trial,taskType,simulate,plan} from '../entitlement.js?v=kgrv-31-9106c6b226c799d9'
-import {prepare} from '../ai/memory-tool.js?v=kgrv-31-9106c6b226c799d9'
-import {presets} from '../themes.js?v=kgrv-31-9106c6b226c799d9'
+import * as rights from '../entitlement.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {describe,allows,taskType,plan} from '../entitlement.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {prepare} from '../ai/memory-tool.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {presets} from '../themes.js?v=kgrv-32-654eb4bbc68cd3f7'
 const receipt={active:true,start:50,end:200}
 test('Cached subscription survives offline and verification error only until the actual deadline',()=>{
  for(const phase of ['checking','error','']){
@@ -23,8 +24,8 @@ test('No manufactured date, no local extension, server revocation wins',()=>{
  assert.equal(describe({active:true,end:200},'',100,true).start,undefined)
 })
 test('No preview adapter in production',()=>{
- assert.equal(trial,null)
- simulate('premium')
+ assert.equal('trial' in rights,false)
+ assert.equal('simulate' in rights,false)
  assert.equal(plan().paid,false)
 })
 test('Free program and media boundaries',()=>{

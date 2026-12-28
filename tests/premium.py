@@ -1,11 +1,11 @@
-"""Loopback only. Run from a staged test build alongside tests/browser.py."""
+"""Loopback only. Browser status and activation intercepted with fixtures."""
 import os,time
 from pathlib import Path
 if 'SHOTS' in os.environ:os.environ['SHOTS']=str(Path(os.environ['SHOTS']).resolve())
 import browser as app
 from playwright.sync_api import sync_playwright,expect
 images=Path(os.environ['SHOTS']).resolve() if 'SHOTS' in os.environ else None
-assert 'kgrv-32-test-' in Path('sw.js').read_text(), 'Set KGRV_STAGE to the generated test directory'
+assert 'kgrv-32-' in Path('sw.js').read_text()
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=app.shutil.which('chromium'))
  c=b.new_context(viewport=dict(width=390,height=844),has_touch=True,is_mobile=True,reduced_motion='reduce',locale='ru-RU')
@@ -30,7 +30,9 @@ with sync_playwright() as pw:
  def tab(i):click('[data-tab="'+str(i)+'"]')
  def tier(paid,page=p):page.wait_for_selector('html[data-plan="'+('premium' if paid else 'free')+'"]')
  def verify():js("async()=> (await mod('entitlement')).verifyPlan(true)")
- def sim(name):click('[data-sim="'+name+'"]');tier(name=='premium')
+ def subscription(active):
+  app.status.update(active=active)
+  verify();tier(active)
  p.goto(app.url);wait('.intelligence');js('navigator.serviceWorker.ready')
  tier(False)
  tab(4);wait('.prCard');shot('free')
@@ -81,7 +83,10 @@ with sync_playwright() as pw:
  expect(loc('[data-action=send]')).to_be_disabled()
  click('[data-action=back]')
  assert not calls,calls
- tab(4);click('.prTest summary');sim('premium')
+ tab(4);wait('.prCard')
+ assert not loc('[data-sim],.prTest').count()
+ click('.prCard');click('.prCode summary');fill('[name=promo]','test-only');click('.prCode button')
+ tier(True);wait('.prFull',state='hidden')
  click('#colors');expect(loc('#studio [data-index]')).to_have_count(10)
  for i in range(10):click('#studio [data-index="'+str(i)+'"]')
  click('#studio [data-index="8"]')
@@ -96,7 +101,7 @@ with sync_playwright() as pw:
   fill('#sheet [name=name]',name)
   click('#sheet [type=submit]');wait('#sheet',state='hidden')
  assert js("async()=> (await mod('daily')).rows('task').length")==2
- tab(4);sim('free')
+ tab(4);subscription(False)
  assert js("async()=> (await mod('core')).state.settings.look.selected")=='Gold'
  tab(3);click('[data-g=photos]');expect(loc('.dj-tile')).to_have_count(11)
  tab(1);p.get_by_text('Программы',exact=True).first.click()
@@ -111,9 +116,9 @@ with sync_playwright() as pw:
  wait('.prCard');tier(False)
  assert js("async()=>{const {state,media}=await mod('core');return [state.photos.length,state.programs.length,state.daily.rows.length,(await media(state.photos[10].id)).size>0]}")==[11,2,4,True]
  print('OK restore over Free limits incl. media')
- sim('premium');click('[data-restore]');sim('')
- assert not calls,calls
- print('OK test adapter, 10 themes, 12 sounds, multiple programs, tasks, habits, archived media, restoration')
+ subscription(True);click('[data-restore]')
+ js("async()=>await (await mod('ai/api')).logout()");tier(False)
+ print('OK server status fixture, 10 themes, 12 sounds, multiple programs, tasks, habits, archived media, restoration')
  q=c.new_page();q.goto(app.url);q.wait_for_selector('#cal');tier(False,q)
  click('.prCard');click('.prCode summary');fill('[name=promo]','test-only');click('.prCode button')
  tier(True);tier(True,q);wait('.prFull',state='hidden')

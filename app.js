@@ -1,15 +1,15 @@
-import {startPlan,taskType,plan} from './entitlement.js?v=kgrv-31-9106c6b226c799d9'
-import {watchUpdates} from './update.js?v=kgrv-31-9106c6b226c799d9'
-import {eventsFor} from './schedule.js?v=kgrv-31-9106c6b226c799d9'
-import {initSound} from './signals.js?v=kgrv-31-9106c6b226c799d9'
-import {applyTheme} from './themes.js?v=kgrv-31-9106c6b226c799d9'
-import {journal,today,state,media,initDB,closeSheet,toast,esc,confirmBox} from './core.js?v=kgrv-31-9106c6b226c799d9'
-import {seed} from './catalog.js?v=kgrv-31-9106c6b226c799d9'
-import {initNav} from './nav.js?v=kgrv-31-9106c6b226c799d9'
-import {apply} from './appearance.js?v=kgrv-31-9106c6b226c799d9'
-import {home} from './home.js?v=kgrv-31-9106c6b226c799d9'
-import {renderProgress} from './stats.js?v=kgrv-31-9106c6b226c799d9'
-import {tick} from './tools.js?v=kgrv-31-9106c6b226c799d9'
+import {startPlan,taskType,plan} from './entitlement.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {watchUpdates} from './update.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {eventsFor} from './schedule.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {initSound} from './signals.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {applyTheme} from './themes.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {journal,today,state,media,initDB,closeSheet,toast,esc,confirmBox} from './core.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {seed} from './catalog.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {initNav} from './nav.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {apply} from './appearance.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {home} from './home.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {renderProgress} from './stats.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {tick} from './tools.js?v=kgrv-32-654eb4bbc68cd3f7'
 const pane=document.querySelector('#app'),host=document.querySelector('#content')
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 const viewport=window.visualViewport
@@ -56,7 +56,7 @@ function checkDate(){
  midnight.setHours(24,0,0,50)
  rollover=setTimeout(checkDate,Math.max(50,midnight-Date.now()))
 }
-const sections=[null,()=>import('./training.js?v=kgrv-31-9106c6b226c799d9'),null,()=>import('./diary.js?v=kgrv-31-9106c6b226c799d9'),()=>import('./profile.js?v=kgrv-31-9106c6b226c799d9')]
+const sections=[null,()=>import('./training.js?v=kgrv-32-654eb4bbc68cd3f7'),null,()=>import('./diary.js?v=kgrv-32-654eb4bbc68cd3f7'),()=>import('./profile.js?v=kgrv-32-654eb4bbc68cd3f7')]
 const warm=new Map()
 function load(index){
  if(!warm.has(index))warm.set(index,sections[index]().catch(error=>{warm.delete(index);throw error}))
@@ -110,9 +110,9 @@ async function route(i,view,restore){
   if(i===2)draw=renderProgress
   if(i===3){const diary=await load(i);draw=diary.renderDiary;if(token===seq)cleanup=diary.cleanupDiary}
   if(i===4)draw=(await load(i)).profile
-  if(i===5)draw=(await import('./food.js?v=kgrv-31-9106c6b226c799d9')).food
-  if(i===6)draw=(await import('./life.js?v=kgrv-31-9106c6b226c799d9')).life
-  if(i===7)draw=(await import('./overview.js?v=kgrv-31-9106c6b226c799d9')).overview
+  if(i===5)draw=(await import('./food.js?v=kgrv-32-654eb4bbc68cd3f7')).food
+  if(i===6)draw=(await import('./life.js?v=kgrv-32-654eb4bbc68cd3f7')).life
+  if(i===7)draw=(await import('./overview.js?v=kgrv-32-654eb4bbc68cd3f7')).overview
   if(token!==seq)return
   applyTheme(undefined,['home','sport','progress','diary','profile','nutrition','life','progress'][i])
   pane.scrollTop=0;host.replaceChildren(root)
@@ -130,7 +130,7 @@ try{
  document.addEventListener('stylechange',apply)
  let lastPaid=plan().paid
  document.addEventListener('planchange',()=>{
-  if(active===4)import('./premium.js?v=kgrv-31-9106c6b226c799d9').then(m=>m.refreshCard())
+  if(active===4)import('./premium.js?v=kgrv-32-654eb4bbc68cd3f7').then(m=>m.refreshCard())
   if(lastPaid===plan().paid)return
   lastPaid=plan().paid
   apply()

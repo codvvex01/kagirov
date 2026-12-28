@@ -1,6 +1,6 @@
-import {need,lock} from './entitlement.js?v=kgrv-31-9106c6b226c799d9'
-import { state, save, id, esc, icon, toast, confirmBox, download } from './core.js?v=kgrv-31-9106c6b226c799d9'
-import { exercise, catalog, modes, muscles, gear, target, weighted, loadLabel, makeSet, description } from './catalog.js?v=kgrv-31-9106c6b226c799d9'
+import {need,lock} from './entitlement.js?v=kgrv-32-654eb4bbc68cd3f7'
+import { state, save, id, esc, icon, toast, confirmBox, download } from './core.js?v=kgrv-32-654eb4bbc68cd3f7'
+import { exercise, catalog, modes, muscles, gear, target, weighted, loadLabel, makeSet, description } from './catalog.js?v=kgrv-32-654eb4bbc68cd3f7'
 
 export const weekdays = ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье']
 export const clone = obj=>JSON.parse(JSON.stringify(obj))

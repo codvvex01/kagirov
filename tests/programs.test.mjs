@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {state,fresh,today,id} from '../core.js?v=kgrv-31-9106c6b226c799d9'
-import {seed,makeSet} from '../catalog.js?v=kgrv-31-9106c6b226c799d9'
-import {validProgram} from '../editor.js?v=kgrv-31-9106c6b226c799d9'
-import {planChange} from '../ai/commands.js?v=kgrv-31-9106c6b226c799d9'
-import {workoutRequest,receiveProposal,sharedData} from '../ai/workout.js?v=kgrv-31-9106c6b226c799d9'
+import {state,fresh,today,id} from '../core.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {seed,makeSet} from '../catalog.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {validProgram} from '../editor.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {planChange} from '../ai/commands.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {workoutRequest,receiveProposal,sharedData} from '../ai/workout.js?v=kgrv-32-654eb4bbc68cd3f7'
 
 const permissions={training:true,library:true,historyAccess:true,progress:true,measurements:true,changes:true}
 const request=(content,prefs=permissions)=>workoutRequest(prefs,{content},[],content)

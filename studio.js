@@ -1,10 +1,10 @@
-import {plan,need,chooseFree,freeThemes,lock as badge,paused,restoreStyle} from './entitlement.js?v=kgrv-31-9106c6b226c799d9'
-import {apply,freePalette} from './appearance.js?v=kgrv-31-9106c6b226c799d9'
-import {state,media,save,saveMedia,id,download,esc,icon,confirmBox} from './core.js?v=kgrv-31-9106c6b226c799d9'
-import {fillRange} from './controls.js?v=kgrv-31-9106c6b226c799d9'
-import {applyTheme,resolve,paint,baseColors,sections,subsections,overrides,fields,groups,basic,defaultLook,validLook,presets,readTheme,labelOK,contrast} from './themes.js?v=kgrv-31-9106c6b226c799d9'
-import {picker} from './picker.js?v=kgrv-31-9106c6b226c799d9'
-import {toneNames,categories,events,standard,eventRule,validPattern,patterns,supportsVibration,updateVolume,stopSounds,stopPreview,vibrate,play,inspectSound,forgetSound} from './signals.js?v=kgrv-31-9106c6b226c799d9'
+import {plan,need,chooseFree,freeThemes,lock as badge,paused,restoreStyle} from './entitlement.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {apply,freePalette} from './appearance.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {state,media,save,saveMedia,id,download,esc,icon,confirmBox} from './core.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {fillRange} from './controls.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {applyTheme,resolve,paint,baseColors,sections,subsections,overrides,fields,groups,basic,defaultLook,validLook,presets,readTheme,labelOK,contrast} from './themes.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {picker} from './picker.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {toneNames,categories,events,standard,eventRule,validPattern,patterns,supportsVibration,updateVolume,stopSounds,stopPreview,vibrate,play,inspectSound,forgetSound} from './signals.js?v=kgrv-32-654eb4bbc68cd3f7'
 
 const options=(items,selected)=>Object.entries(items).map(([v,label])=>`<option value="${esc(v)}" ${selected===v?'selected':''}>${esc(label)}</option>`).join('')
 const slider=(key,label,value)=>`<label class="volume"><span>${label}</span><output>${value}%</output><input type="range" min="0" max="100" step="1" value="${value}" data-volume="${key}"></label>`
@@ -17,7 +17,7 @@ let ready
 function stylesheet(){
  return ready??=new Promise((ok,no)=>{
   const link=document.createElement('link')
-  link.rel='stylesheet';link.href=new URL('./studio.css?v=kgrv-31-9106c6b226c799d9',import.meta.url)
+  link.rel='stylesheet';link.href=new URL('./studio.css?v=kgrv-32-654eb4bbc68cd3f7',import.meta.url)
   link.onload=ok;link.onerror=()=>{link.remove();ready=null;no(Error())}
   document.head.append(link)
  })
