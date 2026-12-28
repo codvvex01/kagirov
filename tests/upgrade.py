@@ -14,7 +14,7 @@ def point(dest):
  tmp.symlink_to(dest,target_is_directory=True)
  tmp.replace('kgrv-ai-test')
 source_version=(base/'sw.js').read_text().split("'")[1]
-genesis=source_version.startswith('kgrv-30-test-')
+genesis=source_version.startswith(('kgrv-30-test-','kgrv-31-test-'))
 target_version=(build/'sw.js').read_text().split("'")[1]
 point(base)
 class Handler(SimpleHTTPRequestHandler):
@@ -50,6 +50,7 @@ with sync_playwright() as pw:
   look.current=structuredClone(presets.Light)
   look.current.colors.accent='#000000'
   look.current.colors.dock=57
+  look.current.sections={claude:{accent:'#215ad1'},chatgpt:{accent:'#076644',chat:'#feffff'},training:{number:'#124512'}}
   look.selected=''
   look.favorites=['#404040']
   state.profile.name='Запись'
@@ -161,6 +162,8 @@ with sync_playwright() as pw:
  p.click('[data-tab="0"]')
  p.evaluate("async()=> (await import('./ai/shell.js?v='+window.current)).openAssistant('claude')")
  p.click('[data-action=local]')
+ assert p.evaluate("document.documentElement.style.getPropertyValue('--p-accent')")=='#215ad1'
+ assert p.evaluate("document.documentElement.style.getPropertyValue('--p-chat')")=='#feffff'
  p.wait_for_selector('.aiComposer textarea:enabled')
  expect(p.locator('.aiComposer textarea')).to_have_value('Старый черновик')
  expect(p.locator('.aiText')).to_have_text('Старое сообщение')

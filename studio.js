@@ -1,6 +1,6 @@
 import {state,save,saveMedia,id,download,esc,icon,confirmBox} from './core.js?v=kgrv-30-0d0806a002ef1b4e'
 import {fillRange} from './controls.js?v=kgrv-30-0d0806a002ef1b4e'
-import {applyTheme,resolve,paint,baseColors,sections,fields,groups,basic,defaultLook,validLook,presets,readTheme,labelOK,contrast} from './themes.js?v=kgrv-30-0d0806a002ef1b4e'
+import {applyTheme,resolve,paint,baseColors,sections,subsections,overrides,fields,groups,basic,defaultLook,validLook,presets,readTheme,labelOK,contrast} from './themes.js?v=kgrv-30-0d0806a002ef1b4e'
 import {picker} from './picker.js?v=kgrv-30-0d0806a002ef1b4e'
 import {toneNames,categories,events,standard,eventRule,validPattern,patterns,supportsVibration,updateVolume,stopSounds,stopPreview,vibrate,play,inspectSound,forgetSound} from './signals.js?v=kgrv-30-0d0806a002ef1b4e'
 
@@ -73,11 +73,11 @@ function appearance({d,$,body,preview,persist,tell,title,sub,scroll,settings}){
  const look=validLook(settings.look)?settings.look:defaultLook()
  let zone='global',query='',opened=[],pendingColor,restoreScroll=0,previewAlt=false
  const current=()=>look.current
- const layer=()=>zone==='global'?current().colors:(current().sections[zone]??={})
+ const layer=()=>zone==='global'?current().colors:(current().sections[zone]??=overrides(current(),zone))
  const custom=()=>look.themes.find(t=>t.name===look.selected)
  let resolved
  const values=()=>resolved??=resolve(current(),zone)
- const value=k=>values()[k]??(k==='accent'&&zone==='claude'?'#f58b61':k==='accent'&&zone==='chatgpt'?'#f4f4f6':fields[k][1])
+ const value=k=>values()[k]??fields[k][1]
  function saveLook(){
   settings.look=look
   persist()
@@ -100,7 +100,7 @@ function appearance({d,$,body,preview,persist,tell,title,sub,scroll,settings}){
   resolved=null
   applyTheme(current())
   const v=resolved=paint(preview,current(),zone)
-  const bg=(zone==='training'?v.gym:['claude','chatgpt'].includes(zone)?v.chat:null)||value('bg')
+  const bg=(zone==='sport'?v.gym:(zone==='intelligence')?v.chat:null)||value('bg')
   const card=v.card||'#0d0d0f',fg=value('text'),button=v.button||value('accent'),ink=value('onButton')
   preview.style.setProperty('--demo-bg',bg)
   preview.style.setProperty('--demo-card',card)
@@ -119,8 +119,8 @@ function appearance({d,$,body,preview,persist,tell,title,sub,scroll,settings}){
    <span><small></small><strong></strong><span class="meter"><i></i></span></span>
    <b></b></button><div class="contrast" hidden></div>`
   function example(){
-   const chat=['claude','chatgpt'].includes(zone)!==previewAlt
-   $('.mock small').textContent=chat?(zone==='claude'?'Claude':'ChatGPT'):'Тренировка'
+   const chat=(zone==='intelligence')!==previewAlt
+   $('.mock small').textContent=chat?'kgrv intelligence':'Тренировка'
    $('.mock strong').textContent=chat?'План на неделю':'3 × 12 повторов'
    $('.mock b').textContent=chat?'Открыть':'Начать'
   }
@@ -157,7 +157,7 @@ function appearance({d,$,body,preview,persist,tell,title,sub,scroll,settings}){
   opened=[...body.querySelectorAll('details[open]')].map(e=>e.dataset.group)
   const leave=()=>{remember();render();scroll.scrollTop=restoreScroll}
   title(fields[k][0]);sub(leave)
-  body.innerHTML=`<div class="readout"><i></i><strong></strong><span>${sections[zone]}</span></div><div class="colorEdit"></div><button class="solid full" data-done>Готово</button>`
+  body.innerHTML=`<div class="readout"><i></i><strong></strong><span>${sections[zone]??subsections[zone]}</span></div><div class="colorEdit"></div><button class="solid full" data-done>Готово</button>`
   const show=c=>{
    $('.readout i').style.backgroundColor=c
    $('.readout strong').textContent=c.toUpperCase()
@@ -208,7 +208,7 @@ function appearance({d,$,body,preview,persist,tell,title,sub,scroll,settings}){
     ${custom()?'<button data-rename>Переименовать</button><button data-trash>Удалить</button>':''}</div>
    <input type="file" accept=".json,application/json" hidden>
    <div class="modes">${['Базовый','Расширенный','Профи'].map((name,i)=>`<button aria-pressed="${look.mode===i}" data-mode="${i}">${name}</button>`).join('')}</div>
-   ${look.mode===2?`<label>Раздел<select data-zone-select>${options(sections,zone)}</select></label>`:''}
+   ${look.mode===2?`<label>Раздел<select data-zone-select>${options(sections,zone)}<optgroup label="Подразделы">${options(subsections,zone)}</optgroup></select></label>`:''}
    ${look.mode?`<input type="search" aria-label="Поиск по параметрам" placeholder="Поиск по параметрам" value="${esc(query)}">`:''}
    <div class="tokens"></div><p>Цвета сохраняются автоматически. Изменения своей темы обновляют её. Для нового варианта создайте копию.</p>`
   sample();list()

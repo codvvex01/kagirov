@@ -97,7 +97,8 @@ with sync_playwright() as pw:
     click('[data-clear]')
     click('[data-index="9"]')
     click('[data-mode="2"]')
-    p.select_option('[data-zone-select]', 'claude')
+    assert p.locator('[data-zone-select] > option').all_text_contents()==['Всё приложение','Главная','Спорт','Питание','Жизнь','Профиль','kgrv intelligence']
+    p.select_option('[data-zone-select]', 'intelligence')
     p.fill('#studio input[type=search]', 'основной акцент')
     click('[data-token=accent]')
     p.fill('.paletteTools input','rgba(10,20,30,0.5)')
@@ -131,9 +132,9 @@ with sync_playwright() as pw:
     for name in ['claude','chatgpt']:
         app.family(p,name)
         p.wait_for_selector('#aiSpace')
-        assert js("document.documentElement.style.getPropertyValue('--p-accent')")==('#0a141e80' if name=='claude' else '#ad3800')
+        assert js("document.documentElement.style.getPropertyValue('--p-accent')")=='#0a141e80'
         click('[data-action=back]')
-    print('OK live colour, contrast, palettes, favourites, copy, rename, delete, import, export, isolated assistants')
+    print('OK live colour, contrast, palettes, favourites, copy, rename, delete, import, export, unified intelligence')
     click('[data-tab="4"]')
     click('#sounds')
     click('summary:has-text("Коллекция")')

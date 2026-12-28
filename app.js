@@ -113,7 +113,7 @@ async function route(i,view,restore){
   if(i===6)draw=(await import('./life.js?v=kgrv-30-0d0806a002ef1b4e')).life
   if(i===7)draw=(await import('./overview.js?v=kgrv-30-0d0806a002ef1b4e')).overview
   if(token!==seq)return
-  applyTheme(undefined,['home','training','progress','diary','profile','home','diary','progress'][i])
+  applyTheme(undefined,['home','sport','progress','diary','profile','nutrition','life','progress'][i])
   pane.scrollTop=0;host.replaceChildren(root)
   const off=draw(root,view)
   if(typeof off==='function')cleanup=off

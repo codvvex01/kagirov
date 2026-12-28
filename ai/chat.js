@@ -150,6 +150,7 @@ class Workspace{
   if(this.refreshTask)return
   const controller=this.refreshTask=new AbortController()
   const timer=setTimeout(()=>controller.abort(),15000)
+  this.accessError=''
   this.checking=!statusOnly
   this.sync()
   try{
@@ -162,6 +163,7 @@ class Workspace{
    this.hasSession=!!next.status
    if(!api.active(next.status))return 'Подписка истекла или отозвана.'
   }catch(e){
+   if(!controller.signal.aborted&&e.status===429)this.accessError=api.errorText(e)
    if(!controller.signal.aborted&&(e.status===401||e.status===403)){
     this.setAccess(emptyAccess())
     if(e.status===401)this.hasSession=false
@@ -174,7 +176,7 @@ class Workspace{
     this.checking=false
     if(this.dialog.open)this.sync()
     if(this.panel?.isConnected){
-     this.panel.querySelector('[data-subscription]').textContent=subscription(this.access.status)
+     this.panel.querySelector('[data-subscription]').textContent=this.accessError||subscription(this.access.status)
      const access=this.panel.querySelector('[data-do=access]')
      access.disabled=false
      access.lastChild.textContent=api.active(this.access.status)?'Обновить подписку':'Подключить доступ'
@@ -216,9 +218,17 @@ class Workspace{
   this.chat=null
   this.body.innerHTML=`<section class="aiGate"><div class="aiOffer">
    <span class="eyebrow">kgrv intelligence</span>
-   <h1>kgrv <span>AI</span></h1>
-   <p>Одна подписка для Claude и ChatGPT.<br>Разбирайте тренировки, следите за прогрессом и составляйте программы.</p>
-   <div class="aiPrice between"><div><strong>30 дней</strong><small>Оплата вручную</small></div><b>$10</b></div>
+   <h1>Ваш персональный <span>интеллект.</span></h1>
+   <p>17 моделей ИИ, долговременная память, агентный режим, интернет-поиск и глубокая интеграция со всей экосистемой kgrv</p>
+   <div class="aiPrice glass">
+    <div class="between"><strong>30 дней</strong><b>$12</b></div>
+    <a class="btn primary" href="https://t.me/kgrv091" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">
+     <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+     Купить подписку
+    </a>
+    <button type="button" class="aiOwner" aria-label="Скопировать имя владельца в Telegram @kgrv091">Telegram · @kgrv091 ${icon('copy',16)}</button>
+    <p class="muted small">Свяжитесь с владельцем в Telegram, оплатите подписку вручную и активируйте полученный промокод ниже.</p>
+   </div>
    <form autocomplete="off" class="stack">
     <label>Промокод<input name="promo" type="password" maxlength="256" placeholder="Введите код доступа" autocapitalize="off" spellcheck="false" autocomplete="off" required></label>
     <button class="btn primary">Активировать ${icon('arrow',18)}</button>
@@ -229,8 +239,9 @@ class Workspace{
    <details><summary>Каталог моделей · 17</summary>
    <p class="muted small">Доступность уточняется после подключения. ${disclaimer}</p>
    ${modelList(this.access,'claude')}${modelList(this.access,'chatgpt')}</details>
-   <p class="muted small">Промокод выдаётся после ручной оплаты. Срок и лимиты определяет подписка.</p>
+   <p class="muted small">Промокод выдаётся после ручной оплаты. Подписка предоставляет доступ к kgrv intelligence на 30 дней.</p>
   </div></section>`
+  this.$('.aiOwner').onclick=()=>copy('@kgrv091')
   const form=this.$('form')
   form.onsubmit=e=>{
    e.preventDefault()
@@ -247,6 +258,7 @@ class Workspace{
   if(!this.dialog.open||this.task)return
   if(!navigator.onLine){this.gate(api.offline);return}
   const task=this.begin(20000)
+  this.accessError=''
   this.gate(code?'Активируем доступ…':'Проверяем подписку…')
   let message=''
   try{
@@ -427,10 +439,11 @@ class Workspace{
   if(this.chat.auto){level.hidden=true;pick.textContent='Авто · по задаче'}
   if(!navigator.onLine)line.textContent=api.offline
   else if(this.checking)line.textContent='Проверяем доступ…'
-  else if(!valid)line.innerHTML=`<button data-action="connect" ${busy?'disabled':''}>${status?'Подписка неактивна':'Проверить доступ'} · kgrv AI ${icon('right',14)}</button>`
+  else if(!valid&&this.accessError)line.innerHTML=`${esc(this.accessError)} <button data-action="connect">Проверить доступ</button>`
+  else if(!valid)line.innerHTML=`<button data-action="connect" ${busy?'disabled':''}>${status?'Подписка неактивна':'Проверить доступ'} · kgrv intelligence ${icon('right',14)}</button>`
   else if(this.chat.search)line.textContent='К запросу добавлены фрагменты · '+this.chat.search.length
   else if(this.chat.auto)line.textContent=''
-  else if(!models[this.key].some(([id])=>allowed.has(id)))line.textContent='Для этого ассистента нет доступных моделей.'
+  else if(!models[this.key].some(([id])=>allowed.has(id)))line.textContent='В этом семействе нет доступных моделей.'
   else if(model&&!options)line.textContent='Эта модель недоступна. Выберите другую.'
   else if(effort&&!options?.includes(effort))line.textContent='Уровень недоступен. Выберите модель или уровень заново.'
   else line.textContent=''
