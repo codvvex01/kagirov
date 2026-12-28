@@ -7,7 +7,7 @@ import {preferences,proposalStatus} from './store.js?v=kgrv-30-0d0806a002ef1b4e'
 
 export const grants={
  foodRead:'Питание и вода',sleepRead:'Сон и самочувствие',taskRead:'Привычки и распорядок',careRead:'Уход',photoRead:'Фотодневник · только даты и категории',
- foodWrite:'Предлагать записи питания',taskWrite:'Предлагать действия распорядка',careWrite:'Предлагать процедуры ухода'
+ sleepWrite:'Предлагать записи сна и самочувствия',foodWrite:'Предлагать питание и воду',taskWrite:'Предлагать действия распорядка',careWrite:'Предлагать процедуры ухода'
 }
 const groups={food:/питан|калори|ккал|бжу|завтрак|обед|ужин|перекус|(?:^|\s)ед[уыеа](?:\s|$)|блюд|приём пищ|воду|вода/i,sleep:/сон|спал|сна|устал|самочувств|восстановл/i,care:/уход|процедур|гигиен/i,task:/распоряд|задач|привыч|расписани[ея] дня/i,photo:/фотодневник|дневник фото/i}
 const wants=/добав|запиш|внеси|созда|состав|запланир|перенес|измен|переимен|предложи/i
@@ -120,7 +120,7 @@ export async function mountDaily(node,p,chat,index){
    for(const input of box.querySelectorAll('input'))edited[input.name]=input.valueAsNumber
    const checkMeal=row.kind==='meal'?' · '+edited.grams+' г · ≈ '+edited.kcal+' ккал · Б/Ж/У '+keys.slice(1).map(k=>edited[k]).join('/'):''
    if(!await confirmBox('Применить изменение «'+c.name+'» на '+scope.date+checkMeal+'?','Применить'))return
-   const rights=await preferences(p.key)
+   const rights=await preferences(p.key,p.model||chat.model)
    const tools=await import('./tools.js?v=kgrv-30-0d0806a002ef1b4e')
    check(tools.writable(rights,scope.kind)&&(!prev||tools.readable(rights,scope.kind)),'Доступ отключён')
    check(p.key===chat.key&&rights[scope.kind+'Write']&&(!prev||rights[scope.kind+'Read']),'Доступ отключён')

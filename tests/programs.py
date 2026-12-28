@@ -59,8 +59,9 @@ with sync_playwright() as pw:
         p.wait_for_selector('.aiComposer textarea')
         click('.aiHeader [data-action=settings]')
         for field in ['training', 'changes', 'historyAccess', 'progress', 'measurements']:
-            click('[name='+field+']')
-        confirm('[data-do=save]')
+            if not loc('[name='+field+']').is_checked():click('[name='+field+']')
+        if key==next(iter(families)):confirm('[data-do=save]')
+        else:click('[data-do=save]')
         for model in ids:
             click('[data-action=new]')
             expect(loc('.aiReply')).to_have_count(0)

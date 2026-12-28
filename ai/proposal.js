@@ -85,7 +85,7 @@ function refresh(){
 export async function applyProposal(plan,proposal,chat,index){
  const {id,key,rev,targetId}=proposal
  check(rev===programRevision()&&key===chat.key,conflict)
- const prefs=await preferences(key)
+ const prefs=await preferences(key,proposal.model||chat.model)
  const tools=await import('./tools.js?v=kgrv-30-0d0806a002ef1b4e')
  check(tools.writable(prefs,'training')&&(!targetId||tools.readable(prefs,'training')),'Доступ отключён')
  check(prefs.changes===true&&(!targetId||prefs.training===true),'Доступ отключён. Проверьте разрешения в настройках ассистента.')

@@ -90,7 +90,8 @@ with sync_playwright() as pw:
   const file={id:'fixture',name:'план.txt',type:'text/plain',size:4}
   Object.assign(chat,{title:'Мой чат',count:1,last:Date.now(),draft:'Черновик GPT'})
   await db.saveChat(chat,[[0,{role:'user',time:Date.now(),content:'Файл',files:[file]}]],{add:[{...file,blob:new Blob(['text'])}]})
-  await db.savePrefs('chatgpt',{model:'gpt-6.3-astra',training:true,enabled:true,memory:{goals:'Сила'}})
+  await db.savePrefs('chatgpt',{model:'gpt-6.3-astra',training:true,foodWrite:true,taskWrite:true,enabled:true,memory:{goals:'Сила'}})
+  await db.savePrefs('claude',{foodWrite:true,taskWrite:false,training:false})
   await db.setToken('local-session-fixture')
  }""")
  def db_snapshot():
@@ -100,7 +101,7 @@ with sync_playwright() as pw:
    for(const k of ['chatgpt','claude']){
     const chat=await db.latest(k)
     const messages=await db.messages(chat)
-    out.push([chat,messages,await db.preferences(k)])
+    out.push([chat,messages,await (db.rawPrefs||db.preferences)(k)])
     if(k==='chatgpt')out.push(await (await db.attachment(chat,messages[0].files[0])).blob.text())
    }
    if((await db.token())!=='local-session-fixture')throw Error('session lost')
@@ -137,6 +138,12 @@ with sync_playwright() as pw:
  p.wait_for_selector('[data-ai=unified]')
  assert p.evaluate("getComputedStyle(document.querySelector('.nav-lens')).backgroundColor").startswith('rgba(0, 0, 0, 0)')
  assert db_snapshot()==chats
+ assert p.evaluate('''async()=>{
+   const db=await import('./ai/store.js?v='+window.current)
+   const left=await db.preferences('chatgpt'),right=await db.preferences('claude')
+   return [left,right].every(p=>!p.training&&!p.taskWrite&&p.foodWrite&&p.reviewRights.includes('training')&&p.reviewRights.includes('taskWrite'))
+ }''')
+ print('OK common grant retained, conflicting grants disabled, review required for both families')
  print('OK legacy to Genesis offline restart with identical chat history, attachments, drafts, preferences, memory and session')
  p.evaluate("async()=> (await import('./ai/store.js')).forgetToken('local-session-fixture')")
  assert p.evaluate("""async()=>{const {state,media}=await import('./core.js?v='+window.current)
