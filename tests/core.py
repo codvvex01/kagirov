@@ -27,7 +27,7 @@ with sync_playwright() as pw:
  p.reload()
  p.wait_for_selector('#cal')
  for mode in ('Original','Light'):
-  js("async name=>{const t=await import('./themes.js?v=kgrv-30-0d0806a002ef1b4e');t.applyTheme(t.presets[name])}",mode)
+  js("async name=>{const t=await import('./themes.js?v=kgrv-31-9106c6b226c799d9');t.applyTheme(t.presets[name])}",mode)
   snap('home-'+mode)
   bar=loc('.nav-rail').bounding_box()
   y=bar['y']+bar['height']/2
@@ -67,7 +67,7 @@ with sync_playwright() as pw:
    assert loc('#dayBrief .miniDaily').count()==0
  c.set_offline(False)
  print('OK 5 switches × 20 off/on cycles, actual home, offline reload, cancel, keyboard, touch')
- js("async()=>await (await import('./ai/store.js?v=kgrv-30-0d0806a002ef1b4e')).setToken('test-session')")
+ js("async()=>await (await import('./ai/store.js?v=kgrv-31-9106c6b226c799d9')).setToken('test-session')")
  click('.intelligence')
  box=loc('.aiComposer textarea')
  expect(box).to_be_enabled()

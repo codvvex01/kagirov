@@ -1,8 +1,8 @@
-import {grants} from './daily.js?v=kgrv-30-0d0806a002ef1b4e'
-import {state,today,id,programRevision} from '../core.js?v=kgrv-30-0d0806a002ef1b4e'
-import {program,add} from '../calendar.js?v=kgrv-30-0d0806a002ef1b4e'
-import {volume} from '../stats.js?v=kgrv-30-0d0806a002ef1b4e'
-import {bytes,ApiError} from './api.js?v=kgrv-30-0d0806a002ef1b4e'
+import {grants} from './daily.js?v=kgrv-31-9106c6b226c799d9'
+import {state,today,id,programRevision} from '../core.js?v=kgrv-31-9106c6b226c799d9'
+import {program,add} from '../calendar.js?v=kgrv-31-9106c6b226c799d9'
+import {volume} from '../stats.js?v=kgrv-31-9106c6b226c799d9'
+import {bytes,ApiError} from './api.js?v=kgrv-31-9106c6b226c799d9'
 export const permissions={
  training:'Тренировочные программы и расписание',
  historyAccess:'История завершённых тренировок',
@@ -251,7 +251,7 @@ export async function receiveProposal(scope,answer,key){
   return null
  }
  try{
-  const {planChange,check}=await import('./commands.js?v=kgrv-30-0d0806a002ef1b4e')
+  const {planChange,check}=await import('./commands.js?v=kgrv-31-9106c6b226c799d9')
   check(scope.rev===programRevision(),'Данные изменились во время ответа. Повторите запрос.')
   let command
   if(match){

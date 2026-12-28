@@ -45,7 +45,7 @@ const pane=""")
         s=s.replace('<div class="aiPrice','<p class="small">Тестовый сайт использует действующий сервер. Активация расходует промокод.</p><div class="aiPrice')
     if name=='profile.js':
         s=s.replace('kgrv · 3.1','kgrv · 3.1 · Тест · отдельные локальные данные')
-    s=s.replace('kgrv-30-0d0806a002ef1b4e',version)
+    s=s.replace('kgrv-31-9106c6b226c799d9',version)
     if name!='sw.js':
         s=re.sub(r"""(['"])(\.{1,2}/[\w/.-]+\.(?:js|css))\1""",lambda m:m[0] if m[2]=='./sw.js' else m[1]+m[2]+'?v='+version+m[1],s)
     b.write_text(s)

@@ -1,16 +1,16 @@
-import {forModel} from './access.js?v=kgrv-30-0d0806a002ef1b4e'
-import {receiveDay,mountDaily} from './daily.js?v=kgrv-30-0d0806a002ef1b4e'
-import {assistantTheme} from '../themes.js?v=kgrv-30-0d0806a002ef1b4e'
-import {signal} from '../signals.js?v=kgrv-30-0d0806a002ef1b4e'
-import {icon,esc,toast,confirmBox} from '../core.js?v=kgrv-30-0d0806a002ef1b4e'
-import {assistants,mark,modelFor,models,levels} from './models.js?v=kgrv-30-0d0806a002ef1b4e'
-import * as db from './store.js?v=kgrv-30-0d0806a002ef1b4e'
-import * as api from './api.js?v=kgrv-30-0d0806a002ef1b4e'
-import {receiveProposal,changed} from './workout.js?v=kgrv-30-0d0806a002ef1b4e'
-import {action,layout} from './shell.js?v=kgrv-30-0d0806a002ef1b4e'
-import {pick,prepareMessage,attachHistory,showFiles,refreshFiles} from './attachments.js?v=kgrv-30-0d0806a002ef1b4e'
-import {copy} from './clipboard.js?v=kgrv-30-0d0806a002ef1b4e'
-import {settings,historyPanel,chooseModel,chooseEffort,subscription,modelList,disclaimer,localError} from './panels.js?v=kgrv-30-0d0806a002ef1b4e'
+import {forModel} from './access.js?v=kgrv-31-9106c6b226c799d9'
+import {receiveDay,mountDaily} from './daily.js?v=kgrv-31-9106c6b226c799d9'
+import {assistantTheme} from '../themes.js?v=kgrv-31-9106c6b226c799d9'
+import {signal} from '../signals.js?v=kgrv-31-9106c6b226c799d9'
+import {icon,esc,toast,confirmBox} from '../core.js?v=kgrv-31-9106c6b226c799d9'
+import {assistants,mark,modelFor,models,levels} from './models.js?v=kgrv-31-9106c6b226c799d9'
+import * as db from './store.js?v=kgrv-31-9106c6b226c799d9'
+import * as api from './api.js?v=kgrv-31-9106c6b226c799d9'
+import {receiveProposal,changed} from './workout.js?v=kgrv-31-9106c6b226c799d9'
+import {action,layout} from './shell.js?v=kgrv-31-9106c6b226c799d9'
+import {pick,prepareMessage,attachHistory,showFiles,refreshFiles} from './attachments.js?v=kgrv-31-9106c6b226c799d9'
+import {copy} from './clipboard.js?v=kgrv-31-9106c6b226c799d9'
+import {settings,historyPanel,chooseModel,chooseEffort,subscription,modelList,disclaimer,localError} from './panels.js?v=kgrv-31-9106c6b226c799d9'
 
 const emptyAccess=()=>({status:null,models:new Map()})
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
@@ -117,7 +117,7 @@ class Workspace{
   if(act==='copy')return copy(this.copies.get(button.closest('article')))
   if(this.task||this.processing||this.switching)return
   switch(act){
-   case 'tools':return (await import('./hub.js?v=kgrv-30-0d0806a002ef1b4e')).tools(this)
+   case 'tools':return (await import('./hub.js?v=kgrv-31-9106c6b226c799d9')).tools(this)
    case 'attach':return pick(this)
    case 'local':return this.resume()
    case 'connect':return this.connect()
@@ -395,7 +395,7 @@ class Workspace{
   if(!chat.temporary&&(this.prefs.sleepRead||this.prefs.historyAccess||this.prefs.progress||this.prefs.taskRead)){
    const check=async()=>{
     if(!this.dialog.open||this.page!==page)return
-    const [{insights},filters,prefs]=await Promise.all([import('./insights.js?v=kgrv-30-0d0806a002ef1b4e'),db.loadRecord('dismissals'),db.preferences(this.key)])
+    const [{insights},filters,prefs]=await Promise.all([import('./insights.js?v=kgrv-31-9106c6b226c799d9'),db.loadRecord('dismissals'),db.preferences(this.key)])
     if(!this.dialog.open||this.page!==page)return
     this.$('[data-action=tools]').classList.toggle('hasInsight',!!insights(prefs,filters).length)
    }
@@ -506,23 +506,23 @@ class Workspace{
     info.className='small evo'
     info.innerHTML='<summary>Основания ответа</summary>'+(row.evidence||[]).map(esc).join('<br>')
     text.after(info)
-    if(row.sources)import('./hub.js?v=kgrv-30-0d0806a002ef1b4e').then(m=>info.insertAdjacentHTML('beforeend',m.links(row.sources)))
+    if(row.sources)import('./hub.js?v=kgrv-31-9106c6b226c799d9').then(m=>info.insertAdjacentHTML('beforeend',m.links(row.sources)))
    }
    if(row.memoryCard){
     const card=document.createElement('section')
     card.className='aiPlan stack memoryCard'
     card.setAttribute('aria-live','polite')
     text.after(card)
-    import('./memory-tool.js?v=kgrv-30-0d0806a002ef1b4e').then(m=>m.mount(card,row.memoryCard,this.chat,index)).then(()=>{
+    import('./memory-tool.js?v=kgrv-31-9106c6b226c799d9').then(m=>m.mount(card,row.memoryCard,this.chat,index)).then(()=>{
      if(card.isConnected&&this.follow)this.bottom()
     }).catch(()=>card.textContent='Не удалось открыть карточку памяти.')
    }
    if(row.proposal?.agent){
     const chat=this.chat
-    import('./agent.js?v=kgrv-30-0d0806a002ef1b4e').then(m=>m.mountAgent(text,row.proposal,chat,index)).then(()=>{if(this.follow&&text.isConnected)this.bottom()}).catch(e=>text.textContent=e.name==='PlanError'?e.message:'Не удалось прочитать план. Проверьте локальное хранилище.')
+    import('./agent.js?v=kgrv-31-9106c6b226c799d9').then(m=>m.mountAgent(text,row.proposal,chat,index)).then(()=>{if(this.follow&&text.isConnected)this.bottom()}).catch(e=>text.textContent=e.name==='PlanError'?e.message:'Не удалось прочитать план. Проверьте локальное хранилище.')
    }else if(row.proposal?.daily){mountDaily(text,row.proposal,this.chat,index).catch(()=>text.textContent='Предложение недоступно.')}else if(row.proposal){
     const chat=this.chat
-    import('./proposal.js?v=kgrv-30-0d0806a002ef1b4e').then(m=>m.mountProposal(text,row.proposal,chat,index)).then(()=>{
+    import('./proposal.js?v=kgrv-31-9106c6b226c799d9').then(m=>m.mountProposal(text,row.proposal,chat,index)).then(()=>{
      if(text.isConnected&&this.follow)this.bottom()
     }).catch(()=>{text.textContent='Предложение недоступно. Запросите новое.'})
    }else if(!row.sources)this.formatLater(text,row.content)
@@ -535,7 +535,7 @@ class Workspace{
   this.pendingRender.push({node,content})
   if(this.renderFrame||this.loadingRenderer)return
   this.loadingRenderer=true
-  import('./render.js?v=kgrv-30-0d0806a002ef1b4e').then(({render})=>{
+  import('./render.js?v=kgrv-31-9106c6b226c799d9').then(({render})=>{
    this.loadingRenderer=false
    const batch=()=>{
     this.renderFrame=0
@@ -620,7 +620,7 @@ class Workspace{
    const previous=await db.messages(chat,Math.max(0,chat.count-18))
    const question=retry?previous.pop():{role:'user',content,time:Date.now(),model,files}
    if(question?.role!=='user')return
-   routing=await import('./routing.js?v=kgrv-30-0d0806a002ef1b4e')
+   routing=await import('./routing.js?v=kgrv-31-9106c6b226c799d9')
    kind=question.files?.some(f=>f.image)?'image':chat.agent?'agent':question.files?.length||question.content.length>600||/анализ|сравн|программ|план|причин/i.test(question.content)?'complex':'text'
    if(chat.auto){
     const result=routing.rank(this.access,question,chat.auto,chat.agent,await routing.stats(),chat.model)
@@ -640,7 +640,7 @@ class Workspace{
    }
    const status=this.$('.aiConnection')
    if(chat.agent)status.textContent='Подбираем разрешённые записи…'
-   const {build}=await import('./context.js?v=kgrv-30-0d0806a002ef1b4e')
+   const {build}=await import('./context.js?v=kgrv-31-9106c6b226c799d9')
    request=await build({chat,key:this.key,prefs:saved,question,previous,payload,agent:chat.agent&&!chat.temporary,retry})
    if(!request||task.signal.aborted)return
    const {messages,verify}=request
@@ -674,7 +674,7 @@ class Workspace{
    if(scope.agent)pending.querySelector('[role=status]').textContent='Готовим план…'
    const generate=messages=>api.generate({key:this.key,model,effort,messages,images:payload.images,signal:task.signal,append,onAccess:a=>this.setAccess(a),verify,onSend:()=>{started=performance.now()}})
    if(scope.job){
-    const engine=await import('./agent.js?v=kgrv-30-0d0806a002ef1b4e')
+    const engine=await import('./agent.js?v=kgrv-31-9106c6b226c799d9')
     scope.job.status='planning'
     await engine.logJob(scope.job,'planning').catch(()=>{})
     if(scope.blocked){
@@ -692,7 +692,7 @@ class Workspace{
     }
    }
    if(scope.memory){
-    const tool=await import('./memory-tool.js?v=kgrv-30-0d0806a002ef1b4e')
+    const tool=await import('./memory-tool.js?v=kgrv-31-9106c6b226c799d9')
     if(!scope.memory.local)usage=await generate(messages)
     task.signal.throwIfAborted()
     received=tool.receive(scope.memory,answer)
@@ -702,7 +702,7 @@ class Workspace{
    usage=await generate(messages)
    task.signal.throwIfAborted()
    if(scope.agent||scope.reads||scope.job){
-    const agent=await import('./agent.js?v=kgrv-30-0d0806a002ef1b4e')
+    const agent=await import('./agent.js?v=kgrv-31-9106c6b226c799d9')
     const more=await agent.additional(scope,answer,forModel(saved,model),request)
     task.signal.throwIfAborted()
     if(more?.messages){
@@ -734,14 +734,14 @@ class Workspace{
    if(scope?.job&&sent){
     const job=scope.job
     job.status=received?.code==='cancelled'?'cancelled':error||received?.code?'error':received?.clarify?'clarify':received?.proposal?'pending':'applied'
-    const {logJob}=await import('./agent.js?v=kgrv-30-0d0806a002ef1b4e')
+    const {logJob}=await import('./agent.js?v=kgrv-31-9106c6b226c799d9')
     await logJob(received?.proposal||scope.cancelPlan||job,job.status).catch(()=>{})
-    const {diagnose}=await import('./diagnostics.js?v=kgrv-30-0d0806a002ef1b4e')
+    const {diagnose}=await import('./diagnostics.js?v=kgrv-31-9106c6b226c799d9')
     diagnose(received?.code||job.status,model,received?.http,received?.proposal?.steps.length)
    }
    if(answer){
     if(scope?.suggestion&&!error&&!received?.proposal){
-     received=(await import('./memory-tool.js?v=kgrv-30-0d0806a002ef1b4e')).receive(scope.suggestion)
+     received=(await import('./memory-tool.js?v=kgrv-31-9106c6b226c799d9')).receive(scope.suggestion)
      if(/(?:запомнил|сохранил|записал|добавил).{0,32}(?:памят|предпочт)|(?:я |уже )запомнил|сохранено в памят/i.test(answer))answer='Сведения можно сохранить после подтверждения.'
     }
     const row={role:'assistant',content:received?.message||answer,time:Date.now(),model,interrupted:!!error}
@@ -760,9 +760,9 @@ class Workspace{
      chat.count--
      if(row.task){
       row.task.status='error'
-      const {diagnose}=await import('./diagnostics.js?v=kgrv-30-0d0806a002ef1b4e')
+      const {diagnose}=await import('./diagnostics.js?v=kgrv-31-9106c6b226c799d9')
       diagnose('storage',model)
-      const {logJob}=await import('./agent.js?v=kgrv-30-0d0806a002ef1b4e')
+      const {logJob}=await import('./agent.js?v=kgrv-31-9106c6b226c799d9')
       await logJob(row.task,'error').catch(()=>{})
       row.content='Ответ не сохранён. Проверьте свободное место.'
      }

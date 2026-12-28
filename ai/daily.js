@@ -1,9 +1,9 @@
-import {id,state,esc,today,confirmBox,programRevision} from '../core.js?v=kgrv-30-0d0806a002ef1b4e'
-import {add} from '../calendar.js?v=kgrv-30-0d0806a002ef1b4e'
-import {field,rows,data,fmt,stamped,upsert,change,text,isTime,isDate,requireValue as check,guard} from '../daily.js?v=kgrv-30-0d0806a002ef1b4e'
-import {eventsFor,defaultTask,validLife} from '../schedule.js?v=kgrv-30-0d0806a002ef1b4e'
-import {totals,keys,portion,validFood,sources} from '../nutrition.js?v=kgrv-30-0d0806a002ef1b4e'
-import {preferences,proposalStatus} from './store.js?v=kgrv-30-0d0806a002ef1b4e'
+import {id,state,esc,today,confirmBox,programRevision} from '../core.js?v=kgrv-31-9106c6b226c799d9'
+import {add} from '../calendar.js?v=kgrv-31-9106c6b226c799d9'
+import {field,rows,data,fmt,stamped,upsert,change,text,isTime,isDate,requireValue as check,guard} from '../daily.js?v=kgrv-31-9106c6b226c799d9'
+import {eventsFor,defaultTask,validLife} from '../schedule.js?v=kgrv-31-9106c6b226c799d9'
+import {totals,keys,portion,validFood,sources} from '../nutrition.js?v=kgrv-31-9106c6b226c799d9'
+import {preferences,proposalStatus} from './store.js?v=kgrv-31-9106c6b226c799d9'
 
 export const grants={
  foodRead:'Питание и вода',sleepRead:'Сон и самочувствие',taskRead:'Привычки и распорядок',careRead:'Уход',photoRead:'Фотодневник · только даты и категории',
@@ -121,7 +121,7 @@ export async function mountDaily(node,p,chat,index){
    const checkMeal=row.kind==='meal'?' · '+edited.grams+' г · ≈ '+edited.kcal+' ккал · Б/Ж/У '+keys.slice(1).map(k=>edited[k]).join('/'):''
    if(!await confirmBox('Применить изменение «'+c.name+'» на '+scope.date+checkMeal+'?','Применить'))return
    const rights=await preferences(p.key,p.model||chat.model)
-   const tools=await import('./tools.js?v=kgrv-30-0d0806a002ef1b4e')
+   const tools=await import('./tools.js?v=kgrv-31-9106c6b226c799d9')
    check(tools.writable(rights,scope.kind)&&(!prev||tools.readable(rights,scope.kind)),'Доступ отключён')
    check(p.key===chat.key&&rights[scope.kind+'Write']&&(!prev||rights[scope.kind+'Read']),'Доступ отключён')
    check(await proposalStatus(chat,index,p.id)==='pending'&&p.rev===programRevision(),'Данные изменились. Запросите заново.')

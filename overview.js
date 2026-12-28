@@ -1,10 +1,10 @@
-import {metrics as diaryMetrics} from './diary.js?v=kgrv-30-0d0806a002ef1b4e'
-import {state,today,go,download,esc,icon,sheet,closeSheet} from './core.js?v=kgrv-30-0d0806a002ef1b4e'
-import {add} from './calendar.js?v=kgrv-30-0d0806a002ef1b4e'
-import {rows,data,fmt,actions,button,field,form,isDate,requireValue as check} from './daily.js?v=kgrv-30-0d0806a002ef1b4e'
-import {eventsFor} from './schedule.js?v=kgrv-30-0d0806a002ef1b4e'
-import {totals,keys,nutrients} from './nutrition.js?v=kgrv-30-0d0806a002ef1b4e'
-import {volume} from './stats.js?v=kgrv-30-0d0806a002ef1b4e'
+import {metrics as diaryMetrics} from './diary.js?v=kgrv-31-9106c6b226c799d9'
+import {state,today,go,download,esc,icon,sheet,closeSheet} from './core.js?v=kgrv-31-9106c6b226c799d9'
+import {add} from './calendar.js?v=kgrv-31-9106c6b226c799d9'
+import {rows,data,fmt,actions,button,field,form,isDate,requireValue as check} from './daily.js?v=kgrv-31-9106c6b226c799d9'
+import {eventsFor} from './schedule.js?v=kgrv-31-9106c6b226c799d9'
+import {totals,keys,nutrients} from './nutrition.js?v=kgrv-31-9106c6b226c799d9'
+import {volume} from './stats.js?v=kgrv-31-9106c6b226c799d9'
 
 export function series(source,key){
  const sums=new Map()
