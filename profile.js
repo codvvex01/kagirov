@@ -1,9 +1,11 @@
-import {supportsVibration,updateVolume} from './signals.js'
-import {state,save,saveMedia,id,media,esc,icon,sheet,toast,go} from './core.js'
-import {apply} from './appearance.js'
-import {resizePhoto} from './diary.js'
-import {exportBackup,importBackup,rollback,wipe} from './backup.js'
-import {pickers,fillRange} from './controls.js'
+import {data,form,change,toggle as cardSwitch} from './daily.js?v=kgrv-30-0d0806a002ef1b4e'
+import {closeSheet} from './core.js?v=kgrv-30-0d0806a002ef1b4e'
+import {supportsVibration,updateVolume} from './signals.js?v=kgrv-30-0d0806a002ef1b4e'
+import {state,save,saveMedia,id,media,esc,icon,sheet,toast,go} from './core.js?v=kgrv-30-0d0806a002ef1b4e'
+import {apply} from './appearance.js?v=kgrv-30-0d0806a002ef1b4e'
+import {resizePhoto} from './diary.js?v=kgrv-30-0d0806a002ef1b4e'
+import {exportBackup,importBackup,rollback,wipe} from './backup.js?v=kgrv-30-0d0806a002ef1b4e'
+import {pickers,fillRange} from './controls.js?v=kgrv-30-0d0806a002ef1b4e'
 export function profile(host){
  const s=state.settings,p=state.profile
  const options=(label,k,items)=>`<div class="setting">${label}<select data-caption="${label}" data-pref="${k}">${Object.entries(items).map(([v,n])=>`<option value="${v}" ${s[k]===v?'selected':''}>${n}</option>`).join('')}</select></div>`
@@ -25,11 +27,13 @@ export function profile(host){
  ${range('Интенсивность стекла','glass')}${range('Плотность фона','opacity')}${range('Анимации','motion')}${range('Размер текста','font',14,21,1)}
  ${link('colors','Темы и цвета','settings')}</div>
  <h2 class="soundTitle">Звуки и уведомления</h2><div class="group">${link('sounds','Сигналы и громкость','audio')}</div></section>
- <section><h2>Управление данными</h2>
+ <section><h2>Модули и приватность</h2><div class="group">${link('modules','Карточки главной','settings')}${link('privacy','Доступ kgrv intelligence','shield')}</div>
+ <p>Разрешения и память хранятся отдельно для Claude и GPT. Фотографии и документы отправляются только по вашему выбору.</p>
+ <h2>Управление данными</h2>
  <div class="group">${link('backup','Полная копия с фото','download')}${link('lite','Копия без фотографий','copy')}${link('import','Импорт копии','upload')}<input type="file" id="file" accept=".json,application/json" hidden>${link('undo','Локальный снимок','history')}</div>
- <p>Данные хранятся на устройстве. Браузер может очистить хранилище. Регулярно сохраняйте копию отдельным файлом.</p>
+ <p>Данные хранятся на устройстве. Браузер может очистить хранилище. Сохраняйте копии отдельно. Переписки, вложения чатов и сессия не входят в копию профиля. Экспорт текста доступен в истории ИИ.</p>
  <div class="group">${link('wipe','Очистить данные','trash')}</div></section>
- </div></section>`
+ </div><p class="muted small">kgrv · 3.0</p></section>`
  pickers(host)
  const $=q=>host.querySelector(q)
  if(p.avatar)media(p.avatar).then(b=>{
@@ -49,7 +53,7 @@ export function profile(host){
  $('#edit').onclick=()=>{
   const d=sheet(`<h2>Мой профиль</h2><form class="stack"><label>Имя<input value="${esc(p.name)}"></label><button class="btn primary">Сохранить</button><button type="button" class="btn" id="change">Выбрать фото</button>${p.avatar?'<button type="button" id="remove" class="btn danger">Удалить фото</button>':''}</form>`)
   d.querySelector('form').onsubmit=async e=>{e.preventDefault();p.name=d.querySelector('input').value.trim();await save();go(4)}
-  d.querySelector('#change').onclick=()=>{$('#pic').click();d.close()}
+  d.querySelector('#change').onclick=()=>{$('#pic').click();closeSheet()}
   if(p.avatar)d.querySelector('#remove').onclick=async()=>{const old=p.avatar;p.avatar=null;await saveMedia({del:[old]},true);go(4)}
  }
  host.querySelectorAll('[data-pref]').forEach(input=>{
@@ -60,9 +64,21 @@ export function profile(host){
  })
  const openStudio=async mode=>{
   try{
-   const {openStudio}=await import('./studio.js')
+   const {openStudio}=await import('./studio.js?v=kgrv-30-0d0806a002ef1b4e')
    if(host.isConnected)await openStudio(mode,()=>{for(const n of host.querySelectorAll('[data-pref][type=checkbox]'))n.checked=s[n.dataset.pref]})
   }catch{toast('Не удалось открыть настройки. Проверьте обновление приложения.')}
+ }
+ $('#modules').onclick=()=>{
+  const keys={sport:'Тренировка',meal:'Питание',water:'Вода',task:'Распорядок',health:'Восстановление'}
+  const hidden=new Set(data().hidden)
+  const switches=form('Карточки главной',Object.entries(keys).map(([k,l])=>cardSwitch(k,l,!hidden.has(k))).join(''),async v=>{
+   await change(d=>d.hidden=Object.keys(keys).filter(k=>v[k]!=='on'));if(switches.isConnected)closeSheet()
+  },null,'Сохранить')
+  switches.classList.add('modulePrefs')
+ }
+ $('#privacy').onclick=()=>{
+  const el=sheet('<h2>Разрешения и память</h2><section class="stack"><p>Выберите семейство моделей. Вы можете отозвать доступ и очистить память.</p><button class="btn" data-family="claude">Claude</button><button class="btn" data-family="chatgpt">GPT</button></section>')
+  el.querySelectorAll('[data-family]').forEach(b=>b.onclick=async()=>{closeSheet();const m=await import('./ai/shell.js?v=kgrv-30-0d0806a002ef1b4e');m.openAssistant(b.dataset.family,false,true)})
  }
  $('#colors').onclick=()=>openStudio('colors')
  $('#sounds').onclick=()=>openStudio('sounds')

@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {controls,blank,fields,presets,validTheme,readTheme,resolve,contrast,validLook,defaultLook} from '../themes.js'
-import {parseColor,formatColor} from '../picker.js'
-import {events,validAudio,standard,eventRule,gainFor,toneNames,samples,validPattern} from '../signals.js'
+import {controls,blank,fields,presets,validTheme,readTheme,resolve,contrast,validLook,defaultLook} from '../themes.js?v=kgrv-30-0d0806a002ef1b4e'
+import {parseColor,formatColor} from '../picker.js?v=kgrv-30-0d0806a002ef1b4e'
+import {events,validAudio,standard,eventRule,gainFor,toneNames,samples,validPattern} from '../signals.js?v=kgrv-30-0d0806a002ef1b4e'
 
 test('Original has no paint overrides, all palettes round-trip and scoped tokens stay local',()=>{
  assert.deepEqual(resolve(presets.Original,'profile'),{})

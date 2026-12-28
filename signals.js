@@ -1,4 +1,4 @@
-import {keysOnly,labelOK,percent,object} from './themes.js'
+import {keysOnly,labelOK,percent,object} from './themes.js?v=kgrv-30-0d0806a002ef1b4e'
 
 export const categories={workout:'Тренировки',timers:'Таймеры',ui:'Интерфейс',ai:'Ассистенты'}
 export const events={

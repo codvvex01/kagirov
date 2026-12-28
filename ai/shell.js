@@ -1,6 +1,6 @@
-import {assistantTheme} from '../themes.js'
-import {icon,toast} from '../core.js'
-import {assistants,mark} from './models.js'
+import {assistantTheme} from '../themes.js?v=kgrv-30-0d0806a002ef1b4e'
+import {icon,toast} from '../core.js?v=kgrv-30-0d0806a002ef1b4e'
+import {assistants,mark} from './models.js?v=kgrv-30-0d0806a002ef1b4e'
 
 export const action=(act,glyph,title,cls='')=>`<button type="button" class="${cls}" data-action="${act}" aria-label="${title}" title="${title}">${icon(glyph,20)}</button>`
 
@@ -16,30 +16,30 @@ export function layout(name){
    <div class="aiProcessing between small" role="status" hidden><span>Обработка…</span><button class="aiLink">Отменить</button></div>
    <div class="aiDraftFiles aiFiles"></div><div class="aiFileNote small" role="status"></div>
    <div class="aiFileMenu glass" hidden></div>
-   <div class="aiComposer glass">${action('attach','plus','Добавить вложение','circle')}<textarea rows="1" disabled aria-label="Сообщение" placeholder="Написать ${name}…"></textarea>
+   <div class="aiComposer glass">${action('attach','plus','Добавить вложение','circle')}<textarea rows="1" disabled aria-label="Сообщение" placeholder="Написать сообщение"></textarea>
    ${action('send','up','Отправить','circle')}${action('stop','stop','Остановить генерацию','circle')}</div>
   </div>`
 }
 let module
-const load=()=>module??=import('./chat.js?v=kgrv-2-2-1').catch(e=>{module=null;throw e})
+const load=()=>module??=import('./chat.js?v=kgrv-30-0d0806a002ef1b4e').catch(e=>{module=null;throw e})
 const idle=window.requestIdleCallback||((fn)=>setTimeout(fn,120))
 idle(()=>load().catch(()=>{}))
 
-export async function openAssistant(key){
+export async function openAssistant(key='claude',unified=false,privacy=false){
  if(document.getElementById('aiSpace')||!Object.hasOwn(assistants,key))return
  const d=document.createElement('dialog')
  d.id='aiSpace'
- d.dataset.assistant=key
- d.setAttribute('aria-label',assistants[key])
+ d.dataset.assistant=key;d.unified=unified;d.privacy=privacy
+ d.setAttribute('aria-label','kgrv intelligence')
  d.innerHTML=`<div class="aiShell">
   <header class="aiHeader">
    ${action('back','back','Вернуться в kgrv','circle')}
-   <div class="aiName grow">${mark(key)}${assistants[key]}</div>
+   <div class="aiName grow">kgrv intelligence</div>
    ${action('history','history','История чатов')}
    ${action('new','plus','Новый чат')}
    ${action('settings','settings','Настройки')}
   </header>
-  <div class="aiBody">${layout(assistants[key])}</div></div>`
+  <div class="aiBody">${layout('kgrv intelligence')}</div></div>`
  for(const b of d.querySelectorAll('.aiHeader button:not([data-action=back]),[data-action=send],[data-action=attach]'))b.disabled=true
  d.querySelector('.aiJump').hidden=true
  d.querySelector('[data-action=stop]').hidden=true

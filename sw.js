@@ -1,7 +1,9 @@
-const VERSION='kgrv-2-2-1'
+const VERSION='kgrv-30-0d0806a002ef1b4e'
 const FILES=[
+  "update.js",
+  "backup-codec.js","validation.js","life.js","schedule.js","overview.js","daily.js","genesis.css","food.js","nutrition.js","vision.js",
   "themes.js","palette.css","signals.js","studio.js","studio.css","picker.js",
-  "ai/api.js",
+  "ai/api.js","ai/daily.js",
   "ai/attachments.js",
   "ai/files.js",
   "ai/documents.js",
@@ -69,39 +71,93 @@ const parsers=['ai/vendor/pdf.js','ai/vendor/pdf.worker.js','ai/vendor/office.js
 const ROOT=self.registration.scope
 const PREFIX='forge:'+ROOT+':'
 const CACHE=PREFIX+VERSION
-// A new CacheStorage name alone does not invalidate shared HTTP caches.
-// Keep the request and lookup keys identical for the lifetime of a release.
-function asset(path){
+// Populated by the Pages builder. Cache.addAll commits the complete release
+// in one batch only after all responses pass their integrity checks.
+const INTEGRITY={"OFL.txt": "sha256-W5MhpCmM/razQ1QWShw6/D2xFFaZhMUCubNdmI/VjFc=", "ai/api.js": "sha256-tVaqBonucUHT5RQo/Jn33A497ZPU9RK67ApIZMli9Sw=", "ai/attachments.js": "sha256-6BHJei9s8yG7bmq6SB/N4Dcmhrky0qSaEXjNSgfcP+g=", "ai/chat.css": "sha256-i9NULmX/UtzOHpmKz50ADKqpxoOUII+dZZaf8H4LUmQ=", "ai/chat.js": "sha256-DAmWfKKvxQiGEFkdWLl9y9oeq9ux2wby81dNun8zTY8=", "ai/claude.svg": "sha256-fCMvyA0KfoYeScK6/vqaZE93WLXF6crAJ4qGu/MIt64=", "ai/clipboard.js": "sha256-OUwo2DLB63YSoz4YxWXgrPsJVcHiqhmnH96LiFWMvb8=", "ai/commands.js": "sha256-mV4uvFRXwCV0VRiJmqVfQP5BI4qHP3kawvtnI/fWskU=", "ai/daily.js": "sha256-JWj9IJPUu+6YT79iO3+zs/Bx5eW+sl5k3IZQwqCcn+8=", "ai/documents.js": "sha256-3XBrzJXQrXPpfsWmqBhTCvbFROrqZTv2GdejtfvV1Vg=", "ai/files.js": "sha256-tOa3luUTqjmPNQB8GAc1Mc1IofzBEAboUvqoFR6E3L0=", "ai/models.js": "sha256-6r3GZsyf5uExC6r+Uh52AzJBs99O7H6PkVjfaiv8+hI=", "ai/openai.svg": "sha256-V3GqmYMuoD+czaLX7Oz1hGTLQCF/wSoTIefM0XDXOuA=", "ai/panels.js": "sha256-3xGOtnO4YKBLHszNp4b3oBKNEAbDFiBlB8GHyEGUESo=", "ai/proposal.js": "sha256-Rsd4Ssj4Mf3CO5QSozVWI2V/OEE72gC3fJ4fbfi5oMs=", "ai/render.js": "sha256-U+PIZPoN3lfFqYgzU4P/Ndfb9ar8GWQWPtWVyjy5VhA=", "ai/shell.js": "sha256-+8rRTHvwa4hsR2V6T7fDALaPFonhpuLUbs/kWxIRP+w=", "ai/store.js": "sha256-A4nvuIhDp0ZScNAB+OKLDfB5eLzGvQzJ1smYGBytskU=", "ai/vendor/DOCUMENT-LICENSES.txt": "sha256-/9D5O5atT+UaXPTg1EwbxG8BIzcx4dAK46TYMo8u43o=", "ai/vendor/LICENSES.txt": "sha256-HWwXggADkpgdvMDk98HNRVzUA1LJ83TRWrTVj0Qb0uo=", "ai/vendor/office.js": "sha256-jwg8y8wX1cqYqbLaLVn4dx7aFpJA12rikhv9oFZtENQ=", "ai/vendor/pdf.js": "sha256-JGsIj0FDWWN+ZAN1Oh6BXKpL0g6cZFvkte9MifQFqvo=", "ai/vendor/pdf.worker.js": "sha256-iLKaZW7PCxBMLvG2IL4JnFI74qV/J/u4pCvaxrjJpMA=", "ai/vendor/text.js": "sha256-f6K6ZfgZ/5Ri/bJGsIUfQoy9zhTM9ZW7Go3wCqk25sk=", "ai/workout.js": "sha256-XTZPeIRZLs871YkcQne1c6kbVG+fn2kLdalg8aSH1T4=", "alert.wav": "sha256-2mg+qMEvSqTPf3U/BGwBVfG9UKmGRzflXjfXFAwD1gk=", "app.js": "sha256-oLq298I4yZ9a/azOO99iOCvL5G5mysxnHvtrhaRDKkk=", "appearance.js": "sha256-0N7dQZEGAh5WHPLISNqoqdKiNx6R6rBI50uqIRhRN8c=", "apple-touch-icon.png": "sha256-CBdGsycukGb2XQRPGnn1P9QiNIZzWXra06Bpw8SDjNI=", "backup-codec.js": "sha256-MgerGulD75LnKVE67JQb2FlS2mJ974PKJUnbwzTO7p8=", "backup.js": "sha256-Z0iKJpi3rVgwnSAY58QymDoUJGKzxj1nQ7D7Cz860x8=", "bar.svg": "sha256-eYGo2USMughMelk6vVO4V8dqrLrbXzg1reqayT0Bh+s=", "base.css": "sha256-AepQvBOpQ/8uJVZX8/wNnrOaOAV1og7nek/iVyWjFdo=", "calendar.js": "sha256-Pxv2yW1dfTARaHceDKbq3+PdUeqOGguR0dcSCqyd+xU=", "catalog.js": "sha256-paN0+MM163a+Pp3gEr7lCLypWVCEH1TQTwR2KqDQ7Ys=", "chrome.webp": "sha256-FWnN/eJiqHmQqPVAOFm1aV8HmggF6gXV9n+K5RYSRd8=", "controls.js": "sha256-Xq6hVtO/lBI3FRvnWnnrZfAJK0w9bQNTqi7VF6/UJQQ=", "core.js": "sha256-cKpBwge5NTPPU1oWN4CZ4vVOeeNUnPHoQH7Ai9P9zxM=", "cyrillic.woff2": "sha256-Htz9AK3SSrfT1WFcWB68/LBfGEkGeQktJe05VR26CGw=", "daily.js": "sha256-vmsTGmeUaPHTmfE/6v4r0ezLuux4TtsNnT+urDgdE+g=", "detail.css": "sha256-/kEFrL9K+JQPjFwCwaT0ja3/wZnbUmIDCeF8MzuBLmk=", "diary-photos.svg": "sha256-KhwSf1pHgf3fvlDCVNGCGFZxyrdPz232hotQsNttc8w=", "diary-tape.svg": "sha256-h85PAriPOxcQYjBTOBOcfk0LTOol8iOUSHkDepz+MS0=", "diary.css": "sha256-/9sIXIqQLAzKoA7HxrOCAqLW/8s6DrIwp5oQ1+q+SQA=", "diary.js": "sha256-5JZSpgYkV07JqgF73XS/YUEY2dr7IRz0kQ+8DtoYs/U=", "editor.js": "sha256-LL7v15v1a3JfoYjU+Ptc9MEsfwTrjNMpgpDuhETQ2/A=", "food.js": "sha256-JegAKmIJDZUIY6d7fXnmV+ZCy6sP09L8Z2zPlRumKaA=", "forge-192.png": "sha256-dODqHA5jaT0YK/GhVvP6ZrJuuntsT23oYAJe/nbkQT8=", "forge-512.png": "sha256-Jf1v/S15pR5G1EItx5YqqEYbbwTz4u8nzUHpT6Xuz3s=", "forge.webp": "sha256-7BXXSm7VOuStwQrUG/hEcvNqRQxI+1+koBGRL9NGfhY=", "genesis.css": "sha256-5M/LNzccBBQa9QlHUn5wEnbgNDofPqtIvCDVdHvewSM=", "glass.js": "sha256-HO0PLf9LT/ICUpcBZjJemOwqHkkMmVpY1Lzt0xe5UfE=", "history.js": "sha256-gL7esrBDTlAVIYvFPQH8Ceiz8DrA5fXwZ5XGWroQBZA=", "home.css": "sha256-fensSxrXWekfU9auT2AL97btpy/5VG3Azav6m69lbYY=", "home.js": "sha256-scTcw6BPjSX4Mly0xqVUobTFJJa4l30XOuQmZdvyPQI=", "icons.js": "sha256-vir5br2ztMMZw+9k2+oGen9iPKgSVVor+V7cvUQu368=", "index.html": "sha256-UFM2S6opgc2T/+7eP2N0HoQfKMz126054p4jGxhmw+o=", "latin.woff2": "sha256-dgc1Txx8Ov+qg9XvvHCzVSjV9KnSl29VN8IaX/ycqpA=", "life.js": "sha256-ICFKXLtQrCKHZlx6raYSzvqbC4JhpWcoIUvWqvrwG4E=", "manifest.webmanifest": "sha256-REskOHjpk14w65pEp5xXzX7G+MLMPIjtGaApgH1qGIU=", "maskable.png": "sha256-wZQmeNFYLJcHAz3pWDGa1idBWzY2QaVpy+XQ8n+mQd8=", "nav.css": "sha256-/RQERrwtm9vuv8YMCL1PwB+byAVV2RN5Kh4kbBrq0Gw=", "nav.js": "sha256-3o4Bye+noh64zvrJq+OEw1692FUM7aQ2dFpqQjUI3jA=", "nutrition.js": "sha256-beRF0yYmsBPjamdJpq062xt+iRuzcpf6PuiXGh73Cls=", "optics.js": "sha256-OmuUCOiI91dsA85cqsA8TSzdhyEVdSmSIBmi+m45a8I=", "overview.js": "sha256-Ao0KNVDfl2GMJqmFEBTg/MPqIP5o2bi89dHsPQnM8L4=", "palette.css": "sha256-ZLGdyRbUukrU5KcXvdEVeJeSIjhC6r0XIJ8A7V65EBQ=", "picker.js": "sha256-nj3/n+Phy/nsATfmm4OIgWt2St3kutJVaqlijQwCRF8=", "profile.js": "sha256-WuPKGOMrcWM+L9zt79lGk4c8af33BYdjZfZ8kDSf0GI=", "recovery.webp": "sha256-JhieEATrhQB4U3U9Bfi66cWLvK8zeRCYvC9AfAIrLYQ=", "schedule.js": "sha256-RNhkB/5eZB+SjyabpwjkH1TdGwS6UZi4cL+aMuXdEmU=", "signals.js": "sha256-yiINHoPmoyW5GiLQYYS8SlIxA0EFbzKDlkCfz5gGh2k=", "solver.js": "sha256-Udi0yVHqtiM2zbztDZ65eeavIvSYk42Xg665JhYF7qU=", "stats.js": "sha256-sumFs5eslrCJf/W6kUNx07f1nIWRkGfwg7ecvXDuvgA=", "studio.css": "sha256-Q2TDxXgoOG95Sm3fCStm0e5d3Joz7u/jLUt7pxlYiv4=", "studio.js": "sha256-YrTKjLcweLUWTT16vQBfSG3gv8b4mZf0P5d4oWMqr5s=", "themes.js": "sha256-mbtckLHS1E672DEO4Fd0h1pB8Q75pjoFTSMesjf9lr4=", "tools.js": "sha256-3I7RBqr5R6OpmrXJg5JzL6yljQ/GBKsrxzc5yVE/XDE=", "training.css": "sha256-g+XiHyGwEy49JZHLUcFryvHRXryzu+8Hdqe7dJVMB7s=", "training.js": "sha256-YB2aYvV/J1K3r9js66qdZUWifbNA/ZDMqqzh/6P2BSE=", "trend.svg": "sha256-/4PzYqi06644vNLXxDNiu0kkCn7n9CrMsbvyVaFoqu8=", "update.js": "sha256-g1nKzTrM3B6jvfaZkwyqBrF0SLN9/g3siu+Vw2CnjFA=", "validation.js": "sha256-YW3SodYO5a2L0fE4l4yV5UEqegNmnFos1HI7ujz4pQA=", "vision.js": "sha256-jUWuiKwbd3supxvvSeIjJwF3P1tdPtJoqTnapizBFcs="}
+const documents=new Map()
+const valid=v=>typeof v==='string'&&/^kgrv-[a-z0-9-]{1,72}$/.test(v)
+function asset(path,version=VERSION){
  const url=new URL(path,ROOT)
- if(/\.(html|js|css)$/.test(path))url.searchParams.set('v',VERSION)
+ if(/\.(html|js|css)$/.test(path))url.searchParams.set('v',version)
  return url.href
 }
+const resource=path=>new Request(asset(path),{
+ cache:'reload',redirect:'error',credentials:'omit',integrity:INTEGRITY[path]||''
+})
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE)
- await cache.addAll(FILES.map(f=>new Request(asset(f),{cache:'reload'})))
+ await cache.addAll(FILES.map(resource))
  const index=await cache.match(asset('index.html'))
  if(!(await index.text()).includes('./app.js?v='+VERSION+'"'))throw Error('Несовместимая версия страницы')
- // Take over on the next navigation without reloading any active workout.
  await self.skipWaiting()
 })()))
+
+// Unidentified windows include pre-coordinator builds. Their lazy imports
+// must continue to resolve to their own release, even while offline.
+async function collect(){
+ const keys=await caches.keys()
+ const old=keys.filter(k=>k!==CACHE&&k.startsWith(PREFIX)&&valid(k.slice(PREFIX.length)))
+ if(!old.length)return
+ const live=(await self.clients.matchAll({includeUncontrolled:true,type:'window'}))
+  .filter(c=>c.url.startsWith(ROOT))
+ const ids=new Set(live.map(c=>c.id))
+ for(const id of documents.keys())if(!ids.has(id))documents.delete(id)
+ // The worker may have been evicted between checks. Ask still-open apps
+ // to reidentify. Older releases do not reply, so retain their assets.
+ const unknown=live.filter(c=>!documents.has(c.id))
+ if(unknown.length){
+  for(const client of unknown)client.postMessage({type:'kgrv:identify',scope:ROOT})
+  return
+ }
+ const needed=new Set(live.map(c=>PREFIX+documents.get(c.id)))
+ if(self.registration.installing||self.registration.waiting)return
+ await Promise.all(old.filter(k=>!needed.has(k)).map(k=>caches.delete(k)))
+}
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
- for(const key of await caches.keys())if(key.startsWith(PREFIX)&&key!==CACHE)await caches.delete(key)
  await self.clients.claim()
+ await collect()
 })()))
+self.addEventListener('message',event=>{
+ const c=event.source,m=event.data
+ if(!c?.url?.startsWith(ROOT)||m?.type!=='kgrv:document'||!valid(m.version))return
+ documents.set(c.id,m.version)
+ c.postMessage({type:'kgrv:active',scope:ROOT,version:VERSION})
+ event.waitUntil(collect())
+})
+
+// Never introduce a newer index into an older module graph. Try a fresh
+// navigation with a bounded wait, falling back to the last complete shell.
+async function navigate(cache){
+ const controller=new AbortController()
+ const timer=setTimeout(()=>controller.abort(),1500)
+ try{
+  const fresh=await fetch(new URL('index.html',ROOT),{cache:'no-store',redirect:'error',credentials:'omit',signal:controller.signal})
+  if(fresh.ok&&fresh.headers.get('Content-Type')?.includes('text/html')){
+   const html=await fresh.clone().text()
+   if(html.includes('./app.js?v='+VERSION+'"')&&html===await (await cache.match(asset('index.html')))?.text())return fresh
+  }
+ }catch{}finally{clearTimeout(timer)}
+ return await cache.match(asset('index.html'))||fetch(resource('index.html'))
+}
 self.addEventListener('fetch',event=>{
  const req=event.request
  if(req.method!=='GET'||req.headers.has('Authorization')||req.cache==='no-store'||!req.url.startsWith(ROOT))return
- const path=req.url.slice(ROOT.length).split('?')[0]||'index.html'
+ const path=req.url.slice(ROOT.length).split(/[?#]/)[0]||'index.html'
  if(!FILES.includes(path)&&!parsers.includes(path))return
  event.respondWith((async()=>{
+  if(path==='index.html'&&req.mode==='navigate')return navigate(await caches.open(CACHE))
+  const version=new URL(req.url).searchParams.get('v')
+  if(valid(version)&&version!==VERSION){
+   const old=await caches.match(asset(path,version),{cacheName:PREFIX+version})
+   return old||fetch(req)
+  }
   const cache=await caches.open(CACHE)
   const hit=await cache.match(asset(path))
-  if(!hit&&parsers.includes(path)){
-   const response=await fetch(asset(path),{cache:'reload',redirect:'error'})
+  if(!hit){
+   const response=await fetch(resource(path))
    if(response.ok)await cache.put(asset(path),response.clone()).catch(()=>{})
    return response
   }
-  if(!hit)return fetch(req)
   const range=req.headers.get('Range')?.match(/^bytes=(\d+)-(\d*)$/)
   if(range){
    const data=await hit.arrayBuffer(),a=Number(range[1]),b=range[2]?Math.min(+range[2],data.byteLength-1):data.byteLength-1

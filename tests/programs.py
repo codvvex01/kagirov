@@ -23,13 +23,13 @@ with sync_playwright() as pw:
     js("async()=>await navigator.serviceWorker.ready.then(()=>true)")
     p.reload()
     p.wait_for_selector('#cal')
-    families = js("""async()=>Object.fromEntries(Object.entries((await import('./ai/models.js')).models)
+    families = js("""async()=>Object.fromEntries(Object.entries((await import('./ai/models.js?v=kgrv-30-0d0806a002ef1b4e')).models)
         .map(([k,v])=>[k,v.map(x=>x[0])]))""")
     app.models[:] = [dict(id=m, efforts=['high']) for family in families.values() for m in family]
     assert len(app.models) == 17
     js("""async()=>{
-      await (await import('./ai/store.js?v=kgrv-2-2-1')).setToken('test-session')
-      const {state,id,saveMedia,today}=await import('./core.js')
+      await (await import('./ai/store.js?v=kgrv-30-0d0806a002ef1b4e')).setToken('test-session')
+      const {state,id,saveMedia,today}=await import('./core.js?v=kgrv-30-0d0806a002ef1b4e')
       const row=structuredClone(state.programs[0].days[0])
       Object.assign(row.exercises[0].sets[0],{done:true,weight:55})
       state.history.push({...row,id:id(),date:today(),started:Date.now(),duration:45,notes:'PRIVATE_NOTE'})
@@ -41,7 +41,7 @@ with sync_playwright() as pw:
     }""")
 
     def snapshot():
-        return js("async()=>(await import('./core.js')).state")
+        return js("async()=>(await import('./core.js?v=kgrv-30-0d0806a002ef1b4e')).state")
 
     def send(text=prompt):
         p.fill('.aiComposer textarea', text)
@@ -55,7 +55,7 @@ with sync_playwright() as pw:
     original = snapshot()
     plan = original['programs'][0]
     for key, ids in families.items():
-        click('[data-ai='+key+']')
+        app.family(p,key)
         p.wait_for_selector('.aiComposer textarea')
         click('.aiHeader [data-action=settings]')
         for field in ['training', 'changes', 'historyAccess', 'progress', 'measurements']:
@@ -101,19 +101,20 @@ with sync_playwright() as pw:
     expect(loc('.tr-totals strong').last).to_have_text(str(total))
     print('OK saved', total, 'sets in place, training tab refreshed, history and measurements intact')
     c.set_offline(True)
+    click('[data-tab="0"]')
     p.reload()
     p.wait_for_selector('#cal')
     assert snapshot() == changed
-    click('[data-ai=chatgpt]')
+    app.family(p,'chatgpt')
     confirm('[data-undo]')
     expect(loc('.aiPlan')).to_contain_text('восстановлено')
     assert snapshot() == original
     p.reload()
     p.wait_for_selector('#cal')
     assert snapshot() == original
-    assert js("async()=>{const {state,media}=await import('./core.js');return (await media(state.photos[0].id)).text()}") == 'sentinel'
+    assert js("async()=>{const {state,media}=await import('./core.js?v=kgrv-30-0d0806a002ef1b4e');return (await media(state.photos[0].id)).text()}") == 'sentinel'
     c.set_offline(False)
-    click('[data-ai=chatgpt]')
+    app.family(p,'chatgpt')
     expect(loc('.aiPlan')).to_contain_text('отменены')
     expect(loc('[data-apply],[data-undo]')).to_have_count(0)
     print('OK offline restart, durable undo, photo blob and replay prevention')
@@ -121,15 +122,15 @@ with sync_playwright() as pw:
     app.reply = 'Сообщение без команды'
     send()
     expect(loc('.aiPlan')).to_contain_text('По вашему запросу')
-    js("async()=>await (await import('./ai/store.js?v=kgrv-2-2-1')).savePrefs('chatgpt',{changes:false})")
+    js("async()=>await (await import('./ai/store.js?v=kgrv-30-0d0806a002ef1b4e')).savePrefs('chatgpt',{changes:false})")
     confirm('[data-apply]')
     expect(loc('.aiPlan')).to_contain_text('Доступ отключён')
     assert snapshot() == original
-    js("async()=>await (await import('./ai/store.js?v=kgrv-2-2-1')).savePrefs('chatgpt',{changes:true})")
+    js("async()=>await (await import('./ai/store.js?v=kgrv-30-0d0806a002ef1b4e')).savePrefs('chatgpt',{changes:true})")
     other = c.new_page()
     other.goto(app.url)
     other.wait_for_selector('#cal')
-    other.evaluate("""async()=>{const {state,save}=await import('./core.js')
+    other.evaluate("""async()=>{const {state,save}=await import('./core.js?v=kgrv-30-0d0806a002ef1b4e')
         state.programs[0].name='Сторонняя правка';await save(true)}""")
     confirm('[data-apply]')
     expect(loc('.aiPlan')).to_contain_text('данные изменились')

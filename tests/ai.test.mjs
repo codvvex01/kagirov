@@ -1,13 +1,13 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {active,bytes,catalog,context,readReply,validateSelection} from '../ai/api.js'
-import {models} from '../ai/models.js'
-import {sharedData} from '../ai/workout.js'
-import {parseProgram} from '../ai/commands.js'
-import {parseData} from '../ai/store.js'
-import {state} from '../core.js'
-import {seed} from '../catalog.js'
-import {validProgram} from '../editor.js'
+import {active,bytes,catalog,context,readReply,validateSelection} from '../ai/api.js?v=kgrv-30-0d0806a002ef1b4e'
+import {models} from '../ai/models.js?v=kgrv-30-0d0806a002ef1b4e'
+import {sharedData} from '../ai/workout.js?v=kgrv-30-0d0806a002ef1b4e'
+import {parseProgram} from '../ai/commands.js?v=kgrv-30-0d0806a002ef1b4e'
+import {parseData} from '../ai/store.js?v=kgrv-30-0d0806a002ef1b4e'
+import {state} from '../core.js?v=kgrv-30-0d0806a002ef1b4e'
+import {seed} from '../catalog.js?v=kgrv-30-0d0806a002ef1b4e'
+import {validProgram} from '../editor.js?v=kgrv-30-0d0806a002ef1b4e'
 
 test('model and effort allowlists plus expiry',()=>{
  const ids=Object.values(models).flat().map(x=>x[0])

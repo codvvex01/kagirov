@@ -67,7 +67,7 @@ def run(p):
     p.evaluate('async()=>await navigator.serviceWorker.ready.then(()=>true)')
     p.reload()
     p.evaluate("""async()=>{
-      const db=await import('./ai/store.js')
+      const db=await import('./ai/store.js?v=kgrv-30-0d0806a002ef1b4e')
       await db.setToken('test-session')
       await db.savePrefs('claude',{model:'claude-sonnet-5',enabled:true,memory:{facts:'сохранить'}})
       await db.savePrefs('chatgpt',{model:'gpt-6-luna'})
@@ -76,7 +76,7 @@ def run(p):
       await db.saveChat(c)
     }""")
     click, loc = p.click, p.locator
-    click('[data-ai=claude]')
+    app.family(p,'claude')
     expect(loc('.aiComposer textarea')).to_be_enabled()
     assert not p.evaluate("performance.getEntriesByType('resource').some(e=>/pdf|office/.test(e.name))")
     def attach(batch, photo=False):
@@ -139,7 +139,7 @@ def run(p):
     print('OK ten text formats, MIME, malformed files, no script execution')
     app.models[0]['vision']=True
     click('[data-action=back]')
-    click('[data-ai=claude]')
+    app.family(p,'claude')
     attach(photos[:2],True)
     wait(2)
     click('[data-action=send]')
@@ -157,7 +157,7 @@ def run(p):
     wait(1)
     p.context.set_offline(True)
     p.reload()
-    click('[data-ai=claude]')
+    app.family(p,'claude')
     wait(1)
     expect(loc('.aiUser .aiChip')).to_have_count(16)
     loc('.aiUser .aiInspect').last.click()
@@ -171,6 +171,7 @@ def run(p):
         click('[data-action=new]')
         p.fill('.aiComposer textarea','Диалог '+str(x))
     click('[data-action=history]')
+    click('[data-do=family][data-key=claude]')
     expect(loc('[data-do=open]')).to_have_count(3)
     click('[data-do=sort]')
     loc('[data-do=open]').first.hover()
@@ -191,7 +192,7 @@ def run(p):
     click('#confirm [value=ok]')
     expect(loc('[data-do=open]')).to_have_count(0)
     assert p.evaluate("""async()=>{
-      const db=await import('./ai/store.js')
+      const db=await import('./ai/store.js?v=kgrv-30-0d0806a002ef1b4e')
       const count=await new Promise(ok=>{
        const req=indexedDB.open('kgrv-ai')
        req.onsuccess=()=>{const r=req.result.transaction('files').objectStore('files').count();r.onsuccess=()=>ok(r.result)}
@@ -203,7 +204,7 @@ def run(p):
     p.context.set_offline(False)
     click('.sheetClose')
     click('[data-action=back]')
-    click('[data-ai=chatgpt]')
+    app.family(p,'chatgpt')
     expect(loc('.aiComposer textarea')).to_be_enabled()
     attach([file('retry.txt',b'retry')])
     wait(1)
@@ -228,7 +229,7 @@ def run(p):
     expect(loc('.aiUser .aiChip')).to_have_count(1)
     # A model losing vision between selection and the final check cannot receive images.
     click('[data-action=back]')
-    click('[data-ai=claude]')
+    app.family(p,'claude')
     attach(photos[:1],True)
     wait(1)
     app.models[0]['vision']=False
@@ -239,7 +240,7 @@ def run(p):
     assert len(app.sent)==n
     # More than one history page, equal timestamps and a pinned item.
     assert p.evaluate("""async()=>{
-      const db=await import('./ai/store.js')
+      const db=await import('./ai/store.js?v=kgrv-30-0d0806a002ef1b4e')
       const chats=Array.from({length:86},(_,i)=>({title:'Чат '+i,draft:'',updated:40,
         created:1,messages:[],pinned:i===50,archived:false,effort:'',model:''}))
       await db.importChats('chatgpt',chats)

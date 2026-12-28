@@ -19,6 +19,12 @@ with sync_playwright() as pw:
     c = browser.new_context(viewport=dict(width=390, height=844), is_mobile=True, has_touch=True, reduced_motion='reduce')
     p = c.new_page()
     p.set_default_timeout(6000)
+    # Evaluate a function directly via CDP. Avoid page-side eval under strict CSP.
+    def poll(expr,arg=None):
+        for tick in range(120):
+            if p.evaluate(expr,arg):return
+            p.wait_for_timeout(50)
+        raise AssertionError(expr)
     errors = []
     p.on('pageerror', lambda e: errors.append(str(e)))
     p.on('request', lambda r: errors.append(r.url) if r.url.startswith('https://') else None)
@@ -36,7 +42,7 @@ with sync_playwright() as pw:
     p.wait_for_selector('#cal')
     assert not js("performance.getEntriesByType('resource').some(e=>e.name.includes('studio.'))")
     # Navigation filters the entire page once. Only the lens transform moves.
-    p.wait_for_function("""()=>getComputedStyle(document.querySelector('.nav-lens'))
+    poll("""()=>getComputedStyle(document.querySelector('.nav-lens'))
       .backdropFilter.includes('forge-nav-lens')""")
     rail = p.locator('.nav-rail')
     box = rail.bounding_box()
@@ -57,12 +63,12 @@ with sync_playwright() as pw:
     p.mouse.move(x, y)
     p.mouse.down()
     p.mouse.move(x + box['width']*.08, y, steps=24)
-    p.wait_for_function("checkOptics()>12")
+    poll("checkOptics()>12")
     assert rail.bounding_box() == box
     p.mouse.up()
-    p.wait_for_function("Math.abs(checkOptics())<.2")
+    poll("Math.abs(checkOptics())<.2")
     print('Tokens checked', js("""async()=>{
-      const {fields,applyTheme,presets}=await import('./themes.js')
+      const {fields,applyTheme,presets}=await import('./themes.js?v=kgrv-30-0d0806a002ef1b4e')
       const html=document.documentElement,nav=document.querySelector('#nav .nav-lens')
       const css=getComputedStyle(html)
       for(const [k,[,v]] of Object.entries(fields)){
@@ -123,7 +129,7 @@ with sync_playwright() as pw:
     click(close)
     click('[data-tab="0"]')
     for name in ['claude','chatgpt']:
-        click('[data-ai='+name+']')
+        app.family(p,name)
         p.wait_for_selector('#aiSpace')
         assert js("document.documentElement.style.getPropertyValue('--p-accent')")==('#0a141e80' if name=='claude' else '#ad3800')
         click('[data-action=back]')
@@ -133,7 +139,7 @@ with sync_playwright() as pw:
     click('summary:has-text("Коллекция")')
     for i, button in enumerate(p.locator('[data-tone]').all()):
         button.click()
-        p.wait_for_function('n=>played.length===n',arg=i+1)
+        poll('n=>played.length===n',arg=i+1)
     assert js('played.length')==13
     click('[data-enable=sound]')
     click('[data-tone=Zen]')
@@ -160,37 +166,37 @@ with sync_playwright() as pw:
     p.select_option('[data-event=timer] [data-vib]','custom')
     p.fill('[data-event=timer] .pattern input','30, 20, 50')
     click('[data-play=timer]')
-    p.wait_for_function('n=>played.length===n',arg=14)
+    poll('n=>played.length===n',arg=14)
     assert js('buzz.at(-1)')==[30,20,50]
     click(close)
     for button in ['#backup','#lite']:
         with p.expect_download() as backup:
             click(button)
         values=js("""async text=>{
-          const {data,put}=await (await import('./backup.js')).inspect(text)
+          const {data,put}=await (await import('./backup.js?v=kgrv-30-0d0806a002ef1b4e')).inspect(text)
           const {audio:a,look:l}=data.settings
           return [l.selected,l.favorites[0],l.recent[0],a.master,a.timers,a.files[0].volume,a.files[0].name,a.events.timer.volume,put[0][1].type]
         }""",backup.value.path().read_text())
         assert values==['Моя тема 1','#0a141e80','#0a141e80',55,60,70,'Личный',50,'audio/wav'],values
     print('OK 13 previews, mute, master, group, file, event volume, custom vibration mock, WAV and both backup formats')
-    js("async()=>await (await import('./core.js')).save(true)")
+    js("async()=>await (await import('./core.js?v=kgrv-30-0d0806a002ef1b4e')).save(true)")
     c.set_offline(True)
     p.reload()
-    p.wait_for_selector('#cal')
+    p.wait_for_selector('#colors')
     assert js('document.documentElement.hasAttribute("data-light")')
     click('[data-tab="4"]')
     js("""async()=>{
-      const {startRest,tick}=await import('./tools.js'),{state}=await import('./core.js')
+      const {startRest,tick}=await import('./tools.js?v=kgrv-30-0d0806a002ef1b4e'),{state}=await import('./core.js?v=kgrv-30-0d0806a002ef1b4e')
       window.startRest=startRest
       window.expire=()=>{state.rest.end=Date.now()-1;tick()}
       startRest(8)
       state.rest.end=Date.now()+4200;tick();tick()
     }""")
-    p.wait_for_function('n=>played.length===n',arg=2)
+    poll('n=>played.length===n',arg=2)
     js('expire()')
-    p.wait_for_function('n=>played.length===n',arg=3)
+    poll('n=>played.length===n',arg=3)
     js("startRest(1,'timer')")
-    p.wait_for_function('n=>played.length===n',arg=4)
+    poll('n=>played.length===n',arg=4)
     assert abs(js('played.at(-1)')-1)<.01
     print('OK offline restart, custom timer, automatic rest warning once and end signal')
     p.set_viewport_size(dict(width=320,height=660))
@@ -199,7 +205,7 @@ with sync_playwright() as pw:
     click('.localTone .delete')
     click('#confirm [value=ok]')
     expect(sound).to_have_count(0)
-    assert js("async k=>!(await (await import('./core.js')).media(k))",key)
+    assert js("async k=>!(await (await import('./core.js?v=kgrv-30-0d0806a002ef1b4e')).media(k))",key)
     click('[data-reset]')
     click(close)
     click('#colors')
