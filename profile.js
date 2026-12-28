@@ -77,7 +77,7 @@ export function profile(host){
   switches.classList.add('modulePrefs')
  }
  $('#privacy').onclick=()=>{
-  const el=sheet('<h2>Разрешения и память</h2><section class="stack"><p>Выберите семейство моделей. Вы можете отозвать доступ и очистить память.</p><button class="btn" data-family="claude">Claude</button><button class="btn" data-family="chatgpt">GPT</button></section>')
+  const el=sheet('<h2>Разрешения и память</h2><section class="stack"><p>Выберите семейство для настройки доступа. Общая память доступна из обоих меню.</p><button class="btn" data-family="claude">Claude</button><button class="btn" data-family="chatgpt">GPT</button></section>')
   el.querySelectorAll('[data-family]').forEach(b=>b.onclick=async()=>{closeSheet();const m=await import('./ai/shell.js?v=kgrv-30-0d0806a002ef1b4e');m.openAssistant(b.dataset.family,false,true)})
  }
  $('#colors').onclick=()=>openStudio('colors')

@@ -491,7 +491,7 @@ class Workspace{
   this.copies.set(el,row.content)
   const user=row.role==='user'
   el.className=user?'aiUser':'aiReply'
-  el.innerHTML=`${user?'':`<div class="aiByline">${Object.values(models).flat().find(r=>r[0]===row.model)?.[1]||this.name}</div>`}
+  el.innerHTML=`${user?'':`<div class="aiByline">${row.local?this.name:Object.values(models).flat().find(r=>r[0]===row.model)?.[1]||this.name}</div>`}
    <div class="aiText"></div>
    ${row.interrupted?'<p class="small muted">Ответ прерван</p>':''}
    <div class="aiActions">${action('copy','copy','Копировать сообщение')}
@@ -507,6 +507,15 @@ class Workspace{
     info.innerHTML='<summary>Основания ответа</summary>'+(row.evidence||[]).map(esc).join('<br>')
     text.after(info)
     if(row.sources)import('./hub.js?v=kgrv-30-0d0806a002ef1b4e').then(m=>info.insertAdjacentHTML('beforeend',m.links(row.sources)))
+   }
+   if(row.memoryCard){
+    const card=document.createElement('section')
+    card.className='aiPlan stack memoryCard'
+    card.setAttribute('aria-live','polite')
+    text.after(card)
+    import('./memory-tool.js?v=kgrv-30-0d0806a002ef1b4e').then(m=>m.mount(card,row.memoryCard,this.chat,index)).then(()=>{
+     if(card.isConnected&&this.follow)this.bottom()
+    }).catch(()=>card.textContent='Не удалось открыть карточку памяти.')
    }
    if(row.proposal?.agent){
     const chat=this.chat
@@ -559,7 +568,7 @@ class Workspace{
   const rows=await db.messages(chat,Math.max(0,end-16),end)
   const source=rows.pop()
   // Copies retain conversational text, never an actionable capability.
-  for(const row of rows)delete row.proposal
+  for(const row of rows){delete row.proposal;delete row.memoryCard}
   if(source?.role!=='user')return toast('Исходное сообщение не найдено')
   const edit=act==='edit'
   if(!await confirmBox('Создать новый чат с этим вопросом и последними сообщениями перед ним? Исходный чат сохранится.',edit?'Редактировать':'Создать и повторить'))return
@@ -602,7 +611,7 @@ class Workspace{
   const append=text=>{
    first??=performance.now()
    answer+=text
-   if(scope?.requested||scope?.reads&&answer.trimStart().startsWith('{'))return
+   if(scope?.memory||scope?.suggestion||scope?.requested||scope?.reads&&answer.trimStart().startsWith('{'))return
    queued+=text
    if(!frame)frame=requestAnimationFrame(paint)
   }
@@ -665,6 +674,14 @@ class Workspace{
    status.textContent=''
    if(scope.agent)pending.querySelector('[role=status]').textContent='Готовим план…'
    const generate=messages=>api.generate({key:this.key,model,effort,messages,images:payload.images,signal:task.signal,append,onAccess:a=>this.setAccess(a),verify,onSend:()=>{started=performance.now()}})
+   if(scope.memory){
+    const tool=await import('./memory-tool.js?v=kgrv-30-0d0806a002ef1b4e')
+    if(!scope.memory.local)usage=await generate(messages)
+    task.signal.throwIfAborted()
+    received=tool.receive(scope.memory,answer)
+    answer=received.message
+    return
+   }
    usage=await generate(messages)
    task.signal.throwIfAborted()
    if(scope.agent||scope.reads){
@@ -686,6 +703,7 @@ class Workspace{
     if(received?.proposal)await agent.logJob(received.proposal,'pending').catch(()=>{})
    }else if(!sources)received=receiveDay(scope.daily,answer,this.key)??await receiveProposal(scope,answer,this.key)
   }catch(e){
+   if(scope?.memory)answer=''
    if(e.status===401||e.status===403){this.setAccess(emptyAccess());this.hasSession=!!await db.token()}
    if(e.name==='QuotaExceededError'||e.message==='conflict')localError(e)
    else error=!navigator.onLine?api.offline:task.timedOut?'Истекло время ожидания.':task.signal.aborted?'Генерация остановлена.':api.errorText(e)
@@ -695,8 +713,14 @@ class Workspace{
    pending?.remove()
    if(started&&!chat.temporary)routing.record({model,at:Date.now(),first:Math.round((first||performance.now())-started),kind,usage,ok:!!answer&&!error&&(!scope?.agent||!!received?.proposal),cancelled:task.signal.aborted}).catch(()=>{})
    if(answer){
+    if(scope?.suggestion&&!error&&!received?.proposal){
+     received=(await import('./memory-tool.js?v=kgrv-30-0d0806a002ef1b4e')).receive(scope.suggestion)
+     if(/(?:запомнил|сохранил|записал|добавил).{0,32}(?:памят|предпочт)|(?:я |уже )запомнил|сохранено в памят/i.test(answer))answer='Сведения можно сохранить после подтверждения.'
+    }
     const row={role:'assistant',content:received?.message||answer,time:Date.now(),model,interrupted:!!error}
-    if(request?.privateContext)row.privateContext=true
+    if(received?.memoryCard&&!error&&!task.signal.aborted)row.memoryCard=received.memoryCard
+    if(scope?.memory?.local)row.local=true
+    if(request?.privateContext||row.memoryCard)row.privateContext=true
     if(request?.evidence.length)row.evidence=request.evidence
     if(sources)row.sources=sources
     if(received?.proposal&&!error&&!task.signal.aborted)row.proposal=received.proposal
@@ -704,7 +728,7 @@ class Workspace{
     const index=chat.count++
     chat.last=row.time
     try{await db.saveChat(chat,[[index,row]])}
-    catch(e){delete row.proposal;localError(e)}
+    catch(e){delete row.proposal;delete row.memoryCard;localError(e)}
     box.append(this.article(row,index))
    }
    if(error&&sent){

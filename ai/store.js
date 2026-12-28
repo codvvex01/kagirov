@@ -348,3 +348,24 @@ export async function modifyRecord(name,edit){
  })
  return next
 }
+
+// Resolve the exact, still-pending local card and update the book in one IDB
+// transaction. Success is reported only from transaction.oncomplete.
+export async function resolveMemory(chat,index,command,next){
+ if(chat.temporary)throw Error('conflict')
+ await queue
+ await transaction(['prefs','messages'],'readwrite',(prefs,rows,t)=>{
+  const key=recordKey('memory')
+  const lookup=rows.get([chat.id,index]),current=prefs.get(key)
+  current.onsuccess=()=>{
+   const row=lookup.result,b=current.result,card=row?.memoryCard
+   if(!card||card.id!==command.id||card.status!=='pending'||row.interrupted||row.role!=='assistant')return t.abort()
+   if(next){
+    if(!b?.enabled||b.rev!==card.rev||next.rev!==b.rev+1)return t.abort()
+    prefs.put(next,key)
+   }
+   card.status=next?'applied':'cancelled'
+   rows.put(row,[chat.id,index])
+  }
+ })
+}

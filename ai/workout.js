@@ -3,8 +3,6 @@ import {state,today,id,programRevision} from '../core.js?v=kgrv-30-0d0806a002ef1
 import {program,add} from '../calendar.js?v=kgrv-30-0d0806a002ef1b4e'
 import {volume} from '../stats.js?v=kgrv-30-0d0806a002ef1b4e'
 import {bytes,ApiError} from './api.js?v=kgrv-30-0d0806a002ef1b4e'
-import {memoryFields} from './store.js?v=kgrv-30-0d0806a002ef1b4e'
-
 export const permissions={
  training:'Тренировочные программы и расписание',
  historyAccess:'История завершённых тренировок',
@@ -158,9 +156,6 @@ function measures(){
 function collect(prefs,need,refs){
  const data={},training={}
  if(prefs.training&&prefs.library&&state.programs.some(p=>named(need.topic,p)))need.detail=true
- if(prefs.enabled)for(const [field,label] of Object.entries(memoryFields)){
-  if(prefs.memory?.[field])data[label]=prefs.memory[field]
- }
  if(need.detail&&prefs.training&&!need.create)selectPrograms(training,refs,need.topic,prefs.library)
  if(need.stats&&prefs.progress||need.history&&prefs.historyAccess)historyData(training,need,prefs)
  if(need.body&&prefs.measurements){

@@ -53,7 +53,7 @@ test('workout sharing is opt-in and excludes identifiers, notes, photos and prof
  const memory={goals:'цель'}
  assert.deepEqual(sharedData({memory}),{})
  const content=JSON.stringify(sharedData({memory,training:true,enabled:true}))
- assert.ok(content.includes('цель')&&content.includes('Сила и объём'))
+ assert.ok(!content.includes('цель')&&content.includes('Сила и объём'))
  assert.ok(!content.includes('private')&&!content.includes(p.id))
 })
 test('a constrained program is converted to local structures with fresh IDs',()=>{

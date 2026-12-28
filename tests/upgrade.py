@@ -173,6 +173,14 @@ with sync_playwright() as pw:
  assert p.evaluate("()=>document.querySelector('.aiComposer').getBoundingClientRect().bottom<=visualViewport.height")
  p.click('[data-action=attach]')
  p.wait_for_selector('.aiFileMenu button')
+ assert p.evaluate('''async()=>{
+  const {book}=await import('./ai/memory.js?v='+window.current)
+  const {preferences}=await import('./ai/store.js?v='+window.current)
+  const migrated=await book()
+  return migrated.entries.some(e=>e.category==='goals'&&e.text==='Сила'&&e.review)&&
+   (await preferences('chatgpt')).memory.goals==='Сила'&&(await book()).rev===migrated.rev
+ }''')
+ print('OK offline legacy note migrated once, awaiting approval, original unchanged')
  print('OK offline PWA on /kgrv-ai-test/ after upgrade, original DB/media unchanged')
  b.close()
 s.shutdown()
