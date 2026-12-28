@@ -1,0 +1,134 @@
+name: Premium · production preflight
+on:
+  push:
+    branches: [checks/premium-release]
+permissions: {contents: read}
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    container: mcr.microsoft.com/playwright:v1.58.2-noble
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check local production bundle
+        run: |
+          npm install --no-fund --no-audit --ignore-scripts playwright@1.58.2
+          if [ "$ENGINE" = firefox ]; then export HOME=/root; fi
+          node <<'JS'
+          const playwright=require('playwright')
+          const assert=require('node:assert/strict')
+          const url='http://127.0.0.1:9710/kagirov/'
+          ;(async()=>{
+            const webkit=process.env.ENGINE==='webkit',tunnels=new Set()
+            let offline=false
+            const proxy=require('node:http').createServer((req,res)=>{
+              if(offline)return req.socket.destroy()
+              let n=new URL(req.url,url).pathname.slice('/kagirov/'.length)||'index.html'
+              const content={'js':'application/javascript','css':'text/css','webmanifest':'application/manifest+json','html':'text/html','woff2':'font/woff2','png':'image/png','svg':'image/svg+xml','webp':'image/webp'}
+              try{
+                if(!/^[a-zA-Z0-9._/-]+$/.test(n)||n.includes('..'))throw Error()
+                const data=require('node:fs').readFileSync(n)
+                res.writeHead(200,{'Content-Type':content[n.split('.').pop()]||'application/octet-stream','Cache-Control':'no-store'})
+                res.end(data)
+              }catch{res.writeHead(404);res.end()}
+            })
+            proxy.on('connection',sock=>{tunnels.add(sock);sock.on('close',()=>tunnels.delete(sock))})
+            await new Promise(resolve=>proxy.listen(9710,'127.0.0.1',resolve))
+            proxy.unref()
+            const browser=await playwright[process.env.ENGINE].launch()
+            try {
+              const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,locale:'ru-RU',reducedMotion:'reduce'})
+              const p=await context.newPage()
+              p.setDefaultTimeout(22000)
+              const errors=[]
+              p.on('pageerror',e=>errors.push(String(e)))
+              p.on('response',r=>{if(r.status()>=400)console.log(r.status(),r.url())})
+              p.on('request',r=>{if(r.url().includes('.workers.dev/'))errors.push('Unexpected Worker request')})
+              await p.goto(url)
+              console.log(await p.title(),await p.locator('script[type=module]').getAttribute('src'))
+              await p.waitForSelector('.intelligence')
+              assert.equal(await p.locator('.intelligence').textContent(),'kgrv intelligence')
+              await p.waitForFunction(()=>navigator.serviceWorker.controller)
+              assert.equal(await p.evaluate(async()=>(await navigator.serviceWorker.ready).scope),url)
+              assert.ok((await p.evaluate(()=>caches.keys())).some(k=>k.endsWith('kgrv-32-654eb4bbc68cd3f7')))
+              await p.reload()
+              await p.waitForSelector('.intelligence')
+              const status=await p.evaluate(async()=>[navigator.serviceWorker.controller?.scriptURL,(await caches.keys()).length])
+              console.log('Controller and cache count',status)
+              assert.equal(status[0],url+'sw.js')
+              const tab=i=>p.click('[data-tab="'+i+'"]')
+              for(const width of [320,390,768]){
+                await p.setViewportSize({width,height:780})
+                for(const [i,s] of ['#cal','.tr-days','.intake','.agenda','#content h1'].entries()){
+                  await tab(i)
+                  await p.waitForSelector(s)
+                  if(i===4)await p.getByRole('heading',{name:'Профиль',exact:true}).first().waitFor()
+                  const dims=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,document.querySelector('#app').scrollWidth,location.hash])
+                  console.log(...dims)
+                  assert.ok(dims[1]<=width+1)
+                }
+              }
+              await p.waitForSelector('.prCard')
+              assert.equal(await p.locator('[data-sim],.prTest').count(),0)
+              assert.ok((await p.locator('.prCard').textContent()).includes('kgrv Free'))
+              await p.click('.prCard')
+              assert.equal(await p.locator('.prPrice b').textContent(),'$12')
+              assert.equal(await p.locator('.prPrice strong').textContent(),'За 30 дней')
+              assert.equal(await p.locator('a.prGet').getAttribute('href'),'https://t.me/kgrv091')
+              await p.click('.prClose')
+              await p.click('#colors')
+              await p.waitForSelector('[data-free]')
+              assert.equal(await p.locator('[data-free]').count(),3)
+              await p.click('#studio header button:first-child')
+              await p.waitForSelector('#studio',{state:'detached'})
+              console.log('OK Premium, Free, pricing and Telegram')
+              await tab(0)
+              await p.click('.intelligence')
+              await p.click('[data-action=local]')
+              await p.fill('.aiComposer textarea','Проверка')
+              await p.click('[data-action=back]')
+              await tab(2)
+              await p.click('[data-g=water]')
+              await p.fill('#sheet [name=ml]','225')
+              await p.click('.dailyForm [type=submit]')
+              await p.waitForFunction(()=>document.querySelector('.intake')?.textContent.includes('225 мл'))
+              await p.waitForSelector('.intake')
+              console.log('Starting offline reload',p.url())
+              if(webkit){
+                proxy.close()
+                offline=true
+                for(const sock of tunnels)sock.destroy()
+                const blocked=await p.evaluate(async()=>{try{await fetch('./?probe=offline',{cache:'no-store'});return false}catch{return true}})
+                console.log('Uncached test request blocked',blocked)
+                assert.ok(blocked)
+              }else await p.context().setOffline(true)
+              try{await p.reload()}catch(err){
+                console.log('reload failed',err.message)
+                const reopened=await p.context().newPage()
+                await reopened.goto(url+'#food')
+                await reopened.waitForFunction(()=>document.querySelector('.intake')?.textContent.includes('225 мл'))
+                console.log('Offline navigation works in a new tab')
+                throw err
+              }
+              await p.waitForFunction(()=>document.querySelector('.intake')?.textContent.includes('225 мл'))
+              await tab(0)
+              await p.click('.intelligence')
+              await p.click('[data-action=local]')
+              await p.waitForFunction(()=>document.querySelector('.aiComposer textarea')?.value==='Проверка')
+              assert.equal(await p.locator('[data-action=send]').isDisabled(),true)
+              assert.ok((await p.evaluate(()=>caches.keys())).every(k=>k.startsWith('forge:')))
+              assert.deepEqual(errors,[])
+              assert.equal(await p.title(),'kgrv')
+              assert.equal(await p.locator('script[type=module]').getAttribute('src'),'./app.js?v=kgrv-32-654eb4bbc68cd3f7')
+              console.log('OK published PWA, navigation, offline journal and chat draft')
+            }finally{await browser.close();for(const sock of tunnels)sock.destroy();proxy?.close()}
+          })().catch(e=>{console.error(e);process.exit(1)})
+          JS
