@@ -1,0 +1,354 @@
+name: Genesis 3.0 • production verification
+on:
+  push:
+    branches: [checks/genesis-release]
+permissions: {}
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox]
+    env:
+      ENGINE: ${{ matrix.engine }}
+    steps:
+      - name: Check published application in clean browser
+        run: |
+          npm install --no-fund --no-audit --ignore-scripts playwright@1.58.2
+          npx playwright install --with-deps "$ENGINE" > install.log || { tail install.log; exit 1; }
+          node <<'JS'
+          const playwright=require('playwright')
+          const assert=require('node:assert/strict')
+          const url='https://codvvex01.github.io/kagirov/'
+          ;(async()=>{
+            // Keep TLS end-to-end. Close only this browser's connection to the public
+            // test host, avoiding the WebKit DevTools offline override.
+            const webkit=process.env.ENGINE==='webkit'
+            const tunnels=new Set()
+            let offline=false,proxy
+            if(webkit){
+              proxy=require('node:http').createServer()
+              proxy.on('connect',(req,client,head)=>{
+                if(offline||req.url!=='codvvex01.github.io:443')return client.destroy()
+                const server=require('node:net').connect(443,'codvvex01.github.io',()=>{
+                  client.write('HTTP/1.1 200 Connection Established\r\n\r\n')
+                  if(head.length)server.write(head)
+                  client.pipe(server).pipe(client)
+                })
+                for(const sock of [server,client]){
+                  tunnels.add(sock)
+                  sock.on('error',()=>sock.destroy())
+                  sock.on('close',()=>tunnels.delete(sock))
+                }
+              })
+              await new Promise(resolve=>proxy.listen(0,'127.0.0.1',resolve))
+              proxy.unref()
+            }
+            const browser=await playwright[process.env.ENGINE].launch(webkit?{proxy:{server:'http://127.0.0.1:'+proxy.address().port}}:{})
+            try {
+              const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,locale:'ru-RU',reducedMotion:'reduce'})
+              const p=await context.newPage()
+              p.setDefaultTimeout(22000)
+              const errors=[]
+              p.on('pageerror',e=>errors.push(String(e)))
+              p.on('response',r=>{if(r.status()>=400)console.log(r.status(),r.url())})
+              p.on('request',r=>{if(r.url().includes('.workers.dev/'))errors.push('Unexpected Worker request')})
+              await p.goto(url)
+              console.log(await p.title(),await p.locator('script[type=module]').getAttribute('src'))
+              assert.equal(await p.title(),'kgrv')
+              assert.equal(await p.locator('script[type=module]').getAttribute('src'),'./app.js?v=kgrv-30-0d0806a002ef1b4e')
+              await p.waitForSelector('.intelligence')
+              assert.equal(await p.locator('.intelligence').textContent(),'kgrv intelligence')
+              await p.waitForFunction(()=>navigator.serviceWorker.controller)
+              assert.equal(await p.evaluate(async()=>(await navigator.serviceWorker.ready).scope),url)
+              assert.ok((await p.evaluate(()=>caches.keys())).some(k=>k.endsWith('kgrv-30-0d0806a002ef1b4e')))
+              await p.reload()
+              await p.waitForSelector('.intelligence')
+              const status=await p.evaluate(async()=>[navigator.serviceWorker.controller?.scriptURL,(await caches.keys()).length])
+              console.log('Controller and cache count',status)
+              assert.equal(status[0],url+'sw.js')
+              const tab=i=>p.click('[data-tab="'+i+'"]')
+              for(const width of [320,390,768]){
+                await p.setViewportSize({width,height:780})
+                for(const [i,s] of ['#cal','.tr-days','.intake','.agenda','#content h1'].entries()){
+                  await tab(i)
+                  await p.waitForSelector(s)
+                  if(i===4)await p.getByRole('heading',{name:'Профиль',exact:true}).first().waitFor()
+                  const dims=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,document.querySelector('#app').scrollWidth,location.hash])
+                  console.log(...dims)
+                  assert.ok(dims[1]<=width+1)
+                }
+              }
+              await p.click('#modules')
+              assert.equal(await p.locator('.modulePrefs input:checked').count(),5)
+              await p.locator('.modulePrefs label').first().click()
+              await p.click('.modulePrefs [type=submit]')
+              await p.waitForSelector('#sheet',{state:'hidden'})
+              await tab(0)
+              await p.waitForSelector('#dayBrief')
+              assert.equal(await p.locator('.focusCol').isVisible(),false)
+              await p.click('.intelligence')
+              await p.click('[data-action=local]')
+              await p.waitForSelector('.aiComposer textarea:enabled')
+              for(const width of [320,390,768]){
+                await p.setViewportSize({width,height:640})
+                const box=p.locator('.aiComposer textarea')
+                await box.fill('')
+                await p.waitForTimeout(100)
+                const dims=await box.evaluate(t=>[t.placeholder,t.clientHeight,t.scrollHeight,t.clientWidth,t.scrollWidth])
+                console.log('Composer',width,dims)
+                assert.equal(dims[0],'Написать сообщение')
+                assert.ok(dims[2]<=dims[1]+1&&dims[4]<=dims[3]+1)
+                await box.fill('текст'.repeat(250))
+                await p.waitForTimeout(150)
+                assert.ok(await box.evaluate(e=>e.clientHeight>50&&e.scrollWidth<=e.clientWidth+1))
+              }
+              await p.fill('.aiComposer textarea','Проверка')
+              await p.click('[data-action=back]')
+              await tab(2)
+              await p.click('[data-g=water]')
+              await p.fill('#sheet [name=ml]','225')
+              await p.click('.dailyForm [type=submit]')
+              await p.waitForFunction(()=>document.querySelector('.intake')?.textContent.includes('225 мл'))
+              await p.waitForSelector('.intake')
+              await p.evaluate(()=>localStorage.setItem('test-sentinel','keep'))
+              assert.ok((await p.evaluate(()=>caches.keys())).every(x=>x.startsWith('forge:'+url+':')))
+              console.log('Starting offline reload',p.url())
+              if(webkit){
+                assert.ok(tunnels.size>0)
+                offline=true
+                for(const sock of tunnels)sock.destroy()
+                const blocked=await p.evaluate(async()=>{try{await fetch('./?probe=offline',{cache:'no-store'});return false}catch{return true}})
+                console.log('Uncached test request blocked',blocked)
+                assert.ok(blocked)
+              }else await p.context().setOffline(true)
+              try{await p.reload()}catch(err){
+                console.log('reload failed',err.message)
+                const reopened=await p.context().newPage()
+                await reopened.goto(url+'#food')
+                await reopened.waitForFunction(()=>document.querySelector('.intake')?.textContent.includes('225 мл'))
+                console.log('Offline navigation works in a new tab')
+                throw err
+              }
+              await p.waitForFunction(()=>document.querySelector('.intake')?.textContent.includes('225 мл'))
+              await tab(0)
+              await p.click('.intelligence')
+              await p.click('[data-action=local]')
+              await p.waitForFunction(()=>document.querySelector('.aiComposer textarea')?.value==='Проверка')
+              assert.equal(await p.evaluate(()=>localStorage.getItem('test-sentinel')),'keep')
+              assert.deepEqual(errors,[])
+              console.log('OK published PWA, navigation, offline journal and chat draft')
+            }finally{await browser.close();for(const sock of tunnels)sock.destroy();proxy?.close()}
+          })().catch(e=>{console.error(e);process.exit(1)})
+          JS
+
+  safari-engine:
+    runs-on: ubuntu-24.04
+    container: mcr.microsoft.com/playwright:v1.58.2-noble
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [webkit]
+    env:
+      ENGINE: ${{ matrix.engine }}
+    steps:
+      - name: Check published application in clean browser
+        run: |
+          npm install --no-fund --no-audit --ignore-scripts playwright@1.58.2
+          node <<'JS'
+          const playwright=require('playwright')
+          const assert=require('node:assert/strict')
+          const url='https://codvvex01.github.io/kagirov/'
+          ;(async()=>{
+            // Keep TLS end-to-end. Close only this browser's connection to the public
+            // test host, avoiding the WebKit DevTools offline override.
+            const webkit=process.env.ENGINE==='webkit'
+            const tunnels=new Set()
+            let offline=false,proxy
+            if(webkit){
+              proxy=require('node:http').createServer()
+              proxy.on('connect',(req,client,head)=>{
+                if(offline||req.url!=='codvvex01.github.io:443')return client.destroy()
+                const server=require('node:net').connect(443,'codvvex01.github.io',()=>{
+                  client.write('HTTP/1.1 200 Connection Established\r\n\r\n')
+                  if(head.length)server.write(head)
+                  client.pipe(server).pipe(client)
+                })
+                for(const sock of [server,client]){
+                  tunnels.add(sock)
+                  sock.on('error',()=>sock.destroy())
+                  sock.on('close',()=>tunnels.delete(sock))
+                }
+              })
+              await new Promise(resolve=>proxy.listen(0,'127.0.0.1',resolve))
+              proxy.unref()
+            }
+            const browser=await playwright[process.env.ENGINE].launch(webkit?{proxy:{server:'http://127.0.0.1:'+proxy.address().port}}:{})
+            try {
+              const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,locale:'ru-RU',reducedMotion:'reduce'})
+              const p=await context.newPage()
+              p.setDefaultTimeout(22000)
+              const errors=[]
+              p.on('pageerror',e=>errors.push(String(e)))
+              p.on('response',r=>{if(r.status()>=400)console.log(r.status(),r.url())})
+              p.on('request',r=>{if(r.url().includes('.workers.dev/'))errors.push('Unexpected Worker request')})
+              await p.goto(url)
+              console.log(await p.title(),await p.locator('script[type=module]').getAttribute('src'))
+              assert.equal(await p.title(),'kgrv')
+              assert.equal(await p.locator('script[type=module]').getAttribute('src'),'./app.js?v=kgrv-30-0d0806a002ef1b4e')
+              await p.waitForSelector('.intelligence')
+              assert.equal(await p.locator('.intelligence').textContent(),'kgrv intelligence')
+              await p.waitForFunction(()=>navigator.serviceWorker.controller)
+              assert.equal(await p.evaluate(async()=>(await navigator.serviceWorker.ready).scope),url)
+              assert.ok((await p.evaluate(()=>caches.keys())).some(k=>k.endsWith('kgrv-30-0d0806a002ef1b4e')))
+              await p.reload()
+              await p.waitForSelector('.intelligence')
+              const status=await p.evaluate(async()=>[navigator.serviceWorker.controller?.scriptURL,(await caches.keys()).length])
+              console.log('Controller and cache count',status)
+              assert.equal(status[0],url+'sw.js')
+              const tab=i=>p.click('[data-tab="'+i+'"]')
+              for(const width of [320,390,768]){
+                await p.setViewportSize({width,height:780})
+                for(const [i,s] of ['#cal','.tr-days','.intake','.agenda','#content h1'].entries()){
+                  await tab(i)
+                  await p.waitForSelector(s)
+                  if(i===4)await p.getByRole('heading',{name:'Профиль',exact:true}).first().waitFor()
+                  const dims=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,document.querySelector('#app').scrollWidth,location.hash])
+                  console.log(...dims)
+                  assert.ok(dims[1]<=width+1)
+                }
+              }
+              await p.click('#modules')
+              assert.equal(await p.locator('.modulePrefs input:checked').count(),5)
+              await p.locator('.modulePrefs label').first().click()
+              await p.click('.modulePrefs [type=submit]')
+              await p.waitForSelector('#sheet',{state:'hidden'})
+              await tab(0)
+              await p.waitForSelector('#dayBrief')
+              assert.equal(await p.locator('.focusCol').isVisible(),false)
+              await p.click('.intelligence')
+              await p.click('[data-action=local]')
+              await p.waitForSelector('.aiComposer textarea:enabled')
+              for(const width of [320,390,768]){
+                await p.setViewportSize({width,height:640})
+                const box=p.locator('.aiComposer textarea')
+                await box.fill('')
+                await p.waitForTimeout(100)
+                const dims=await box.evaluate(t=>[t.placeholder,t.clientHeight,t.scrollHeight,t.clientWidth,t.scrollWidth])
+                console.log('Composer',width,dims)
+                assert.equal(dims[0],'Написать сообщение')
+                assert.ok(dims[2]<=dims[1]+1&&dims[4]<=dims[3]+1)
+                await box.fill('текст'.repeat(250))
+                await p.waitForTimeout(150)
+                assert.ok(await box.evaluate(e=>e.clientHeight>50&&e.scrollWidth<=e.clientWidth+1))
+              }
+              await p.fill('.aiComposer textarea','Проверка')
+              await p.click('[data-action=back]')
+              await tab(2)
+              await p.click('[data-g=water]')
+              await p.fill('#sheet [name=ml]','225')
+              await p.click('.dailyForm [type=submit]')
+              await p.waitForFunction(()=>document.querySelector('.intake')?.textContent.includes('225 мл'))
+              await p.waitForSelector('.intake')
+              await p.evaluate(()=>localStorage.setItem('test-sentinel','keep'))
+              assert.ok((await p.evaluate(()=>caches.keys())).every(x=>x.startsWith('forge:'+url+':')))
+              console.log('Starting offline reload',p.url())
+              if(webkit){
+                assert.ok(tunnels.size>0)
+                offline=true
+                for(const sock of tunnels)sock.destroy()
+                const blocked=await p.evaluate(async()=>{try{await fetch('./?probe=offline',{cache:'no-store'});return false}catch{return true}})
+                console.log('Uncached test request blocked',blocked)
+                assert.ok(blocked)
+              }else await p.context().setOffline(true)
+              try{await p.reload()}catch(err){
+                console.log('reload failed',err.message)
+                const reopened=await p.context().newPage()
+                await reopened.goto(url+'#food')
+                await reopened.waitForFunction(()=>document.querySelector('.intake')?.textContent.includes('225 мл'))
+                console.log('Offline navigation works in a new tab')
+                throw err
+              }
+              await p.waitForFunction(()=>document.querySelector('.intake')?.textContent.includes('225 мл'))
+              await tab(0)
+              await p.click('.intelligence')
+              await p.click('[data-action=local]')
+              await p.waitForFunction(()=>document.querySelector('.aiComposer textarea')?.value==='Проверка')
+              assert.equal(await p.evaluate(()=>localStorage.getItem('test-sentinel')),'keep')
+              assert.deepEqual(errors,[])
+              console.log('OK published PWA, navigation, offline journal and chat draft')
+            }finally{await browser.close();for(const sock of tunnels)sock.destroy();proxy?.close()}
+          })().catch(e=>{console.error(e);process.exit(1)})
+          JS
+
+  integrity-and-migration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 29cd9dcc83b1ef2b3eba8c7c96a7f33076beb6ff
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: c22d0c47154d0e00bdd5cd53eace1670b77e9e4b
+          path: legacy
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: codvvex01/kgrv-ai-test
+          ref: 791dc3d61e0f4e8b4a219fc72c1047a7302b84ad
+          path: approved
+          persist-credentials: false
+      - name: Verify published bytes, approved runtime and integrity
+        run: |
+          node --test tests/*.test.mjs
+          python -u - <<'PY'
+          import concurrent.futures,urllib.request,base64,hashlib,json,re
+          from pathlib import Path
+          from difflib import unified_diff
+          url='https://codvvex01.github.io/kagirov/'
+          version='kgrv-30-0d0806a002ef1b4e'
+          test='kgrv-30-test-4-0d0806a002ef1b4e'
+          def manifest(root):
+           return json.loads(re.search('^const INTEGRITY=(.*)$',(root/'sw.js').read_text(),re.M)[1])
+          original=manifest(Path('approved'))
+          release=manifest(Path('.'))
+          assert set(release)==set(original) and len(release)==84
+          def fetch(name):
+           dest=Path('deployed')/name
+           address=url+name
+           if dest.suffix in ('.js','.css','.html') and name!='sw.js':address+='?v='+version
+           with urllib.request.urlopen(address,timeout=30) as r:data=r.read()
+           assert data==Path(name).read_bytes(),name
+           dest.parent.mkdir(parents=True,exist_ok=True)
+           dest.write_bytes(data)
+           if name!='sw.js':
+            assert 'sha256-'+base64.b64encode(hashlib.sha256(data).digest()).decode()==release[name]
+           assert b'kgrv-ai-test' not in data and test.encode() not in data and b'kgrv-2-2-1' not in data
+           baseline=(Path('approved')/name).read_bytes()
+           if data==baseline:return 0
+           if data==baseline.replace(test.encode(),version.encode()):return 1
+           assert name in ['core.js','ai/store.js','app.js','sw.js','index.html','manifest.webmanifest','ai/chat.js','backup.js','editor.js','profile.js']
+           return 2
+          with concurrent.futures.ThreadPoolExecutor(5) as pool:
+           items=list(pool.map(fetch,[*release,'sw.js']))
+          print('OK production assets',len(items),'exact',items.count(0),'version only',items.count(1),'environment-specific',items.count(2))
+          assert Path('deployed/manifest.webmanifest').read_bytes()==Path('legacy/manifest.webmanifest').read_bytes()
+          for f in ['core.js','ai/store.js']:
+           assert re.findall('indexedDB.open.*',(Path('deployed')/f).read_text())==re.findall('indexedDB.open.*',(Path('legacy')/f).read_text())
+          print('OK unchanged PWA and database identifiers')
+          PY
+      - name: Offline migration from 2.2 to downloaded production assets
+        run: |
+          pip install playwright==1.58.0
+          mkdir -p "$RUNNER_TEMP/bin"
+          ln -s "$(which google-chrome)" "$RUNNER_TEMP/bin/chromium"
+          export PATH="$RUNNER_TEMP/bin:$PATH"
+          sed 's/kgrv-ai-test/kagirov/g' tests/upgrade.py > "$RUNNER_TEMP/migrate.py"
+          python -u "$RUNNER_TEMP/migrate.py" legacy deployed
