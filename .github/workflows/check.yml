@@ -1,0 +1,219 @@
+name: Evolution · production preflight
+on:
+  push:
+    branches: [checks/intelligence-release]
+permissions: {contents: read}
+jobs:
+  public:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    container: mcr.microsoft.com/playwright:v1.58.2-noble
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    env:
+      ENGINE: ${{ matrix.engine }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check local production bundle
+        run: |
+          npm install --no-fund --no-audit --ignore-scripts playwright@1.58.2
+          if [ "$ENGINE" = firefox ]; then export HOME=/root; fi
+          node <<'JS'
+          const playwright=require('playwright')
+          const assert=require('node:assert/strict')
+          const url='http://127.0.0.1:9710/kagirov/'
+          ;(async()=>{
+            const webkit=process.env.ENGINE==='webkit',tunnels=new Set()
+            let offline=false
+            const proxy=require('node:http').createServer((req,res)=>{
+              if(offline)return req.socket.destroy()
+              let n=new URL(req.url,url).pathname.slice('/kagirov/'.length)||'index.html'
+              const content={'js':'application/javascript','css':'text/css','webmanifest':'application/manifest+json','html':'text/html','woff2':'font/woff2','png':'image/png','svg':'image/svg+xml','webp':'image/webp'}
+              try{
+                if(!/^[a-zA-Z0-9._/-]+$/.test(n)||n.includes('..'))throw Error()
+                const data=require('node:fs').readFileSync(n)
+                res.writeHead(200,{'Content-Type':content[n.split('.').pop()]||'application/octet-stream','Cache-Control':'no-store'})
+                res.end(data)
+              }catch{res.writeHead(404);res.end()}
+            })
+            proxy.on('connection',sock=>{tunnels.add(sock);sock.on('close',()=>tunnels.delete(sock))})
+            await new Promise(resolve=>proxy.listen(9710,'127.0.0.1',resolve))
+            proxy.unref()
+            const browser=await playwright[process.env.ENGINE].launch()
+            try {
+              const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,locale:'ru-RU',reducedMotion:'reduce'})
+              const p=await context.newPage()
+              p.setDefaultTimeout(22000)
+              const errors=[]
+              p.on('pageerror',e=>errors.push(String(e)))
+              p.on('response',r=>{if(r.status()>=400)console.log(r.status(),r.url())})
+              p.on('request',r=>{if(r.url().includes('.workers.dev/'))errors.push('Unexpected Worker request')})
+              await p.goto(url)
+              console.log(await p.title(),await p.locator('script[type=module]').getAttribute('src'))
+              await p.waitForSelector('.intelligence')
+              assert.equal(await p.locator('.intelligence').textContent(),'kgrv intelligence')
+              await p.waitForFunction(()=>navigator.serviceWorker.controller)
+              assert.equal(await p.evaluate(async()=>(await navigator.serviceWorker.ready).scope),url)
+              assert.ok((await p.evaluate(()=>caches.keys())).some(k=>k.endsWith('kgrv-31-9106c6b226c799d9')))
+              await p.reload()
+              await p.waitForSelector('.intelligence')
+              const status=await p.evaluate(async()=>[navigator.serviceWorker.controller?.scriptURL,(await caches.keys()).length])
+              console.log('Controller and cache count',status)
+              assert.equal(status[0],url+'sw.js')
+              const tab=i=>p.click('[data-tab="'+i+'"]')
+              for(const width of [320,390,768]){
+                await p.setViewportSize({width,height:780})
+                for(const [i,s] of ['#cal','.tr-days','.intake','.agenda','#content h1'].entries()){
+                  await tab(i)
+                  await p.waitForSelector(s)
+                  if(i===4)await p.getByRole('heading',{name:'Профиль',exact:true}).first().waitFor()
+                  const dims=await p.evaluate(()=>[innerWidth,document.documentElement.scrollWidth,document.querySelector('#app').scrollWidth,location.hash])
+                  console.log(...dims)
+                  assert.ok(dims[1]<=width+1)
+                }
+              }
+              await p.click('#colors')
+              await p.click('[data-mode="2"]')
+              assert.deepEqual(await p.locator('[data-zone-select] > option').allTextContents(),['Всё приложение','Главная','Спорт','Питание','Жизнь','Профиль','kgrv intelligence'])
+              await p.selectOption('[data-zone-select]','intelligence')
+              await p.click('#studio header button:first-child')
+              console.log('OK seven theme scopes')
+              await p.click('#modules')
+              assert.equal(await p.locator('.modulePrefs input:checked').count(),5)
+              await p.locator('.modulePrefs label').first().click()
+              await p.click('.modulePrefs [type=submit]')
+              await p.waitForSelector('#sheet',{state:'hidden'})
+              await tab(0)
+              await p.waitForSelector('#dayBrief')
+              assert.equal(await p.locator('.focusCol').isVisible(),false)
+              await p.click('.intelligence')
+              await p.waitForSelector('.aiPrice a')
+              assert.ok(!(await p.locator('.aiOffer').innerText()).includes('интернет-поиск'))
+              assert.equal(await p.locator('.aiPrice a').getAttribute('href'),'https://t.me/kgrv091')
+              assert.equal(await p.locator('.aiPrice b').textContent(),'$12')
+              assert.equal(await p.locator('.aiPrice strong').textContent(),'30 дней')
+              assert.ok((await p.locator('.aiOwner').textContent()).includes('@kgrv091'))
+              console.log('OK subscription and Telegram')
+              await p.click('[data-action=local]')
+              await p.waitForSelector('.aiComposer textarea:enabled')
+              for(const width of [320,390,768]){
+                await p.setViewportSize({width,height:640})
+                const box=p.locator('.aiComposer textarea')
+                await box.fill('')
+                await p.waitForTimeout(100)
+                const dims=await box.evaluate(t=>[t.placeholder,t.clientHeight,t.scrollHeight,t.clientWidth,t.scrollWidth])
+                console.log('Composer',width,dims)
+                assert.equal(dims[0],'Написать сообщение')
+                assert.ok(dims[2]<=dims[1]+1&&dims[4]<=dims[3]+1)
+                await box.fill('текст'.repeat(250))
+                await p.waitForTimeout(150)
+                assert.ok(await box.evaluate(e=>e.clientHeight>50&&e.scrollWidth<=e.clientWidth+1))
+              }
+              await p.click('[data-action=tools]')
+              assert.equal(await p.locator('[data-evo=web]').count(),0)
+              assert.equal(await p.locator('[data-evo=rights]').textContent(),'Разрешения')
+              await p.click('[data-evo=rights]')
+              assert.equal(await p.locator('[name=limited] option').count(),17)
+              await p.locator('#sheet details summary').first().click()
+              assert.equal(await p.locator('#sheet input:checked').count(),0)
+              await p.click('[data-evo=save]')
+              await p.click('#confirm [value=ok]')
+              await p.waitForSelector('#sheet',{state:'hidden'})
+              await p.click('[data-action=tools]')
+              await p.click('[data-evo=memory]')
+              const toggle = p.locator('#sheet [name=enabled]')
+              for(const width of [320,375,430]){
+                await p.setViewportSize({width,height:740})
+                const check=await toggle.evaluate(n=>[n.offsetWidth,n.offsetHeight,n.getBoundingClientRect().right<=innerWidth])
+                assert.deepEqual(check,[46,27,true])
+              }
+              await toggle.click()
+              await p.click('#confirm [value=ok]')
+              await p.waitForFunction(()=>document.querySelector('#sheet [name=enabled]:checked:enabled')!==null)
+              await p.waitForFunction(()=>{const t=getComputedStyle(document.querySelector("#sheet [name=enabled]"),"::before");return t.transform!=="none"&&new DOMMatrix(t.transform).m41===19})
+              const knob=await toggle.evaluate(n=>{
+                const t=getComputedStyle(n,'::before')
+                return [parseFloat(t.width),parseFloat(t.height),parseFloat(t.left)+new DOMMatrix(t.transform).m41]
+              })
+              assert.deepEqual(knob,[23,23,21])
+              console.log('OK memory switch',knob)
+              await p.click('[data-evo=new]')
+              await p.fill('#sheet textarea','Fixture memory 31')
+              await p.click('[data-evo=save]')
+              await p.click('#confirm [value=ok]')
+              await p.waitForSelector('[data-list]')
+              assert.ok((await p.locator('[data-list]').textContent()).includes('Fixture memory 31'))
+              await p.click('.sheetClose')
+              const batch=await p.evaluate(async()=>{
+                const v=new URL(document.querySelector('script[type=module]').src).search
+                const a=await import('./ai/agent.js'+v)
+                const core=await import('./core.js'+v)
+                const m=await import('./ai/memory-tool.js'+v)
+                const steps=[
+                  {op:'habit',name:'Чтение',date:core.today(),time:'20:00',repeat:'daily'},
+                  {op:'task',name:'Купить продукты',date:'2027-01-19',time:'17:00',repeat:'once'},
+                  {op:'water',date:core.today(),ml:200,time:'09:20'}
+                ]
+                const allowed=steps.map(s=>s.op)
+                const scope={rev:core.programRevision(),agent:{allowed,required:allowed,events:{}}}
+                const before=JSON.stringify(core.state)
+                const receive=steps=>a.receiveAgent(scope,JSON.stringify({actions:steps}),'claude',{foodWrite:true,taskWrite:true})
+                return [receive(steps).proposal?.steps.length,receive(steps.slice(0,2)).code,m.category('Не люблю овсянку','avoid'),before===JSON.stringify(core.state)]
+              })
+              assert.deepEqual(batch,[3,'incomplete','food',true])
+              console.log('OK published agent validation without API, memory classification, search removed')
+              await p.fill('.aiComposer textarea','Проверка')
+              await p.click('[data-action=back]')
+              await tab(2)
+              await p.click('[data-g=water]')
+              await p.fill('#sheet [name=ml]','225')
+              await p.click('.dailyForm [type=submit]')
+              await p.waitForFunction(()=>document.querySelector('.intake')?.textContent.includes('225 мл'))
+              await p.waitForSelector('.intake')
+              console.log('Starting offline reload',p.url())
+              if(webkit){
+                proxy.close()
+                offline=true
+                for(const sock of tunnels)sock.destroy()
+                const blocked=await p.evaluate(async()=>{try{await fetch('./?probe=offline',{cache:'no-store'});return false}catch{return true}})
+                console.log('Uncached test request blocked',blocked)
+                assert.ok(blocked)
+              }else await p.context().setOffline(true)
+              try{await p.reload()}catch(err){
+                console.log('reload failed',err.message)
+                const reopened=await p.context().newPage()
+                await reopened.goto(url+'#food')
+                await reopened.waitForFunction(()=>document.querySelector('.intake')?.textContent.includes('225 мл'))
+                console.log('Offline navigation works in a new tab')
+                throw err
+              }
+              await p.waitForFunction(()=>document.querySelector('.intake')?.textContent.includes('225 мл'))
+              await tab(0)
+              await p.click('.intelligence')
+              await p.waitForSelector('.aiPrice a')
+              assert.ok(!(await p.locator('.aiOffer').innerText()).includes('интернет-поиск'))
+              assert.equal(await p.locator('.aiPrice a').getAttribute('href'),'https://t.me/kgrv091')
+              assert.equal(await p.locator('.aiPrice b').textContent(),'$12')
+              assert.equal(await p.locator('.aiPrice strong').textContent(),'30 дней')
+              assert.ok((await p.locator('.aiOwner').textContent()).includes('@kgrv091'))
+              console.log('OK subscription and Telegram')
+              await p.click('[data-action=local]')
+              await p.waitForFunction(()=>document.querySelector('.aiComposer textarea')?.value==='Проверка')
+              await p.click('[data-action=tools]')
+              await p.click('[data-evo=memory]')
+              await p.waitForSelector('[data-list]')
+              assert.ok((await p.locator('[data-list]').textContent()).includes('Fixture memory 31'))
+              assert.ok(await toggle.isChecked())
+              console.log('OK offline memory and permission')
+              assert.ok((await p.evaluate(()=>caches.keys())).every(k=>k.startsWith('forge:')))
+              assert.deepEqual(errors,[])
+              assert.equal(await p.title(),'kgrv')
+              assert.equal(await p.locator('script[type=module]').getAttribute('src'),'./app.js?v=kgrv-31-9106c6b226c799d9')
+              console.log('OK published PWA, navigation, offline journal and chat draft')
+            }finally{await browser.close();for(const sock of tunnels)sock.destroy();proxy?.close()}
+          })().catch(e=>{console.error(e);process.exit(1)})
+          JS
