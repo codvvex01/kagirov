@@ -90,3 +90,17 @@
 ## Официальные инструкции
 
 [Workers Free](https://developers.cloudflare.com/workers/platform/pricing/) · [D1](https://developers.cloudflare.com/d1/platform/pricing/) · [Ограничения D1](https://developers.cloudflare.com/d1/platform/limits/) · [GitHub и Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/) · [Ветки](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/) · [Минуты сборки](https://developers.cloudflare.com/workers/ci-cd/builds/limits-and-pricing/) · [Секреты Worker](https://developers.cloudflare.com/workers/configuration/secrets/)
+
+## Активация в сборке kgrv-ai-test на GitHub Pages
+
+Для https://codvvex01.github.io/kgrv-ai-test/ достаточно настроенного kgrv-control-stage. Второй Worker из шага 4 нужен только для самостоятельного сайта на workers.dev. Pages-клиент использует клиентские маршруты на https://kgrv-control-stage.kagirovvv768.workers.dev/v1/ и тот же тестовый DB и PROMO_SECRET, с которыми владелец создал код. Не меняйте ключ после выпуска кода. Миграция D1 и повторная настройка владельца не нужны.
+
+Публичные пути ограничены config, activate, status, models и logout. Доступ к /api/ остаётся у владельца. Сессионные cookie не передаются. Сервер самостоятельно проверяет коды, токены и маркер тестовой D1. Ограничение Origin не изолирует сайты на разных путях github.io. Защита прав не полагается на CORS. Старая сессия версии 3.2 под ключом session остаётся в локальном хранилище, новая хранится отдельно. На стенде генерация не выполняется.
+
+Сборка из корня ветки с выводом в новую папку вне репозитория
+
+```sh
+python3 tools/stage-genesis.py "$(mktemp -d)/kgrv-ai-test" https://kgrv-control-stage.kagirovvv768.workers.dev/v1/
+```
+
+В Control Center в разделе «Промокоды» проверьте число доступных активаций и дату окончания. В обновлённом тестовом клиенте откройте «Профиль» → kgrv Free → «Активировать промокод». Должна быть видна метка «Тест · Control Center 3.3». Не вводите рабочие коды. После активации проверьте Premium при повторном входе, запись в «Подписках» и увеличение счётчика использования на единицу.

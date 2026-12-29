@@ -1,4 +1,4 @@
-import {config,issue,all} from './db.js'
+import {config,issue,all,promoHash} from './db.js'
 import {flagOK} from '../policy.js'
 const API = "https://triklz27.ru/v1";
 const SITE = "https://client-stage.invalid";
@@ -78,7 +78,7 @@ async function activate(req,env) {
   await rate(env,req,"activate",5,15*60_000);
   const b=await readJson(req,2048), code=normalizeCode(b.code);
   if(!code) fail(400,"invalid_promo","Промокод недействителен или уже использован.");
-  const digest=await hmac(env.PROMO_SECRET,"promo:"+code);
+  const digest=await promoHash(env,code);
   const id=crypto.randomUUID(), token=random(), hash=await sha(token), now=Date.now();
   const claim=await p(env,'SELECT sub FROM cc_claim WHERE hash=? AND until>?',digest,now).first()
   if(claim){

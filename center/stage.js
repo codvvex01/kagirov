@@ -1,3 +1,4 @@
+import {pages} from './pages.js'
 import owner,{problem,serve} from './owner.js'
 import {setupAllowed} from './auth.js'
 import {body,check,one,sql} from './db.js'
@@ -10,8 +11,9 @@ export function isolated(schema){
  return {
   async fetch(req,e){
    try{
-    check((await e.ADMIN_RATE.limit({key:req.headers.get('cf-connecting-ip')||'unknown'})).success,'Повторите позже',429)
     const u=new URL(req.url)
+    if(u.pathname.startsWith('/v1/'))return await pages(req,e)
+    check((await e.ADMIN_RATE.limit({key:req.headers.get('cf-connecting-ip')||'unknown'})).success,'Повторите позже',429)
     if(['/app.js','/design.css','/charts.js'].includes(u.pathname)&&!req.headers.get('cookie')?.includes('__Host-kgrv33='))check(false,'Требуется вход',401)
     if(u.pathname.startsWith('/api/')||req.headers.has('cookie')&&['/','/index.html'].includes(u.pathname)){
      check(e.STAGE==='test'&&e.DB&&e.OWNER_KEY?.length>=32&&e.PROMO_SECRET?.length>=32,'Стенд не настроен',503)
