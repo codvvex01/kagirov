@@ -60,8 +60,12 @@ async function request(path,bearer,signal,body){
   if(response.status===401&&bearer){await forgetToken(bearer,true);await sessionChanged()}
   if(response.status===403&&bearer&&path==='status')await confirmed(bearer,{active:false})
   // Never reflect raw server errors, including possible credentials, into UI/logs.
+  if(path==='activate'&&response.status===400){
+   const code=await response.json().then(x=>x?.error,()=>null)
+   if(code==='invalid_promo')throw new ApiError(400,'Проверьте промокод. Он может быть недействителен, уже использован или отозван.')
+  }
   if(path==='activate'&&[400,401,403,404,409,410,422].includes(response.status))
-   throw new ApiError(response.status,'Проверьте промокод. Он может быть недействителен, уже использован или отозван.')
+   throw new ApiError(response.status,'Сервис активации отклонил запрос (HTTP '+response.status+'). Проверьте подключение и повторите позже.')
   throw await serverError(response,path)
  }
  return response

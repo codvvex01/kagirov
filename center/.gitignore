@@ -4,3 +4,6 @@ node_modules/
 .env*
 *.sqlite*
 .phone/
+.live/
+out-api/
+out-owner/

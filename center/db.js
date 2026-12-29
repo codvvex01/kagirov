@@ -9,6 +9,7 @@ export const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0
 const bytes=x=>new TextEncoder().encode(x)
 export const hash=async v=>hex(await crypto.subtle.digest('SHA-256',bytes(v)))
 export async function promoHash(e,code){
+ if(e.promoDigest)return e.promoDigest(code)
  check(e.PROMO_SECRET?.length>=32,'Секрет не настроен',503)
  const key=await crypto.subtle.importKey('raw',bytes(e.PROMO_SECRET),{name:'HMAC',hash:'SHA-256'},false,['sign'])
  return hex(await crypto.subtle.sign('HMAC',key,bytes('promo:'+code)))

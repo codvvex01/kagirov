@@ -25,7 +25,7 @@ function bearer(req) {
   const v=req.headers.get("Authorization")||"";
   return /^Bearer [^\s]{1,512}$/.test(v)?v.slice(7):"";
 }
-function models(env) {
+export function models(env) {
   let list=DEFAULT_MODELS;
   if(env.MODEL_CONFIG) {
     try { list=JSON.parse(env.MODEL_CONFIG); } catch { fail(503,"bad_config","Некорректная конфигурация моделей."); }
@@ -142,7 +142,7 @@ async function upstream(env,path,body) {
   }
   let res;
   try { res=await fetch(API+path,{
-    method:body?"POST":"GET",redirect:"error",signal:AbortSignal.timeout(180_000),
+    method:body?"POST":"GET",redirect:"manual",signal:AbortSignal.timeout(180_000),
     headers:{Authorization:"Bearer "+env.TRIKLZ_API_KEY,"Content-Type":"application/json","Accept":body?.stream?"text/event-stream":"application/json"},
     ...(body?{body:JSON.stringify(body)}:{})
   }); }catch{fail(502,"upstream_unavailable","Сервис ИИ недоступен или превышено время ожидания.");}

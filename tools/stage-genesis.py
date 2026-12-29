@@ -35,7 +35,7 @@ for name in files:
         # No uploads or generation on the Pages activation stand.
         s=s.replace(" if(path!=='activate'&&!bearer)", """ if(path==='chat/completions')throw new ApiError(503,'Генерация отключена на тестовом стенде.')
  if(path!=='activate'&&!bearer)""")
-        start=s.index("  if(path==='activate'&&[400,")
+        start=s.index("  if(path==='activate'&&response.status===400)")
         end=s.index('  throw await serverError(response,path)',start)
         s=s[:start]+"""  if(path==='activate'&&response.status!==429){
    const code=response.status===400?await response.json().then(x=>x?.error,()=>null):null
