@@ -1,7 +1,7 @@
 import {config,issue,all} from './db.js'
 import {flagOK} from '../policy.js'
 const API = "https://triklz27.ru/v1";
-const SITE = "https://codvvex01.github.io";
+const SITE = "https://client-stage.invalid";
 const DAY = 86_400_000;
 const enc = new TextEncoder();
 const dec = new TextDecoder();
