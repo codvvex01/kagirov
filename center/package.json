@@ -1,1 +1,1 @@
-{"private":true,"type":"module","scripts":{"test":"node --test test/*.test.mjs","start":"node test/local.mjs"},"dependencies":{"jose":"6.3.1"}}
+{"private":true,"type":"module","scripts":{"test":"node --test test/*.test.mjs","start":"node test/local.mjs"},"dependencies":{"otpauth":"9.6.0","qrcode-generator":"2.0.4"}}

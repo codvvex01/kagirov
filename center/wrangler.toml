@@ -4,13 +4,12 @@ compatibility_date = "2026-01-15"
 workers_dev = false
 preview_urls = false
 [assets]
+html_handling = "none"
 directory = "./ui"
 binding = "ASSETS"
 run_worker_first = true
 [vars]
 STAGE = "test"
-ACCESS_ISSUER = "https://REPLACE.cloudflareaccess.com"
-ACCESS_AUD = "REPLACE"
 [[d1_databases]]
 binding = "DB"
 database_name = "kgrv-control-stage"

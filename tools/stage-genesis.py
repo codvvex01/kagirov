@@ -14,7 +14,8 @@ for name in sorted(files):
     digest.update(name.encode()+b'\0'+hashlib.sha256((root/name).read_bytes()).digest())
 if len(sys.argv)!=3:raise SystemExit('Pass an isolated API URL ending with /v1/')
 from urllib.parse import urlparse
-api=urlparse(sys.argv[2])
+same=sys.argv[2]=='same-origin'
+api=urlparse('https://stage.invalid/v1/' if same else sys.argv[2])
 assert api.path=='/v1/' and api.hostname and not api.username and not api.password and not api.query and not api.fragment
 assert api.hostname!='kgrv-ai.kagirovvv768.workers.dev' and (api.scheme=='https' or api.scheme=='http' and api.hostname.startswith('127.'))
 digest.update(sys.argv[2].encode())
@@ -28,13 +29,14 @@ for name in files:
         shutil.copyfile(a,b)
         continue
     s=a.read_text()
-    if len(sys.argv)>2 and name in ("ai/api.js","remote.js"):s=s.replace("https://kgrv-ai.kagirovvv768.workers.dev/v1/",sys.argv[2])
+    if len(sys.argv)>2 and name in ("ai/api.js","remote.js"):s=s.replace("https://kgrv-ai.kagirovvv768.workers.dev/v1/","/v1/" if same else sys.argv[2])
     if name=='manifest.webmanifest':
         m=json.loads(s)
         m.update(id='/kgrv-ai-test/',scope='/kgrv-ai-test/',start_url='/kgrv-ai-test/',name='kgrv · Тест',short_name='kgrv Тест')
         s=json.dumps(m,ensure_ascii=False,indent=2)
     if name=='index.html':
-        s=s.replace('https://kgrv-ai.kagirovvv768.workers.dev',api.scheme+'://'+api.netloc)
+        old_api="https://kgrv-ai.kagirovvv768.workers.dev"
+        s=s.replace(" "+old_api,"") if same else s.replace(old_api,api.scheme+'://'+api.netloc)
         s=s.replace('<head>','<head>\n<meta name="robots" content="noindex,nofollow,noarchive">').replace('>kgrv</title>','>kgrv · Тест</title>').replace('content="kgrv"','content="kgrv · Тест"')
     if name=='app.js':
         s=s.replace('const pane=',"""const testRoot=new URL('/kgrv-ai-test/',location.origin)
@@ -57,6 +59,10 @@ const pane=""")
     b.write_text(s)
 assert 'kgrv-ai-test.training' in (out/'core.js').read_text()
 assert 'kgrv-ai-test.chats' in (out/'ai/store.js').read_text()
+if same:
+    for name in ('ai/api.js','remote.js'):
+        content=(out/name).read_text()
+        assert "='/v1/'" in content and 'same-origin' not in content and 'kgrv-ai.kagirovvv768.workers.dev' not in content
 integrity={name:'sha256-'+base64.b64encode(hashlib.sha256((out/name).read_bytes()).digest()).decode()
            for name in files if name!='sw.js'}
 worker=out/'sw.js'

@@ -26,3 +26,11 @@ CREATE INDEX IF NOT EXISTS cc_ai_sub ON usage_logs(subscription_id,created_at);
 CREATE INDEX IF NOT EXISTS cc_activation ON subscriptions(activated_at);
 CREATE INDEX IF NOT EXISTS cc_expiry ON subscriptions(expires_at);
 CREATE INDEX IF NOT EXISTS cc_session ON sessions(subscription_id);
+-- Owner authentication. Old Access sessions have no matching cc_session_auth row.
+CREATE TABLE IF NOT EXISTS cc_identity (id INTEGER PRIMARY KEY CHECK(id=1), login TEXT NOT NULL, salt TEXT NOT NULL, verifier TEXT NOT NULL, seed TEXT NOT NULL, step INTEGER NOT NULL, generation INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS cc_recovery (digest TEXT PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS cc_factor (digest TEXT PRIMARY KEY, generation INTEGER NOT NULL, until INTEGER NOT NULL, pending TEXT);
+CREATE INDEX IF NOT EXISTS cc_factor_end ON cc_factor(until);
+CREATE TABLE IF NOT EXISTS cc_session_auth (sid TEXT PRIMARY KEY, generation INTEGER NOT NULL, deadline INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS cc_throttle (bucket TEXT PRIMARY KEY, hits INTEGER NOT NULL, until INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS cc_throttle_end ON cc_throttle(until);

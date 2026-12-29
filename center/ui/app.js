@@ -1,3 +1,4 @@
+import {proof,newSalt,validatePassword} from './password.js'
 import {draw} from './charts.js'
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)]
 const main=$('#content'),modal=$('dialog'),rail=$('aside')
@@ -39,6 +40,9 @@ function show(title,html){
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
 }
+let expires=0
+const disconnect=globalThis.BroadcastChannel?new BroadcastChannel('kgrv-owner'):null
+if(disconnect)disconnect.onmessage=end
 function clear(){
  locked=true;version++;dispose?.();clearTimeout(timer);close();main.replaceChildren();rail.replaceChildren();$('header').replaceChildren();$('[role=status]').hidden=true;table=config=draft=session=undefined
 }
@@ -46,7 +50,9 @@ function end(){clear();main.innerHTML=box('Сеанс завершён',button('
 async function request(path,data){
  const r=await fetch('/api/'+path,{method:data?'POST':'GET',headers:data?{'Content-Type':'application/json','X-Control':'1'}:{},body:data?JSON.stringify(data):undefined,cache:'no-store',redirect:'error',signal:AbortSignal.timeout(16000)})
  if([401,403].includes(r.status)){end();throw Error('Требуется вход владельца')}
- const result=await r.json()
+ const result=await r.json().catch(()=>({error:'Сервис временно недоступен. Проверьте лимиты Free.'}))
+ const left=Number(r.headers.get('X-Session-Left'))
+ if(left>0&&!locked){expires=Date.now()+left;clearTimeout(timer);timer=setTimeout(end,left)}
  if(!r.ok)throw Error(result.error||'Ошибка сервера')
  if(locked)throw Error('Войдите заново')
  return result
@@ -56,7 +62,7 @@ function params(extra={}){
  return new URLSearchParams({from,to,currency,page,q:query,filter:mode,sort,order,...extra})
 }
 function nav(){
- rail.innerHTML=logo+Object.entries(labels).map(([key,title],i)=>([0,5,9].includes(i)?'<div class="cap">'+({0:'Управление',5:'Продукт',9:'Система'})[i]+'</div>':'')+button('go:'+key,icon(key)+title,key===section?'active':'')).join('')+'<div class="spacer"></div><div class="cap">Владелец · v3.3</div>'+button('logout',icon('logout')+'Выйти')
+ rail.innerHTML=logo+Object.entries(labels).map(([key,title],i)=>([0,5,9].includes(i)?'<div class="cap">'+({0:'Управление',5:'Продукт',9:'Система'})[i]+'</div>':'')+button('go:'+key,icon(key)+title,key===section?'active':'')).join('')+'<div class="spacer"></div><div class="cap">Владелец · v3.3</div>'+button('security',icon('health')+'Безопасность')+button('logout',icon('logout')+'Выйти')
  $('header').innerHTML=button('menu',icon('menu'),'mobile')+'<h1>'+labels[section]+'</h1><div class="spacer"></div>'+tag(session.test?'Тестовая среда':'Владелец',session.test?'':'good')+'<span class="hint"></span>'+button('refresh',icon('reload'))
  $('[data-act=refresh]').title='Обновить';$('[data-act=menu]').title='Меню'
 }
@@ -156,11 +162,14 @@ function form(op,r={},payload){
    const code=command.value.code
    let detail=preview.view?'<pre>'+esc(typeof preview.view==='string'?preview.view:JSON.stringify(preview.view,null,2))+'</pre>':''
    if(op==='news')detail='<h3>'+esc(data.title)+'</h3><p>'+esc(data.body)+'</p>'
-   show('Подтвердите действие','<h3>'+esc(names[op])+'</h3><p>'+esc(command.target)+'</p><p>'+esc(preview.detail)+'</p>'+(code?'<p>'+esc(code)+'</p>':'')+detail+'<p>Причина · '+esc(why)+'</p>'+button('confirm','Подтвердить','primary'))
+   show('Подтвердите действие','<h3>'+esc(names[op])+'</h3><p>'+esc(command.target)+'</p><p>'+esc(preview.detail)+'</p>'+(code?'<p>'+esc(code)+'</p>':'')+detail+'<p>Причина · '+esc(why)+'</p>'+passwordField+button('confirm','Подтвердить','primary'))
    $('[data-act=confirm]').onclick=async ev=>{
     ev.currentTarget.disabled=true
     try{
-     const result=await request('command',{ticket:preview.ticket,command})
+     const pass=$('[name=reauth]',modal)
+     const digest=await proof(pass.value,session.salt)
+     pass.value=''
+     const result=await request('command',{ticket:preview.ticket,command,proof:digest})
      close()
      if(result.codes.length){
       show('Сохраните сейчас','<p>Коды не будут показаны повторно. Передайте их только получателям.</p><pre>'+esc(result.codes.join('\n'))+'</pre>'+button('copyCodes','Скопировать')+' '+button('saveCodes','Скачать'))
@@ -168,7 +177,7 @@ function form(op,r={},payload){
       $('[data-act=saveCodes]').onclick=()=>save(result.codes,'codes')
      }else toast('Изменения применены')
      await load()
-    }catch(err){toast(err.message+' Проверьте журнал перед повтором.')}
+    }catch(err){toast(err.message+' Проверьте журнал перед повтором.');const btn=$('[data-act=confirm]');if(btn)btn.disabled=false}
    }
   }catch(err){toast(err.message);if(ev.submitter)ev.submitter.disabled=false}
  }
@@ -257,14 +266,38 @@ function navigate(){
  section=Object.hasOwn(labels,location.hash.slice(1))?location.hash.slice(1):'dashboard'
  mode=query='';sort='new';order='desc';page=0;window.scrollTo(0,0);load()
 }
+const passwordField='<label>Текущий пароль<input name="reauth" type="password" maxlength="256" autocomplete="current-password" required></label>'
+function account(change){
+ show(change?'Изменить пароль':'Завершить все сеансы','<p>На всех устройствах потребуется заново пройти оба этапа входа.</p><form>'+passwordField+(change?'<label>Новый пароль<input name="password" type="password" required maxlength="256" autocomplete="new-password"></label><label>Повторите пароль<input name="repeat" type="password" required maxlength="256" autocomplete="new-password"></label>':'')+'<button class="primary">Подтвердить</button></form>')
+ $('form',modal).onsubmit=async ev=>{
+  ev.preventDefault()
+  const form=ev.target,b=Object.fromEntries(new FormData(form))
+  const btn=$('button',form)
+  if(btn.disabled)return
+  btn.disabled=true
+  try{
+   const data={proof:await proof(b.reauth,session.salt)}
+   if(change){
+    validatePassword(b.password,b.repeat)
+    if(b.password===b.reauth)throw Error('Выберите другой пароль')
+    data.salt=newSalt()
+    data.next=await proof(b.password,data.salt)
+   }
+   await request(change?'password':'revoke',data)
+   disconnect?.postMessage('logout');clear();location.replace('/')
+  }catch(err){toast(err.message);btn.disabled=false}
+ }
+}
 async function act([k,x,i]){
  if(k==='again')return location.reload()
- if(k==='logout'){
-  const promise=request('logout',{});end()
-  try{await promise}catch{}
-  location.replace('/cdn-cgi/access/logout');return
- }
  if(locked)return
+ if(k==='logout'){
+  await request('logout',{})
+  disconnect?.postMessage('logout');clear();location.replace('/');return
+ }
+ if(k==='security')rail.classList.remove('open')
+ if(k==='security')return show('Безопасность','<p>Сеанс действует до 30 минут. При отсутствии запросов в течение 10 минут вход закроется.</p>'+button('changePass','Изменить пароль')+' '+button('terminate','Завершить все сеансы'))
+ if(k==='changePass'||k==='terminate')return account(k==='changePass')
  if(k==='menu')return rail.classList.toggle('open')
  if(k==='close')return close()
  if(k==='go'){if(x===section)navigate();else location.hash=x;return}
@@ -325,10 +358,10 @@ window.onhashchange=()=>{if(!locked)navigate()}
 window.onpagehide=clear
 window.onpageshow=e=>{if(e.persisted)location.reload()}
 window.addEventListener('offline',end)
-document.addEventListener('visibilitychange',()=>{if(session&&session.until<=Date.now())end()})
+document.addEventListener('visibilitychange',()=>{if(session&&expires<=Date.now())end()})
 try{
  session=await request('session',{})
- timer=setTimeout(end,Math.max(1,session.until-Date.now()))
+
  navigator.serviceWorker?.register('/sw.js',{updateViaCache:'none'}).catch(()=>{})
  navigate()
 }catch{end()}

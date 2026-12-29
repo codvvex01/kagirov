@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {exportJWK,SignJWT,generateKeyPair} from 'jose'
+import {harness,setup} from './auth-harness.mjs'
 import owner,{serve} from '../owner.js'
 import gateway from '../api.js'
 import {day,hash} from '../db.js'
@@ -40,30 +40,25 @@ test('additive D1 migration twice preserves legacy hashes, paid dates and promo 
  const get=()=>['subscriptions','promo_codes','sessions'].map(t=>db.prepare('select * from '+t).all())
  const before=get();migrate();migrate();assert.deepEqual(get(),before)
 })
-test('Access verifies issuer, audience, owner, signed expiry and denies unauthenticated assets',async t=>{
- const {env}=init()
- const {privateKey,publicKey}=await generateKeyPair('RS256')
- const issuer='https://test.cloudflareaccess.com'
- Object.assign(env,{ACCESS_ISSUER:issuer,ACCESS_AUD:'cc',OWNER_EMAIL:'owner@example.invalid',ADMIN_RATE:{limit:()=>({success:true})}})
- const key=await exportJWK(publicKey)
- t.mock.method(globalThis,'fetch',async u=>{assert.equal(String(u),issuer+'/cdn-cgi/access/certs');return Response.json({keys:[{...key,kid:'id'}]})})
- const token=(email=env.OWNER_EMAIL,exp='5m',aud='cc')=>new SignJWT({email}).setProtectedHeader({alg:'RS256',kid:'id'}).setIssuedAt().setExpirationTime(exp).setIssuer(issuer).setAudience(aud).setSubject('subject').sign(privateKey)
- const login=jwt=>owner.fetch(new Request(root+'/api/session',{method:'POST',headers:{'Cf-Access-Jwt-Assertion':jwt,'X-Control':'1',Origin:root}}),env)
- for(const jwt of ['',await token('client@example.invalid'),await token(undefined,1),await token(undefined,'5m','wrong')])assert.equal((await login(jwt)).status,403)
- assert.equal((await owner.fetch(new Request(root+'/'),env)).status,403)
- const r=await login(await token());assert.equal(r.status,200);assert.match(r.headers.get('Set-Cookie'),/HttpOnly; Secure; SameSite=Strict/)
+test('Owner session requires setup, password challenge and second factor. Premium grants nothing',async()=>{
+ const h=harness()
+ for(const path of ['/app.js','/charts.js','/api/users','/api/session']){
+  const r=await h.raw(path,path.endsWith('session')?{}:null,{authorization:'Bearer test-user'})
+  assert.equal(r.status,401)
+ }
+ const r=await setup(h)
+ assert.match(r.headers.get('set-cookie'),/HttpOnly; Secure; SameSite=Strict/)
+ assert.equal((await h.raw('/api/session',{})).status,200)
 })
 test('Session csrf, TTL, logout and no-store',async()=>{
- const {env,db}=init()
- const post=(path,cookie,origin=root)=>serve(new Request(root+'/api/'+path,{method:'POST',headers:{origin,'X-Control':'1',cookie}}),env,who)
- await assert.rejects(post('session','','https://invalid.invalid'),{status:403})
- const r=await post('session',''),cookie=r.headers.get('Set-Cookie').split(';')[0]
- const read=()=>serve(new Request(root+'/api/config',{headers:{cookie}}),env,who)
- assert.match((await read()).headers.get('cache-control'),/no-store/)
- await post('logout',cookie);await assert.rejects(read(),{status:401})
- const c=(await post('session','')).headers.get('Set-Cookie')
- db.exec('UPDATE cc_owner SET until=1')
- await assert.rejects(post('command',c),{status:401})
+ const h=harness()
+ await setup(h)
+ assert.equal((await h.raw('/api/logout',{}, {Origin:'https://invalid.invalid'})).status,403)
+ assert.equal((await h.raw('/api/revoke',{}, {'X-Control':''})).status,403)
+ const r=await h.raw('/api/config')
+ assert.match(r.headers.get('cache-control'),/no-store/)
+ h.db.exec('UPDATE cc_owner SET until=1')
+ assert.equal((await h.raw('/api/command',{})).status,401)
 })
 test('Single-use promo, preview, paid term extension and session preserved',async()=>{
  const {issue,api,prep}=init(),x=await issue()
