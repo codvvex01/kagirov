@@ -1,0 +1,85 @@
+name: kgrv 3.3 · Mobile release
+on:
+  push:
+    branches: [ops-kgrv-33]
+    paths: ['release/**', '.github/workflows/kgrv33.yml']
+permissions: {}
+concurrency:
+  group: kgrv-production-33
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      mode: ${{ steps.intent.outputs.mode }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Isolated rehearsal without credentials or network
+        run: /usr/bin/python3 -I release/selftest.py
+      - name: Accept one owner edit to the command file
+        id: intent
+        env:
+          BEFORE: ${{ github.event.before }}
+          TRIGGER: ${{ github.triggering_actor }}
+        run: |
+          set -eu
+          mode=$(cat release/phase.txt)
+          if [ "$mode" = SAFE ]; then exit 0; fi
+          test "$GITHUB_REPOSITORY" = codvvex01/kagirov
+          test "$GITHUB_ACTOR" = codvvex01
+          test "$TRIGGER" = "$GITHUB_ACTOR"
+          test "$GITHUB_REF" = refs/heads/ops-kgrv-33
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$(git rev-parse HEAD^)" = "$BEFORE"
+          test "$(git diff --name-only "$BEFORE" HEAD)" = release/phase.txt
+          case "$mode" in CHECK|BACKUP|VERIFY|DEPLOY|PUBLISH) ;; *) exit 1 ;; esac
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+  cloudflare:
+    needs: gate
+    if: needs.gate.outputs.mode != ''
+    environment: kgrv-33
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: ${{ needs.gate.outputs.mode }}
+        env:
+          PHASE: ${{ needs.gate.outputs.mode }}
+          GH_TOKEN: ${{ github.token }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_TOKEN: ${{ secrets.CF_TOKEN }}
+          VAULT_KEY: ${{ needs.gate.outputs.mode != 'CHECK' && secrets.VAULT_KEY || '' }}
+          OWNER_KEY: ${{ needs.gate.outputs.mode == 'DEPLOY' && secrets.OWNER_KEY || '' }}
+          SETUP_KEY: ${{ needs.gate.outputs.mode == 'DEPLOY' && secrets.SETUP_KEY || '' }}
+        run: |
+          set -eu
+          test "${RUNNER_DEBUG:-0}" != 1
+          ulimit -c 0
+          /usr/bin/python3 -I release/ship.py "$PHASE"
+  pages:
+    needs: [gate, cloudflare]
+    if: needs.gate.outputs.mode == 'PUBLISH' && needs.cloudflare.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fast-forward the verified commit and check the deployed service worker and resources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: /usr/bin/python3 -I release/ship.py PAGES
