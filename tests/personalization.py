@@ -68,7 +68,7 @@ with sync_playwright() as pw:
     p.mouse.up()
     poll("Math.abs(checkOptics())<.2")
     print('Tokens checked', js("""async()=>{
-      const {fields,applyTheme,presets}=await import('./themes.js?v=kgrv-32-654eb4bbc68cd3f7')
+      const {fields,applyTheme,presets}=await import('./themes.js?v=kgrv-33-23d6f9f5b18fcd07')
       const html=document.documentElement,nav=document.querySelector('#nav .nav-lens')
       const css=getComputedStyle(html)
       for(const [k,[,v]] of Object.entries(fields)){
@@ -174,20 +174,20 @@ with sync_playwright() as pw:
         with p.expect_download() as backup:
             click(button)
         values=js("""async text=>{
-          const {data,put}=await (await import('./backup.js?v=kgrv-32-654eb4bbc68cd3f7')).inspect(text)
+          const {data,put}=await (await import('./backup.js?v=kgrv-33-23d6f9f5b18fcd07')).inspect(text)
           const {audio:a,look:l}=data.settings
           return [l.selected,l.favorites[0],l.recent[0],a.master,a.timers,a.files[0].volume,a.files[0].name,a.events.timer.volume,put[0][1].type]
         }""",backup.value.path().read_text())
         assert values==['Моя тема 1','#0a141e80','#0a141e80',55,60,70,'Личный',50,'audio/wav'],values
     print('OK 13 previews, mute, master, group, file, event volume, custom vibration mock, WAV and both backup formats')
-    js("async()=>await (await import('./core.js?v=kgrv-32-654eb4bbc68cd3f7')).save(true)")
+    js("async()=>await (await import('./core.js?v=kgrv-33-23d6f9f5b18fcd07')).save(true)")
     c.set_offline(True)
     p.reload()
     p.wait_for_selector('#colors')
     assert js('document.documentElement.hasAttribute("data-light")')
     click('[data-tab="4"]')
     js("""async()=>{
-      const {startRest,tick}=await import('./tools.js?v=kgrv-32-654eb4bbc68cd3f7'),{state}=await import('./core.js?v=kgrv-32-654eb4bbc68cd3f7')
+      const {startRest,tick}=await import('./tools.js?v=kgrv-33-23d6f9f5b18fcd07'),{state}=await import('./core.js?v=kgrv-33-23d6f9f5b18fcd07')
       window.startRest=startRest
       window.expire=()=>{state.rest.end=Date.now()-1;tick()}
       startRest(8)
@@ -206,7 +206,7 @@ with sync_playwright() as pw:
     click('.localTone .delete')
     click('#confirm [value=ok]')
     expect(sound).to_have_count(0)
-    assert js("async k=>!(await (await import('./core.js?v=kgrv-32-654eb4bbc68cd3f7')).media(k))",key)
+    assert js("async k=>!(await (await import('./core.js?v=kgrv-33-23d6f9f5b18fcd07')).media(k))",key)
     click('[data-reset]')
     click(close)
     click('#colors')

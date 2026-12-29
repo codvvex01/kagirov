@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {requestDay,receiveDay,convert} from '../ai/daily.js?v=kgrv-32-654eb4bbc68cd3f7'
-import {state} from '../core.js?v=kgrv-32-654eb4bbc68cd3f7'
-import {blank,stamped} from '../daily.js?v=kgrv-32-654eb4bbc68cd3f7'
-import {defaultTask} from '../schedule.js?v=kgrv-32-654eb4bbc68cd3f7'
-import {validateDaily,safeTree} from '../validation.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {requestDay,receiveDay,convert} from '../ai/daily.js?v=kgrv-33-23d6f9f5b18fcd07'
+import {state} from '../core.js?v=kgrv-33-23d6f9f5b18fcd07'
+import {blank,stamped} from '../daily.js?v=kgrv-33-23d6f9f5b18fcd07'
+import {defaultTask} from '../schedule.js?v=kgrv-33-23d6f9f5b18fcd07'
+import {validateDaily,safeTree} from '../validation.js?v=kgrv-33-23d6f9f5b18fcd07'
 const q={content:'Добавь привычку читать вечером'}
 const cmd={version:1,op:'task',name:'Читать',time:'19:30',repeat:'daily'}
 test('Чтение и запись по разным разрешениям, без команд из вложений',()=>{

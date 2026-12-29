@@ -1,6 +1,6 @@
-import {bytes} from './api.js?v=kgrv-32-654eb4bbc68cd3f7'
-import {loadRecord,modifyRecord,memoryFields,preferences} from './store.js?v=kgrv-32-654eb4bbc68cd3f7'
-import {id} from '../core.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {bytes} from './api.js?v=kgrv-33-23d6f9f5b18fcd07'
+import {loadRecord,modifyRecord,memoryFields,preferences} from './store.js?v=kgrv-33-23d6f9f5b18fcd07'
+import {id} from '../core.js?v=kgrv-33-23d6f9f5b18fcd07'
 
 export const categories={
  goals:'Цели',preferences:'Предпочтения',habits:'Привычки',training:'Тренировки',

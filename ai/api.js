@@ -1,6 +1,7 @@
-import {confirmed,sessionChanged,plan} from '../entitlement.js?v=kgrv-32-654eb4bbc68cd3f7'
-import {available,modelFor,levels} from './models.js?v=kgrv-32-654eb4bbc68cd3f7'
-import {token,setToken,forgetToken,maxAnswer} from './store.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {allows} from '../entitlement.js?v=kgrv-33-23d6f9f5b18fcd07'
+import {confirmed,sessionChanged,plan} from '../entitlement.js?v=kgrv-33-23d6f9f5b18fcd07'
+import {available,modelFor,levels} from './models.js?v=kgrv-33-23d6f9f5b18fcd07'
+import {token,setToken,forgetToken,maxAnswer} from './store.js?v=kgrv-33-23d6f9f5b18fcd07'
 
 const origin='https://kgrv-ai.kagirovvv768.workers.dev/v1/'
 const errors={
@@ -59,8 +60,12 @@ async function request(path,bearer,signal,body){
   if(response.status===401&&bearer){await forgetToken(bearer,true);await sessionChanged()}
   if(response.status===403&&bearer&&path==='status')await confirmed(bearer,{active:false})
   // Never reflect raw server errors, including possible credentials, into UI/logs.
+  if(path==='activate'&&response.status===400){
+   const code=await response.json().then(x=>x?.error,()=>null)
+   if(code==='invalid_promo')throw new ApiError(400,'Проверьте промокод. Он может быть недействителен, уже использован или отозван.')
+  }
   if(path==='activate'&&[400,401,403,404,409,410,422].includes(response.status))
-   throw new ApiError(response.status,'Проверьте промокод. Он может быть недействителен, уже использован или отозван.')
+   throw new ApiError(response.status,'Сервис активации отклонил запрос (HTTP '+response.status+'). Проверьте подключение и повторите позже.')
   throw await serverError(response,path)
  }
  return response
@@ -125,13 +130,13 @@ export function validateSelection({status,models},key,model,effort){
  if(!modelFor(key,model)||!models.has(model))throw new ApiError(404,'Модель недоступна. Выберите другую.')
  if(effort&&!models.get(model).includes(effort))throw new ApiError(400,'Уровень мышления недоступен. Измените выбор.')
 }
-export async function generate({key,model,effort,messages,images=[],signal,append,onAccess,verify,onSend}){
+export async function generate({purpose,key,model,effort,messages,images=[],signal,append,onAccess,verify,onSend}){
  const bearer=await token()
  if(!bearer)throw new ApiError(401)
  const access=await inspect(bearer,signal)
  onAccess(access)
  validateSelection(access,key,model,effort)
- const payload={model,messages,stream:true,max_tokens:2048,...(effort?{reasoning_effort:effort}:{})}
+ const payload={...(purpose?{purpose}:{}),model,messages,stream:true,max_tokens:2048,...(effort?{reasoning_effort:effort}:{})}
  if(messages.length>100||bytes(JSON.stringify(payload))>24000)throw new ApiError(413)
  if(images.length){
   if(!access.vision.has(model))throw new ApiError(400,'Сервер не подтвердил поддержку фото. Изображения не отправлены.')
@@ -141,7 +146,7 @@ export async function generate({key,model,effort,messages,images=[],signal,appen
  }
  const body=JSON.stringify(payload)
  await verify?.()
- if(!plan().paid||bearer!==await token())throw new ApiError(401)
+ if(!allows('ai')||purpose==='food'&&!allows('vision')||bearer!==await token())throw new ApiError(401)
  signal.throwIfAborted()
  onSend?.()
  return readReply(await request('chat/completions',bearer,signal,body),model,append)
