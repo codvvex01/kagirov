@@ -73,6 +73,9 @@ export function draw(host,items,keys,period){
   if(drag&&e.pointerType==='mouse')move(drag.start+Math.round((drag.x-e.clientX)*count/c.clientWidth))
   refresh()
  }
+ c.onpointerenter=c.onpointermove
+ c.onmousemove=e=>{if(!drag)c.onpointermove(e)}
+ c.onclick=e=>c.onpointermove(e)
  c.onpointerdown=e=>{drag={x:e.clientX,start};c.setPointerCapture(e.pointerId);c.onpointermove(e)}
  c.onpointerup=c.onpointercancel=()=>{drag=null}
  c.onpointerleave=e=>{if(e.pointerType==='mouse'){hover=-1;refresh()}}
