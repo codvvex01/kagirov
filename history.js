@@ -1,7 +1,7 @@
-import { state, save, today, dateLabel, id, esc, icon, toast, confirmBox } from './core.js?v=kgrv-32-654eb4bbc68cd3f7'
-import { volume, records } from './stats.js?v=kgrv-32-654eb4bbc68cd3f7'
-import { description, target } from './catalog.js?v=kgrv-32-654eb4bbc68cd3f7'
-import { screen, exerciseCount, setCount, clone, editDay, jsonFile } from './editor.js?v=kgrv-32-654eb4bbc68cd3f7'
+import { state, save, today, dateLabel, id, esc, icon, toast, confirmBox } from './core.js?v=kgrv-33-dev-e5aa9b8d02353ec5'
+import { volume, records } from './stats.js?v=kgrv-33-dev-e5aa9b8d02353ec5'
+import { description, target } from './catalog.js?v=kgrv-33-dev-e5aa9b8d02353ec5'
+import { screen, exerciseCount, setCount, clone, editDay, jsonFile } from './editor.js?v=kgrv-33-dev-e5aa9b8d02353ec5'
 
 export const duration = seconds=>{
   const n=Math.max(Math.floor(seconds),0)

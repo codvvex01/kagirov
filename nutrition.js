@@ -1,4 +1,4 @@
-import {number,requireValue as check,fmt,text,isDate,isTime,uid} from './daily.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {number,requireValue as check,fmt,text,isDate,isTime,uid} from './daily.js?v=kgrv-33-dev-e5aa9b8d02353ec5'
 export const nutrients={kcal:'ккал',proteinG:'Белки',fatG:'Жиры',carbsG:'Углеводы'}
 export const keys=Object.keys(nutrients)
 export const totals=list=>Object.fromEntries(keys.map(k=>[k,list.reduce((a,x)=>a+x[k],0)]))

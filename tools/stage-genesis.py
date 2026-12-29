@@ -12,7 +12,13 @@ files=re.findall('"([^"]+)"',sw.split(']')[0])+re.findall("'([^']+)'",sw.split('
 digest=hashlib.sha256(Path(__file__).read_bytes())
 for name in sorted(files):
     digest.update(name.encode()+b'\0'+hashlib.sha256((root/name).read_bytes()).digest())
-version='kgrv-32-test-'+digest.hexdigest()[:16]
+if len(sys.argv)!=3:raise SystemExit('Pass an isolated API URL ending with /v1/')
+from urllib.parse import urlparse
+api=urlparse(sys.argv[2])
+assert api.path=='/v1/' and api.hostname and not api.username and not api.password and not api.query and not api.fragment
+assert api.hostname!='kgrv-ai.kagirovvv768.workers.dev' and (api.scheme=='https' or api.scheme=='http' and api.hostname.startswith('127.'))
+digest.update(sys.argv[2].encode())
+version='kgrv-33-test-'+digest.hexdigest()[:16]
 out.mkdir(parents=True,exist_ok=True)
 (out/'.nojekyll').touch()
 for name in files:
@@ -22,11 +28,13 @@ for name in files:
         shutil.copyfile(a,b)
         continue
     s=a.read_text()
+    if len(sys.argv)>2 and name in ("ai/api.js","remote.js"):s=s.replace("https://kgrv-ai.kagirovvv768.workers.dev/v1/",sys.argv[2])
     if name=='manifest.webmanifest':
         m=json.loads(s)
         m.update(id='/kgrv-ai-test/',scope='/kgrv-ai-test/',start_url='/kgrv-ai-test/',name='kgrv · Тест',short_name='kgrv Тест')
         s=json.dumps(m,ensure_ascii=False,indent=2)
     if name=='index.html':
+        s=s.replace('https://kgrv-ai.kagirovvv768.workers.dev',api.scheme+'://'+api.netloc)
         s=s.replace('<head>','<head>\n<meta name="robots" content="noindex,nofollow,noarchive">').replace('>kgrv</title>','>kgrv · Тест</title>').replace('content="kgrv"','content="kgrv · Тест"')
     if name=='app.js':
         s=s.replace('const pane=',"""const testRoot=new URL('/kgrv-ai-test/',location.origin)
@@ -42,8 +50,8 @@ const pane=""")
     if name in ['backup.js','editor.js']:
         s=s.replace("'FORGE'","'KGRV_AI_TEST'")
     if name=='profile.js':
-        s=s.replace('kgrv · 3.2','kgrv · 3.2 · Тест · отдельные локальные данные')
-    s=s.replace('kgrv-32-654eb4bbc68cd3f7',version)
+        s=s.replace('kgrv · 3.3','kgrv · 3.3 · Тест · отдельные локальные данные')
+    s=s.replace('kgrv-33-dev-e5aa9b8d02353ec5',version)
     if name!='sw.js':
         s=re.sub(r"""(['"])(\.{1,2}/[\w/.-]+\.(?:js|css))\1""",lambda m:m[0] if m[2]=='./sw.js' else m[1]+m[2]+'?v='+version+m[1],s)
     b.write_text(s)

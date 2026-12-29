@@ -67,7 +67,7 @@ def run(p):
     p.evaluate('async()=>await navigator.serviceWorker.ready.then(()=>true)')
     p.reload()
     p.evaluate("""async()=>{
-      const db=await import('./ai/store.js?v=kgrv-32-654eb4bbc68cd3f7')
+      const db=await import('./ai/store.js?v=kgrv-33-dev-e5aa9b8d02353ec5')
       await db.setToken('test-session')
       await db.savePrefs('claude',{model:'claude-sonnet-5',enabled:true,memory:{facts:'сохранить'}})
       await db.savePrefs('chatgpt',{model:'gpt-6-luna'})
@@ -192,7 +192,7 @@ def run(p):
     click('#confirm [value=ok]')
     expect(loc('[data-do=open]')).to_have_count(0)
     assert p.evaluate("""async()=>{
-      const db=await import('./ai/store.js?v=kgrv-32-654eb4bbc68cd3f7')
+      const db=await import('./ai/store.js?v=kgrv-33-dev-e5aa9b8d02353ec5')
       const count=await new Promise(ok=>{
        const req=indexedDB.open('kgrv-ai')
        req.onsuccess=()=>{const r=req.result.transaction('files').objectStore('files').count();r.onsuccess=()=>ok(r.result)}
@@ -240,7 +240,7 @@ def run(p):
     assert len(app.sent)==n
     # More than one history page, equal timestamps and a pinned item.
     assert p.evaluate("""async()=>{
-      const db=await import('./ai/store.js?v=kgrv-32-654eb4bbc68cd3f7')
+      const db=await import('./ai/store.js?v=kgrv-33-dev-e5aa9b8d02353ec5')
       const chats=Array.from({length:86},(_,i)=>({title:'Чат '+i,draft:'',updated:40,
         created:1,messages:[],pinned:i===50,archived:false,effort:'',model:''}))
       await db.importChats('chatgpt',chats)

@@ -1,6 +1,6 @@
-import {id,state} from '../core.js?v=kgrv-32-654eb4bbc68cd3f7'
-import {catalog,modes,weighted,exercise,makeSet} from '../catalog.js?v=kgrv-32-654eb4bbc68cd3f7'
-import {validProgram} from '../editor.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {id,state} from '../core.js?v=kgrv-33-dev-e5aa9b8d02353ec5'
+import {catalog,modes,weighted,exercise,makeSet} from '../catalog.js?v=kgrv-33-dev-e5aa9b8d02353ec5'
+import {validProgram} from '../editor.js?v=kgrv-33-dev-e5aa9b8d02353ec5'
 
 // All indexes address the original snapshot, never a shifting array.
 export class PlanError extends Error{constructor(message){super(message);this.name='PlanError'}}

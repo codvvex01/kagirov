@@ -18,10 +18,10 @@ with sync_playwright() as pw:
  p.reload()
  p.wait_for_selector('#cal')
  assert loc('.intelligence').inner_text()=='kgrv intelligence'
- js("async()=>await (await import('./ai/store.js?v=kgrv-32-654eb4bbc68cd3f7')).setToken('test-session')")
+ js("async()=>await (await import('./ai/store.js?v=kgrv-33-dev-e5aa9b8d02353ec5')).setToken('test-session')")
  def tab(i):click('[data-tab="'+str(i)+'"]')
  def g(s):click('[data-g="'+s+'"]')
- def rows(k):return js("async k=>(await import('./daily.js?v=kgrv-32-654eb4bbc68cd3f7')).rows(k)",k)
+ def rows(k):return js("async k=>(await import('./daily.js?v=kgrv-33-dev-e5aa9b8d02353ec5')).rows(k)",k)
  tab(2)
 
 
@@ -70,7 +70,7 @@ with sync_playwright() as pw:
  click('.sheetClose')
  print('OK 429, 500, invalid JSON, simulated timeout, loss of vision, 401, offline draft, no automatic retry')
  assert js("""async()=>{
-   const {change,data}=await import('./daily.js?v=kgrv-32-654eb4bbc68cd3f7')
+   const {change,data}=await import('./daily.js?v=kgrv-33-dev-e5aa9b8d02353ec5')
    const before=JSON.stringify(data())
    const original=IDBDatabase.prototype.transaction
    IDBDatabase.prototype.transaction=function(names,mode,...args){

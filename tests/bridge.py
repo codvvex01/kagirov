@@ -16,10 +16,10 @@ with sync_playwright() as pw:
  p.reload()
  p.wait_for_selector('#cal')
  assert loc('.intelligence').inner_text()=='kgrv intelligence'
- js("async()=>await (await import('./ai/store.js?v=kgrv-32-654eb4bbc68cd3f7')).setToken('test-session')")
- def rows(k):return js("async k=>(await import('./daily.js?v=kgrv-32-654eb4bbc68cd3f7')).rows(k)",k)
+ js("async()=>await (await import('./ai/store.js?v=kgrv-33-dev-e5aa9b8d02353ec5')).setToken('test-session')")
+ def rows(k):return js("async k=>(await import('./daily.js?v=kgrv-33-dev-e5aa9b8d02353ec5')).rows(k)",k)
 
- js("""async()=>await (await import('./ai/store.js?v=kgrv-32-654eb4bbc68cd3f7')).savePrefs('claude',{model:'claude-sonnet-5',taskWrite:true})""")
+ js("""async()=>await (await import('./ai/store.js?v=kgrv-33-dev-e5aa9b8d02353ec5')).savePrefs('claude',{model:'claude-sonnet-5',taskWrite:true})""")
  app.reply=json.dumps(dict(version=1,op='task',name='Читать',time='19:30',repeat='daily'))
  click('.intelligence')
  def ask():
@@ -42,14 +42,14 @@ with sync_playwright() as pw:
  expect(loc('.aiPlan').last).to_contain_text('Отменено')
  assert not rows('task')
  ask()
- js("async()=>await (await import('./daily.js?v=kgrv-32-654eb4bbc68cd3f7')).change(d=>{d.water=false})")
+ js("async()=>await (await import('./daily.js?v=kgrv-33-dev-e5aa9b8d02353ec5')).change(d=>{d.water=false})")
  click('[data-save]');click('#confirm [value=ok]')
  expect(loc('#notice')).to_contain_text('изменились')
  assert not rows('task')
  print('OK proposal preview, save, offline storage, restart, undo, rejection, stale proposal')
  click('[data-action=back]')
  def consent(flag):
-  js("async flag=>await (await import('./ai/store.js?v=kgrv-32-654eb4bbc68cd3f7')).savePrefs('claude',{foodRead:flag})",flag)
+  js("async flag=>await (await import('./ai/store.js?v=kgrv-33-dev-e5aa9b8d02353ec5')).savePrefs('claude',{foodRead:flag})",flag)
   click('.intelligence')
  consent(True)
  app.reply='Тестовая выборка 98765'

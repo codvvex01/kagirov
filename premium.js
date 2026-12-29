@@ -1,6 +1,8 @@
-import {plan,policies,verifyPlan,lock,paused,restoreStyle} from './entitlement.js?v=kgrv-32-654eb4bbc68cd3f7'
-import {icon,esc,confirmBox} from './core.js?v=kgrv-32-654eb4bbc68cd3f7'
-import {copy} from './ai/clipboard.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {groups,flagOK} from './policy.js?v=kgrv-33-dev-e5aa9b8d02353ec5'
+import {rules,test} from './remote.js?v=kgrv-33-dev-e5aa9b8d02353ec5'
+import {plan,policies,verifyPlan,lock,paused,restoreStyle} from './entitlement.js?v=kgrv-33-dev-e5aa9b8d02353ec5'
+import {icon,esc,confirmBox} from './core.js?v=kgrv-33-dev-e5aa9b8d02353ec5'
+import {copy} from './ai/clipboard.js?v=kgrv-33-dev-e5aa9b8d02353ec5'
 
 const mark='<svg class="prK" viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M1 33 12 3h9L10 33zM19 17 31 3h11L27 19l6 14H22l-5-12z"/></svg>'
 const telegram='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.3 3.2c-.3-.3-.8-.3-1.6 0L2.1 10.4c-1.3.5-1.4 1.2-.3 1.6l4.8 1.5c.8.2 1.3.1 2-.3L18 7c.5-.3.8-.1.4.3l-7.5 6.9c-.7.7-.6 1.4.2 1.9l6.3 4.3c1.3.8 2.1.4 2.4-1.1L22.5 5c.1-.7.1-1.4-.2-1.8Z"/></svg>'
@@ -13,7 +15,7 @@ function line(p){
  return p.paid?'Активна':p.expired?'Срок истёк или доступ отозван':'Бесплатный тариф'
 }
 function term(p){
- if(!p.paid)return '1 программа · 10 фото · 3 темы'
+ if(!p.paid)return 'Программы · '+rules.program+' / Фото · '+rules.photo+' / Темы · '+rules.themes.length
  return p.end===null?'Без ограничения срока':'До '+date(p.end)+' · осталось '+left(p.remaining)
 }
 function details(p){
@@ -34,11 +36,12 @@ export function refreshCard(){
  const check=root.querySelector('[data-recheck]')
  if(check)check.onclick=()=>verifyPlan(true)
 }
-const rows=[
- ['Цена за 30 дней','$0','$12'],['Программы','1','Без лимита'],['Фотодневник','10 фото','Без лимита'],['Темы','3','10 + свои'],
+const rows=()=>[
+
+ ['Цена за '+rules.days+' дн.','$0','$'+rules.price/100],['Программы',rules.program,'Без лимита'],['Фотодневник',rules.photo+' фото','Без лимита'],['Темы',rules.themes.length,'10 + свои'],
  ['Календарь','Базовый','Полный'],['Запись и история','Да','Да'],['Питание вручную','Да','Да'],
- ['Аналитика','Базовая','Полная'],['Звуки','Стандарт','Все + свои'],['Рецепты и фото еды','—','Да'],['Задачи и привычки','—','Да'],
- ['kgrv intelligence','—','17 моделей'],['Резервные копии','Да','Да'],['Офлайн и Liquid Glass','Да','Да']
+ ...Object.entries(groups).map(([k,t])=>[t,flagOK(rules,k,false,test)?'Да':'—',flagOK(rules,k,true,test)?'Да':'—']),
+ ['Резервные копии','Да','Да'],['Офлайн и Liquid Glass','Да','Да']
 ]
 export function premiumContent(){
  const p=plan()
@@ -51,14 +54,14 @@ export function premiumContent(){
  ${[['bolt','kgrv intelligence','17 моделей, память и агент'],['bar','Спорт и питание','Программы, аналитика и фото еды'],['calendar','Ваш ритм','Привычки, задачи, темы и звуки']].map(([i,title,n])=>'<div><i>'+icon(i,20)+'</i><span><b>'+title+'</b><small>'+n+'</small></span></div>').join('')}
  </div>
  <section class="prBuy aiPrice">
- <div class="prPrice"><b>$12</b><span><strong>За 30 дней</strong><small>Без автопродления</small></span></div>
+ <div class="prPrice"><b>$${rules.price/100}</b><span><strong>За ${rules.days} дней</strong><small>Без автопродления</small></span></div>
  <a class="prGet" href="https://t.me/kgrv091" rel="noopener noreferrer" target="_blank" referrerpolicy="no-referrer">${telegram}Получить Premium</a>
  <details class="prCode"><summary>Активировать промокод</summary>
  <form autocomplete="off"><label>Промокод<input name="promo" type="password" maxlength="256" placeholder="Введите код доступа" autocapitalize="off" spellcheck="false" autocomplete="off" required></label><button class="prGet">Активировать</button></form></details>
  <p role="status" class="aiStatus small"></p></section>
  <div class="prHow"><button type="button" class="aiOwner" aria-label="Скопировать имя владельца в Telegram @kgrv091">@kgrv091 ${icon('copy',14)}</button>
  <p>Напишите владельцу в Telegram, оплатите вручную и активируйте полученный промокод.</p></div>
- <details class="prCompare"><summary>Сравнить Free и Premium</summary><table><thead><tr><th>Возможности</th><th>Free</th><th>Premium</th></tr></thead><tbody>${rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table><small>Free действует бессрочно. Доступ к ИИ требует сети. Действуют технические ограничения устройства и поставщика.</small></details>
+ <details class="prCompare"><summary>Сравнить Free и Premium</summary><table><thead><tr><th>Возможности</th><th>Free</th><th>Premium</th></tr></thead><tbody>${rows().map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table><small>Free действует бессрочно. Доступ к ИИ требует сети. Действуют технические ограничения устройства и поставщика.</small></details>
  <div class="prManage" data-manage></div>
  </div>`
 }
@@ -86,7 +89,7 @@ export function bindPremium(root,success){
   status.textContent='Активируем доступ…'
   const timer=new AbortController(),timeout=setTimeout(()=>timer.abort(),20000)
   try{
-   const api=await import('./ai/api.js?v=kgrv-32-654eb4bbc68cd3f7')
+   const api=await import('./ai/api.js?v=kgrv-33-dev-e5aa9b8d02353ec5')
    await api.activate(code,timer.signal)
    form.reset()
    if(!plan().paid)await api.readStatus(timer.signal)
@@ -97,7 +100,7 @@ export function bindPremium(root,success){
    setTimeout(()=>{if(form.isConnected)success()},760)
   }catch(e){
    busy=false;update()
-   status.textContent=e.name==='AbortError'?'Проверьте доступ перед повторной активацией.':(await import('./ai/api.js?v=kgrv-32-654eb4bbc68cd3f7')).errorText(e)
+   status.textContent=e.name==='AbortError'?'Проверьте доступ перед повторной активацией.':(await import('./ai/api.js?v=kgrv-33-dev-e5aa9b8d02353ec5')).errorText(e)
   }finally{clearTimeout(timeout)}
  }
  return update
@@ -122,7 +125,8 @@ export function openPremium(){
 }
 export function offer(key){
  if(document.querySelector('.prShort'))return
- const [title,desc]=policies[key]
+ const [title,defaultText]=policies[key]
+ const desc=rules.flags[key]?.mode==='off'?rules.flags[key].reason:key==='photo'?'Мест в Free · '+rules.photo:defaultText
  const d=popup(`<div class="pr prPrompt"><div class="prLabel">${lock(key)} kgrv premium</div><h2>${esc(title)}</h2><p>${esc(desc)}</p><button class="prGet">Подробнее о Premium</button></div>`,'prShort')
  d.querySelector('.prGet').onclick=()=>{d.close();openPremium()}
 }

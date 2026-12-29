@@ -1,10 +1,10 @@
-import {styled,freeThemes,freeChoice} from './entitlement.js?v=kgrv-32-654eb4bbc68cd3f7'
-import {applyTheme,validLook,presets} from './themes.js?v=kgrv-32-654eb4bbc68cd3f7'
-import {state} from './core.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {styled,freeThemes,freeChoice} from './entitlement.js?v=kgrv-33-dev-e5aa9b8d02353ec5'
+import {applyTheme,validLook,presets} from './themes.js?v=kgrv-33-dev-e5aa9b8d02353ec5'
+import {state} from './core.js?v=kgrv-33-dev-e5aa9b8d02353ec5'
 
 export function freePalette(){
  const look=state.settings.look
- return freeChoice()||freeThemes.find(k=>k===look?.selected&&JSON.stringify(presets[k])===JSON.stringify(look.current))||'Original'
+ return freeChoice()||freeThemes.find(k=>k===look?.selected&&JSON.stringify(presets[k])===JSON.stringify(look.current))||freeThemes[0]
 }
 export function apply(){
  const s=state.settings,r=document.documentElement

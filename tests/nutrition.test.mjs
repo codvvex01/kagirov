@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {portion,recipe,estimation,totals} from '../nutrition.js?v=kgrv-32-654eb4bbc68cd3f7'
+import {portion,recipe,estimation,totals} from '../nutrition.js?v=kgrv-33-dev-e5aa9b8d02353ec5'
 const label={name:'Молоко',unit:'мл',basis:'На 100',energy:'кДж',amount:'125,5',count:2,kcal:418.4,proteinG:4,fatG:'3,5',carbsG:7}
 test('Десятичная запятая, кДж, порции и отсутствие промежуточного округления',()=>{
  const p=portion(label)

@@ -1,0 +1,12 @@
+name = "kgrv-api-stage"
+main = "api.js"
+compatibility_date = "2026-01-15"
+workers_dev = false
+preview_urls = false
+[vars]
+STAGE = "test"
+SITE = "https://codvvex01.github.io"
+[[d1_databases]]
+binding = "DB"
+database_name = "kgrv-control-stage"
+database_id = "REPLACE"
