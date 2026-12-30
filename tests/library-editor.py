@@ -50,9 +50,56 @@ with sync_playwright() as pw:
  sel('[data-star]').first.click()
  sel('[data-menu]').click()
  txt('Скачать иллюстрации')
+ # Synthetic storage pressure, corrupt response of matching size, slow transfer, resume
+ p.evaluate("""()=>{
+  navigator.storage.estimate=async()=>({quota:1,usage:1})
+  const request=window.fetch
+  window.fetch=async (url,options)=>{
+   if(!String(url).endsWith('.webp'))return request(url,options)
+   if(window.fault==='slow')await new Promise(r=>setTimeout(r,1400))
+   const r=await request(url,options)
+   if(window.fault!=='damage')return r
+   const data=new Uint8Array(await r.arrayBuffer())
+   data[data.length-1]^=1
+   return new Response(data,{headers:{'Content-Type':'image/webp'}})
+  }
+ }""")
  txt('Скачать')
+ expect(sel('output')).to_contain_text('Не хватает места')
+ p.evaluate("()=>{delete navigator.storage.estimate;window.fault='damage'}")
+ txt('Продолжить')
+ expect(sel('output')).to_contain_text('Загрузка прервана')
+ p.evaluate("window.fault='slow'")
+ txt('Продолжить')
+ txt('Остановить')
+ expect(sel('output')).to_contain_text('Приостановлено')
+ p.evaluate("window.fault=''")
+ txt('Продолжить')
  p.get_by_text('Загружено · ',exact=False).wait_for()
- back();back();back()
+ back();back()
+ sel('[data-create]').click()
+ sel('[name=title]').fill('Мой вариант')
+ sel('[name=primary]').select_option('bi')
+ sel('[name=tools]').select_option('db')
+ sel('input[type=file]').set_input_files(str(build/'forge-192.png'))
+ sel('[data-photos] img').wait_for()
+ sel('form .primary').click()
+ def manage(name,action):
+  sel('.ex-main').filter(has_text=name).click()
+  sel('[data-actions]').click()
+  txt(action)
+ manage('Мой вариант','Изменить')
+ original=p.evaluate('[core.state.custom.at(-1).id,core.state.custom.at(-1).pics[0]]')
+ sel('[name=title]').fill('После изменения')
+ sel('form .primary').click()
+ manage('После изменения','В архив')
+ txt('Архив')
+ manage('После изменения','Восстановить')
+ sel('.ex-main').filter(has_text='После изменения').wait_for()
+ assert p.evaluate('[core.state.custom.at(-1).id,core.state.custom.at(-1).pics[0]]')==original
+ assert p.evaluate('async()=>!!(await core.media(core.state.custom.at(-1).pics[0]))')
+ print('PASS storage estimate, corrupt WebP, slow transfer, pause, resume, custom edit, archive, restore, photo')
+ back()
  assert p.evaluate('core.state.programs[0].days[0].exercises[0].name')=='Молотки'
  p.evaluate("""async()=>{
   const {startWorkout}=await import('./training.js'+v)

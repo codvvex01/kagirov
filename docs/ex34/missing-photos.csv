@@ -1,0 +1,557 @@
+﻿ID,Название,English,Категория,Фотографий,Кадров иллюстрации,Нужно фото для 2 фаз
+fed-21736251a28ebe61,Жим штанги лёжа,Barbell Bench Press - Medium Grip,Силовые,0,2,2
+fed-94bb9ae4fbcd26d6,Жим гантелей лёжа,Dumbbell Bench Press,Силовые,0,2,2
+fed-23c7512daefaf4bd,Жим гантелей нейтральным хватом лёжа,Dumbbell Bench Press with Neutral Grip,Силовые,0,0,2
+fed-5cf5e4d596387289,Жим гантели одной рукой лёжа,One Arm Dumbbell Bench Press,Силовые,0,0,2
+fed-b61b23bfc7a486d7,Жим штанги на наклонной скамье,Barbell Incline Bench Press - Medium Grip,Силовые,0,2,2
+fed-f7e601c5553cb933,Жим гантелей под углом 30°,Incline Dumbbell Press,Силовые,0,2,2
+fed-ae1e0d311073738b,Наклонный жим гантелей нейтральным хватом,Incline Dumbbell Bench With Palms Facing In,Силовые,0,0,2
+fed-d40ec6ca6f2ec936,Жим штанги головой вниз,Decline Barbell Bench Press,Силовые,0,2,2
+fed-7264c18df3f81bda,Жим гантелей головой вниз,Decline Dumbbell Bench Press,Силовые,0,2,2
+fed-8cd5b353ac2bf1fe,Жим штанги узким хватом,Close-Grip Barbell Bench Press,Силовые,0,2,2
+fed-d4c7ad57ff96f9cf,Жим гантелей узким хватом,Close-Grip Dumbbell Press,Силовые,0,0,2
+fed-7bfa7d02f6a78a1c,Жим EZ-грифа узким хватом,Close-Grip EZ-Bar Press,Силовые,0,0,2
+fed-9ef443ccc7acad77,Жим штанги широким хватом,Wide-Grip Barbell Bench Press,Силовые,0,2,2
+fed-8970f58a6c37342e,Жим вниз головой широким хватом,Wide-Grip Decline Barbell Bench Press,Силовые,0,0,2
+fed-4ee3a1502d63b92c,Жим лёжа в Смите,Smith Machine Bench Press,Силовые,0,0,2
+fed-701fd61044a5c24a,Жим узким хватом в Смите,Smith Machine Close-Grip Bench Press,Силовые,0,0,2
+fed-100af028980582d5,Наклонный жим в Смите,Smith Machine Incline Bench Press,Силовые,0,0,2
+fed-d7ca741dfa6bb2e3,Жим в Смите головой вниз,Smith Machine Decline Press,Силовые,0,0,2
+fed-8cba6330a4f7ec9c,Соревновательный жим лёжа с паузой,Bench Press - Powerlifting,Силовые,0,0,2
+fed-61b84557547a75b3,Жим лёжа с резиновыми петлями на грифе,Bench Press - With Bands,Силовые,0,0,2
+fed-4c3354b7b6814866,Жим лёжа с цепями,Bench Press with Chains,Силовые,0,0,2
+fed-4dcee08d20fab693,Жим штанги с бруска,Board Press,Силовые,0,0,2
+fed-b9aa3894542f6751,Жим лёжа с разгрузкой резиной,Reverse Band Bench Press,Силовые,0,0,2
+fed-121d98055fc04c7e,Жим штанги с упоров,Pin Presses,Силовые,0,0,2
+fed-080bf2d992ea119f,Жим штанги лёжа на полу,Floor Press,Силовые,0,2,2
+fed-dc0c130628864688,Жим с пола с цепями,Floor Press with Chains,Силовые,0,0,2
+fed-b5faa20b83aaf508,Жим гантелей лёжа на полу,Dumbbell Floor Press,Силовые,0,2,2
+fed-2bec245d27582640,Попеременный жим на полу,Alternating Floor Press,Силовые,0,0,2
+fed-b6c77d0d4b6b122c,Жим гири одной рукой с пола,One-Arm Kettlebell Floor Press,Силовые,0,0,2
+fed-ceba3398f3f0982a,Жим от груди в рычажном тренажёре,Leverage Chest Press,Силовые,0,0,2
+fed-0c70165e50e53ac4,Рычажный жим на верх груди,Leverage Incline Chest Press,Силовые,0,2,2
+fed-adfbca1350e717ac,Рычажный жим под углом вниз,Leverage Decline Chest Press,Силовые,0,0,2
+fed-c67042681db85fe0,Жим от груди в тренажёре,Machine Bench Press,Силовые,0,2,2
+fed-f75ee86108c54fa4,Жим в кроссовере,Cable Chest Press,Силовые,0,0,2
+fed-1b9493f96cb22991,Наклонный жим на блоках,Incline Cable Chest Press,Силовые,0,0,2
+fed-ddb29d765ef1544f,Жим от груди на блоках стоя,Standing Cable Chest Press,Силовые,0,2,2
+fed-c9615c9fe47da5a7,Жим Свенда со сжатием дисков,Svend Press,Силовые,0,0,2
+fed-ae5e52bb5c0f4309,Разведение гантелей лёжа,Dumbbell Flyes,Силовые,0,2,2
+fed-f858d67d65cdb53e,Разведение гантелей на наклонной скамье,Incline Dumbbell Flyes,Силовые,0,2,2
+fed-f97cbca7a88b1155,Наклонная разводка с разворотом кистей,Incline Dumbbell Flyes - With A Twist,Силовые,0,0,2
+fed-14b2de6330ab8de3,Разведение гантелей головой вниз,Decline Dumbbell Flyes,Силовые,0,0,2
+fed-88732343910aadab,Разводка одной рукой лёжа,One-Arm Flat Bench Dumbbell Flye,Силовые,0,0,2
+fed-a30f6a02eaa26200,Бабочка в тренажёре,Butterfly,Силовые,0,2,2
+fed-ba7a82a9d3dbc01c,Сведение рук в кроссовере,Cable Crossover,Силовые,0,2,2
+fed-8fa7b3744cb9ca50,Сведение рук снизу вверх в кроссовере,Low Cable Crossover,Силовые,0,2,2
+fed-78e9a823bd42e308,Сведение одной рукой в кроссовере,Single-Arm Cable Crossover,Силовые,0,0,2
+fed-dae790fe718460f7,Сведение блоков на горизонтальной скамье,Flat Bench Cable Flyes,Силовые,0,0,2
+fed-f9b2c9bfef54d3ac,Сведение блоков на наклонной скамье,Incline Cable Flye,Силовые,0,0,2
+fed-38ecf82d5999e0d7,Сведение рук с резинкой,Cross Over - With Bands,Силовые,0,0,2
+fed-45d94106bd20b545,Отжимания,Pushups,Калистеника,0,2,2
+fed-b9961496f7913553,Отжимания с широкой постановкой рук,Push-Up Wide,Калистеника,0,2,2
+fed-b71b5d65cd19b365,Узкие отжимания на трицепс,Push-Ups - Close Triceps Position,Калистеника,0,0,2
+fed-e2d8ec954fd52a69,Отжимания с ногами на скамье,Push-Ups With Feet Elevated,Калистеника,0,2,2
+fed-2ca79db5d4d5a79e,Отжимания с ногами на фитболе,Push-Ups With Feet On An Exercise Ball,Калистеника,0,0,2
+fed-4eb7184929200e23,Отжимания от скамьи,Incline Push-Up,Калистеника,0,2,2
+fed-831c1da6f3d451c8,Узкие отжимания от скамьи,Incline Push-Up Close-Grip,Калистеника,0,0,2
+fed-f3c4f3fb899df332,Широкие отжимания от скамьи,Incline Push-Up Wide,Калистеника,0,0,2
+fed-6cac79db7dc15741,Обратный хват в отжиманиях от опоры,Incline Push-Up Reverse Grip,Калистеника,0,0,2
+fed-80cb9fe4ab30c465,Отжимания на одной руке,Single-Arm Push-Up,Калистеника,0,0,2
+fed-f392a6e37f58cdae,Отжимания в петлях TRX,Suspended Push-Up,Калистеника,0,0,2
+fed-9f39a0c7e26a9919,Отжимания с переходом в боковую планку,Push Up to Side Plank,Калистеника,0,0,2
+kg-knees,Отжимания с колен,Knee push up,Калистеника,0,2,2
+kg-wall,Отжимания от стены,Wall push up,Калистеника,0,2,2
+kg-diamond,Алмазные отжимания,Diamond push up,Калистеника,0,2,2
+kg-ringpush,Отжимания на кольцах,Ring push up,Калистеника,0,0,2
+fed-aa72e0b68cb74eb5,Отжимания на брусьях,Dips - Triceps Version,Калистеника,0,2,2
+fed-927e043c5f3c00ac,Отжимания на брусьях с наклоном вперёд,Dips - Chest Version,Калистеника,0,0,2
+fed-c8cfcf7b4dad1767,Отжимания на кольцах в упоре,Ring Dips,Калистеника,0,0,2
+fed-4a7e0804a622915a,Обратные отжимания от скамьи,Bench Dips,Калистеника,0,2,2
+fed-ce0b555b668b4508,Обратные отжимания с грузом,Weighted Bench Dip,Калистеника,0,0,2
+kg-wdip,Отжимания на брусьях с весом,Weighted dip,Калистеника,0,0,2
+kg-gdip,Отжимания в гравитроне,Assisted dip,Калистеника,0,2,2
+fed-c2156aa92741349f,Армейский жим,Standing Military Press,Силовые,0,2,2
+fed-a35fcd8c7b382822,Жим штанги сидя,Seated Barbell Military Press,Силовые,0,0,2
+fed-b32f51631d23f099,Жим гантелей сидя,Seated Dumbbell Press,Силовые,0,0,2
+fed-4de3e5f55e9541ad,Жим гантелей стоя,Standing Dumbbell Press,Силовые,0,0,2
+fed-efb17b3db14be444,Жим Арнольда с разворотом ладоней от себя,Arnold Dumbbell Press,Силовые,0,0,2
+fed-a06dd4c23ab6c423,Жим гантели одной рукой над головой,Dumbbell One-Arm Shoulder Press,Силовые,0,2,2
+fed-451e5d24e00d93c4,Попеременный жим гантелей стоя,Standing Alternating Dumbbell Press,Силовые,0,0,2
+fed-7ec2d6f8fd50ffa0,Одноручный жим гантели нейтральным хватом,Standing Palm-In One-Arm Dumbbell Press,Силовые,0,0,2
+fed-772738d45b92034a,Жим гантелей нейтральным хватом над головой,Standing Palms-In Dumbbell Press,Силовые,0,0,2
+fed-f4f4e023523a5fd5,Жим вверх в Смите,Smith Machine Overhead Shoulder Press,Силовые,0,2,2
+fed-71dc7774cd0a32db,Жим плечами в тренажёре,Machine Shoulder (Military) Press,Силовые,0,2,2
+fed-97cdb9114a59006a,Вертикальный рычажный жим,Leverage Shoulder Press,Силовые,0,0,2
+fed-7ddeefb066c7c279,Жим вверх на блоках,Cable Shoulder Press,Силовые,0,0,2
+fed-9b747d43c06f949f,Жим на блоках сидя,Seated Cable Shoulder Press,Силовые,0,0,2
+fed-0810db9587c3eaf2,Попеременный жим на блоках,Alternating Cable Shoulder Press,Силовые,0,0,2
+fed-be63daac218ef08c,Жим вверх с резинкой,Shoulder Press - With Bands,Силовые,0,2,2
+fed-2306905b71d1d0e3,Попеременный жим гирь,Alternating Kettlebell Press,Силовые,0,0,2
+fed-0190412977e38e2b,Жим двух гирь стоя,Two-Arm Kettlebell Military Press,Силовые,0,0,2
+fed-8e84af83596597a6,Жим Арнольда с гирей,Kettlebell Arnold Press,Силовые,0,0,2
+fed-c1468863f40362d6,Жим гири сидя,Kettlebell Seated Press,Силовые,0,0,2
+fed-65054f1297a8b375,Попеременный встречный жим гирь,Kettlebell Seesaw Press,Силовые,0,0,2
+kg-land,Жим одной рукой в лэндмайне,Landmine press,Силовые,0,2,2
+fed-58c6fb4958f7dc37,Махи в стороны,Side Lateral Raise,Силовые,0,2,2
+fed-25a5c310a741ef55,Махи с гантелями сидя,Seated Side Lateral Raise,Силовые,0,0,2
+fed-2f23b50750fde13c,Отведение одной руки с гантелью,One-Arm Side Laterals,Силовые,0,0,2
+fed-805b04ac1027ecc3,Махи гантелью лёжа на боку,Lying One-Arm Lateral Raise,Силовые,0,0,2
+fed-5accccb56bd8db3a,Отведение плеча на наклонной скамье,One-Arm Incline Lateral Raise,Силовые,0,0,2
+fed-625776fd445cf446,Разведение рук с резинкой,Lateral Raise - With Bands,Силовые,0,2,2
+fed-0671529f110cbd8d,Махи в блоке,Standing Low-Pulley Deltoid Raise,Силовые,0,2,2
+fed-3ddcda795746c1aa,Махи в стороны на блоках сидя,Cable Seated Lateral Raise,Силовые,0,0,2
+fed-44ca10708d3ab0e3,Частичные махи в стороны,Power Partials,Силовые,0,0,2
+fed-670cc37d530221e3,Подъём гантелей в плоскости лопатки,Dumbbell Scaption,Силовые,0,2,2
+kg-latmach,Отведение плеч в тренажёре,Machine lateral raise,Силовые,0,2,2
+fed-55c6e07689851374,Подъём рук перед собой на блоке,Front Cable Raise,Силовые,0,2,2
+fed-8a526dadc0e75e40,Попеременный подъём гантелей перед собой,Front Dumbbell Raise,Силовые,0,0,2
+fed-439f422d120acc72,Подъём диска перед собой,Front Plate Raise,Силовые,0,2,2
+fed-828bfd4d5c19ebfa,Подъём двух гантелей перед собой,Front Two-Dumbbell Raise,Силовые,0,0,2
+fed-46a70d91c563695f,Подъём одной гантели двумя руками,Single Dumbbell Raise,Силовые,0,0,2
+fed-10686839d92628e5,Разведения на задние дельты,Reverse Machine Flyes,Силовые,0,2,2
+fed-aa2536c5bfe359ae,Разведение гантелей в наклоне,Reverse Flyes,Силовые,0,2,2
+fed-a254c894e3533929,Разведение гантелей в наклоне сидя,Seated Bent-Over Rear Delt Raise,Силовые,0,0,2
+fed-d9ec09e55ed5e7e4,Разведение в наклоне с опорой лбом,Bent Over Dumbbell Rear Delt Raise With Head On Bench,Силовые,0,0,2
+fed-dc550f7f2b5e321e,Обратное разведение в кроссовере,Cable Rear Delt Fly,Силовые,0,0,2
+fed-ea68f0edc2eb1a26,Разведение в наклоне с нижнего блока,Bent Over Low-Pulley Side Lateral,Силовые,0,0,2
+fed-66350623da6de590,Разведение резинки перед грудью,Band Pull Apart,Силовые,0,2,2
+fed-e8a309173bfddffa,Обратная разводка с закреплённой лентой,Back Flyes - With Bands,Силовые,0,0,2
+fed-6e5cefba5ad4d0f8,Тяга верхнего блока широким хватом,Wide-Grip Lat Pulldown,Силовые,0,0,2
+fed-495e493de87de12f,Тяга верхнего блока узким хватом,Close-Grip Front Lat Pulldown,Силовые,0,2,2
+fed-e3d2f62cddc17774,Тяга верхнего блока обратным хватом,Underhand Cable Pulldowns,Силовые,0,2,2
+fed-74c916bbc1e7f765,Тяга верхнего блока с V-рукоятью,V-Bar Pulldown,Силовые,0,0,2
+fed-a710d63dda0ead63,Тяга верхнего блока одной рукой,One Arm Lat Pulldown,Силовые,0,0,2
+fed-f7d656f551c62314,Одноручная тяга блока с колена,Kneeling Single-Arm High Pulley Row,Силовые,0,0,2
+fed-4b9c25cf5493e80f,Тяга верхнего блока с колен,Kneeling High Pulley Row,Силовые,0,0,2
+kg-lat,Тяга верхнего блока,Lat pulldown,Силовые,0,2,2
+fed-e62327377db86465,Подтягивания,Pullups,Калистеника,0,2,2
+fed-0f54f3e8b1aef7f7,Подтягивания обратным хватом,Chin-Up,Калистеника,0,2,2
+fed-609e2874dc1510f5,Подтягивания с отягощением,Weighted Pull Ups,Калистеника,0,0,2
+fed-980190bb01cbf48f,Подтягивания с резиной,Band Assisted Pull-Up,Калистеника,0,0,2
+fed-2b9392e17bb4452f,Подтягивания разнохватом,Mixed Grip Chin,Калистеника,0,0,2
+fed-184b8146b0c1d917,Подтягивания на одной руке,One Arm Chin-Up,Калистеника,0,0,2
+fed-f6616e8380d18688,Подтягивания с переносом из стороны в сторону,Side To Side Chins,Калистеника,0,0,2
+fed-b7b71c0b97c59417,Подтягивания на V-рукояти,V-Bar Pullup,Калистеника,0,0,2
+fed-008152e37d173048,Подтягивания до груди по Жиронде,Gironda Sternum Chins,Калистеника,0,0,2
+kg-gravpull,Подтягивания в гравитроне,Assisted pull up,Калистеника,0,2,2
+kg-neutral,Подтягивания нейтральным хватом,Neutral grip pull up,Калистеника,0,2,2
+kg-ringpull,Подтягивания на кольцах,Ring pull up,Калистеника,0,0,2
+fed-5b626a6da0e8c8f1,Тяга штанги в наклоне,Bent Over Barbell Row,Силовые,0,2,2
+fed-9f06ecd0c8e8685f,Тяга штанги в наклоне обратным хватом,Reverse Grip Bent-Over Rows,Силовые,0,2,2
+fed-01d0d0f38c7db7ff,Тяга в наклоне в Смите,Smith Machine Bent Over Row,Силовые,0,2,2
+fed-2490715d9730be3b,Тяга гантели в наклоне,One-Arm Dumbbell Row,Силовые,0,2,2
+fed-0c77d209ac952d68,Тяга двух гантелей в наклоне,Bent Over Two-Dumbbell Row,Силовые,0,0,2
+fed-cd5b7281d2844f33,Тяга двух гантелей нейтральным хватом в наклоне,Bent Over Two-Dumbbell Row With Palms In,Силовые,0,0,2
+fed-8f4625d138279edf,Тяга гантелей с опорой грудью,Dumbbell Incline Row,Силовые,0,2,2
+fed-7da1f424762f88bb,Тяга штанги на наклонной скамье,Incline Bench Pull,Силовые,0,0,2
+fed-426f00b07999a622,Тяга изогнутого грифа лёжа на скамье,Lying Cambered Barbell Row,Силовые,0,0,2
+fed-ce6447c03e5596c0,Тяга Т-грифа за рукоять,T-Bar Row with Handle,Силовые,0,2,2
+fed-94fda689ce7c2c3c,Тяга Т-грифа с опорой грудью,Lying T-Bar Row,Силовые,0,2,2
+fed-8f277dd0c1694d13,Тяга конца штанги одной рукой,Bent Over One-Arm Long Bar Row,Силовые,0,0,2
+fed-a9582d9a02fb7de7,Тяга конца штанги двумя руками,Bent Over Two-Arm Long Bar Row,Силовые,0,0,2
+fed-5f30d66c13abb0d3,Горизонтальная тяга блока,Seated Cable Rows,Силовые,0,2,2
+fed-82dd1806b45a1b37,Тяга нижнего блока одной рукой сидя,Seated One-arm Cable Pulley Rows,Силовые,0,0,2
+fed-a67dc740dab0d742,Тяга блока с возвышения,Elevated Cable Rows,Силовые,0,0,2
+fed-6edb7a5269bb85f9,Независимая рычажная тяга,Leverage Iso Row,Силовые,0,0,2
+fed-c04826207902deb0,Рычажная тяга сверху,Leverage High Row,Силовые,0,0,2
+fed-1e95acc75487d5f2,Попеременная тяга гирь в наклоне,Alternating Kettlebell Row,Силовые,0,0,2
+fed-f1152bb254b82eab,Тяга гири одной рукой,One-Arm Kettlebell Row,Силовые,0,2,2
+fed-96bbbbeb9d9acf05,Тяга двух гирь к поясу,Two-Arm Kettlebell Row,Силовые,0,0,2
+fed-318e998170f8d374,Попеременная тяга в упоре лёжа,Alternating Renegade Row,Силовые,0,0,2
+kg-hrow,Горизонтальная тяга,Machine seated row,Силовые,0,2,2
+kg-bandrow,Тяга резинки к поясу,Resistance band row,Силовые,0,2,2
+fed-1ce9a06fc4b290c9,Австралийские подтягивания,Inverted Row,Калистеника,0,2,2
+fed-b1acd5cb9aadc854,Австралийские подтягивания в петлях,Inverted Row with Straps,Калистеника,0,2,2
+kg-ringrow,Горизонтальная тяга на кольцах,Ring row,Калистеника,0,0,2
+fed-bcf3255d10d20cdc,Шраги со штангой,Barbell Shrug,Силовые,0,2,2
+fed-0b1cb35f3f7f13d5,Шраги со штангой за спиной,Barbell Shrug Behind The Back,Силовые,0,0,2
+fed-5ed42a422bb04e53,Шраги с гантелями,Dumbbell Shrug,Силовые,0,2,2
+fed-c5ea5dc6f456cacc,Шраги на блоке,Cable Shrugs,Силовые,0,0,2
+fed-33bef3fa92a3af3b,Шраги в рычажном тренажёре,Leverage Shrug,Силовые,0,0,2
+fed-531dd5398555af98,Шраги за спиной в Смите,Smith Machine Behind the Back Shrug,Силовые,0,0,2
+fed-cb04287c947b7248,Сгибание рук со штангой,Barbell Curl,Силовые,0,2,2
+fed-580c673783c0c6ba,Сгибание со штангой узким хватом,Close-Grip Standing Barbell Curl,Силовые,0,0,2
+fed-26852b8e0e447738,Сгибание со штангой широким хватом,Wide-Grip Standing Barbell Curl,Силовые,0,0,2
+fed-6570409eacc0ca78,Сгибание рук с EZ-грифом,EZ-Bar Curl,Силовые,0,2,2
+fed-5047f80e8b806444,Сгибание узким хватом с EZ-грифом,Close-Grip EZ Bar Curl,Силовые,0,0,2
+fed-2a1cff079b1e421d,Сгибание с EZ-грифом и резиной,Close-Grip EZ-Bar Curl with Band,Силовые,0,0,2
+fed-6db3498680665fc7,Сгибание рук с гантелями,Dumbbell Bicep Curl,Силовые,0,2,2
+fed-c4897cd6bed6c084,Попеременные сгибания с гантелями,Dumbbell Alternate Bicep Curl,Силовые,0,2,2
+fed-4fe643b7397acdfa,Сгибание с гантелями на наклонной скамье,Incline Dumbbell Curl,Силовые,0,2,2
+fed-ff9a782d31859ab0,Сгибания на наклонной с разведением предплечий,Incline Inner Biceps Curl,Силовые,0,0,2
+fed-a84cfc1dfca235f4,Сгибания с гантелями сидя,Seated Dumbbell Curl,Силовые,0,2,2
+fed-19b43d61a75a7f97,Сгибания сидя с локтями у боков и кистями наружу,Seated Dumbbell Inner Biceps Curl,Силовые,0,0,2
+fed-1f8f918d34a2aac8,Концентрированные сгибания с опорой на бедро,Concentration Curls,Силовые,0,0,2
+fed-7d832d5557d2a3eb,Концентрированные сгибания стоя,Standing Concentration Curl,Силовые,0,0,2
+fed-e10446a423e43959,Сгибания с гантелями лёжа грудью на скамье,Dumbbell Prone Incline Curl,Силовые,0,0,2
+fed-583ae142de2ef532,Сгибания со штангой лёжа грудью на скамье,Barbell Curls Lying Against An Incline,Силовые,0,0,2
+fed-1b268eb5669d4453,Сгибания с гантелями лёжа на спине,Lying Supine Dumbbell Curl,Силовые,0,0,2
+fed-36f6158913a5612b,Молотки,Hammer Curls,Силовые,0,2,2
+fed-aa7f2faa3d30af9f,Попеременные молотки,Alternate Hammer Curl,Силовые,0,0,2
+fed-f1ff06f0b51e2556,Перекрёстные молотки,Cross Body Hammer Curl,Силовые,0,2,2
+fed-a8590fa77a677129,Молотки на наклонной скамье,Incline Hammer Curls,Силовые,0,0,2
+fed-90a570a5ca38ccb9,Молотки с канатом на блоке,Cable Hammer Curls - Rope Attachment,Силовые,0,2,2
+fed-189d90207e20512a,Молотки на скамье Скотта,Preacher Hammer Dumbbell Curl,Силовые,0,0,2
+fed-c27d722ad6f8bb0d,Сгибание со штангой на скамье Скотта,Preacher Curl,Силовые,0,0,2
+fed-30ebd1a24f274b92,Сгибание одной рукой на скамье Скотта,One Arm Dumbbell Preacher Curl,Силовые,0,0,2
+fed-4d4877a485be2e16,Сгибание двух гантелей на скамье Скотта,Two-Arm Dumbbell Preacher Curl,Силовые,0,0,2
+fed-bf1c5a4b737551cd,Сгибание на скамье Скотта с блоком,Cable Preacher Curl,Силовые,0,0,2
+fed-487dd68929fbebf6,Сгибание рук в тренажёре,Machine Bicep Curl,Силовые,0,0,2
+fed-3b839f7cfdc8f374,Сгибание в тренажёре Скотта,Machine Preacher Curls,Силовые,0,2,2
+fed-f7af96d8812657a7,Сгибание рук на нижнем блоке,Standing Biceps Cable Curl,Силовые,0,2,2
+fed-b2c20d4b2453e823,Сгибание одной руки на блоке,Standing One-Arm Cable Curl,Силовые,0,2,2
+fed-4c5c30ac3bc76cdd,Сгибание рук на верхних блоках,High Cable Curls,Силовые,0,0,2
+fed-1044982597fb4d69,Сгибание рук на блоке лёжа,Lying Cable Curl,Силовые,0,0,2
+fed-c5dd7bbbb3346b9b,Сгибание штанги хватом сверху,Reverse Barbell Curl,Силовые,0,2,2
+fed-e7ad4de9317a30c8,Обратное сгибание на скамье Скотта,Reverse Barbell Preacher Curls,Силовые,0,0,2
+fed-57c7fd48f2661119,Сгибание хватом сверху на блоке,Reverse Cable Curl,Силовые,0,0,2
+fed-d89ae72593b202bb,Сгибание гантелей хватом сверху,Standing Dumbbell Reverse Curl,Силовые,0,0,2
+kg-bandcurl,Сгибание рук с резинкой,Band curl,Силовые,0,2,2
+kg-wcurl,Сгибание рук с W-грифом,W bar curl,Силовые,0,0,2
+fed-18e6f7198a768010,Французский жим EZ-грифа лёжа,EZ-Bar Skullcrusher,Силовые,0,0,2
+fed-7a5f9bd09ec00f5f,Французский жим штанги лёжа,Lying Triceps Press,Силовые,0,0,2
+fed-3f9451a9d099e3fe,Французский жим за голову лёжа,Lying Close-Grip Barbell Triceps Extension Behind The Head,Силовые,0,0,2
+fed-02bba023c04d20f8,Французский жим гантелей лёжа,Lying Dumbbell Tricep Extension,Силовые,0,2,2
+fed-a958853353b1603e,Французский жим гантелей вниз головой,Decline Dumbbell Triceps Extension,Силовые,0,0,2
+fed-b8ef03499f811129,Французский жим EZ-грифа вниз головой,Decline EZ Bar Triceps Extension,Силовые,0,0,2
+fed-9bda0157e56f9f5d,Французский жим штанги на наклонной скамье,Incline Barbell Triceps Extension,Силовые,0,0,2
+fed-1c42b3f8f3f307e2,Французский жим стоя со штангой,Standing Overhead Barbell Triceps Extension,Силовые,0,0,2
+fed-97dc915b9c18a6af,Разгибание гантели из-за головы стоя,Standing Dumbbell Triceps Extension,Силовые,0,2,2
+fed-6a49bd30fefe07e8,Разгибание одной руки с гантелью стоя над головой,Standing One-Arm Dumbbell Triceps Extension,Силовые,0,0,2
+fed-fd223bdcd7d9cfd8,Французский жим сидя с гантелью,Seated Triceps Press,Силовые,0,0,2
+fed-f95cf04f6b92bbdb,Разгибание рук с гирей из-за головы,Kettlebell Overhead Triceps Extension,Силовые,0,0,2
+fed-d4b2fbd21e603b9a,Французский жим с резинкой,Band Skull Crusher,Силовые,0,0,2
+fed-4f889ac026e0caf0,Быстрое разгибание рук с резиной над головой,Speed Band Overhead Triceps,Силовые,0,0,2
+fed-e68b25c2488899b8,Разгибание рук в блоке,Triceps Pushdown,Силовые,0,2,2
+fed-2c67a968a2d923a2,Разгибание рук с канатом,Triceps Pushdown - Rope Attachment,Силовые,0,0,2
+fed-595e14ddd41cc9f0,Разгибание рук с V-рукоятью,Triceps Pushdown - V-Bar Attachment,Силовые,0,0,2
+fed-efa89ab24c5124be,Разгибание рук на блоке обратным хватом,Reverse Grip Triceps Pushdown,Силовые,0,0,2
+fed-b3a24519378ad6b1,Разгибание одной руки на верхнем блоке,Cable One Arm Tricep Extension,Силовые,0,0,2
+fed-d4a7bf2adf0268e5,Разгибание одной руки с нижнего блока,Standing Low-Pulley One-Arm Triceps Extension,Силовые,0,0,2
+fed-cbb7aa38767e916d,Разгибание рук из-за головы в блоке,Cable Rope Overhead Triceps Extension,Силовые,0,2,2
+fed-a4a4b85ad38fa86b,Разгибание на блоке на наклонной скамье,Cable Incline Triceps Extension,Силовые,0,0,2
+fed-ff29abb176b4aacc,Разгибание на блоке лёжа,Cable Lying Triceps Extension,Силовые,0,0,2
+fed-d8f3f7c79ee71023,Разгибание рук на блоке с колен,Kneeling Cable Triceps Extension,Силовые,0,0,2
+fed-c66a361559ed858e,Разгибание рук в тренажёре,Machine Triceps Extension,Силовые,0,0,2
+fed-fc162ccd01e639cc,Разгибание одной руки в наклоне стоя,Standing Bent-Over One-Arm Dumbbell Triceps Extension,Силовые,0,0,2
+fed-7ca8c4995264da65,Разгибание двух рук в наклоне стоя,Standing Bent-Over Two-Arm Dumbbell Triceps Extension,Силовые,0,0,2
+fed-8092112386543e07,Разгибание одной руки сидя в наклоне,Seated Bent-Over One-Arm Dumbbell Triceps Extension,Силовые,0,0,2
+fed-fe7aaef4909154fd,Разгибание двух рук сидя в наклоне,Seated Bent-Over Two-Arm Dumbbell Triceps Extension,Силовые,0,0,2
+fed-01085a48e3186a7b,Разгибание одной руки с гантелью ладонью вниз,One Arm Pronated Dumbbell Triceps Extension,Силовые,0,0,2
+fed-6e4e18087e147d4f,Разгибание одной руки с гантелью ладонью вверх,One Arm Supinated Dumbbell Triceps Extension,Силовые,0,0,2
+fed-0c424bff4cceffa3,Приседания со штангой,Barbell Squat,Силовые,0,2,2
+fed-65940a953d93eb87,Глубокий присед со штангой,Barbell Full Squat,Силовые,0,0,2
+fed-fa6a8e850e816efe,Присед со штангой с узкой постановкой ног,Narrow Stance Squats,Силовые,0,0,2
+fed-a56837c24bd8dd4e,Присед со штангой с широкой постановкой ног,Wide Stance Barbell Squat,Силовые,0,0,2
+fed-bce3e3a23128c34b,Фронтальные приседания со штангой,Front Barbell Squat,Силовые,0,2,2
+fed-454f11d2954ab9dc,Фронтальный присед без удержания руками,Frankenstein Squat,Силовые,0,0,2
+fed-628ff10bec3e1d8d,Фронтальный присед до скамьи,Front Barbell Squat To A Bench,Силовые,0,0,2
+fed-0e84967ad69b3021,Присед со штангой до скамьи,Barbell Squat To A Bench,Силовые,0,0,2
+fed-bc96e223b4fd85c5,Присед на ящик,Box Squat,Силовые,0,2,2
+fed-feed25c1eb2dc817,Присед на ящик с резиновыми петлями на грифе,Box Squat with Bands,Силовые,0,0,2
+fed-883cbf374f74e344,Присед на ящик с цепями,Box Squat with Chains,Силовые,0,0,2
+fed-0113b479091aa1d6,Присед со штангой и резиновыми петлями,Squat with Bands,Силовые,0,0,2
+fed-2e20e029c9e0126f,Присед со штангой и цепями,Squat with Chains,Силовые,0,0,2
+fed-be25ce0dfdf2684f,Приседания с резинкой,Squats - With Bands,Силовые,0,0,2
+fed-0cb4fa768a4b9d57,Присед Зерхера со штангой на сгибах локтей,Zercher Squats,Силовые,0,0,2
+fed-2f8e8608610a8b83,Присед со штангой над головой,Overhead Squat,Силовые,0,2,2
+fed-040341259bd87bb9,Фронтальный присед с двумя гирями,Front Squats With Two Kettlebells,Силовые,0,0,2
+fed-b5c618ef49bb7c27,Приседания с гирей,Goblet Squat,Силовые,0,2,2
+fed-ef95231f60b83e84,Присед с гантелями,Dumbbell Squat,Силовые,0,2,2
+fed-6630f7a590ecea5b,Присед с гантелями до скамьи,Dumbbell Squat To A Bench,Силовые,0,0,2
+fed-e5b0fc04210329e6,Присед плие с гантелью,Plie Dumbbell Squat,Силовые,0,0,2
+fed-2e7eadc747c48f98,Приседания без веса,Bodyweight Squat,Силовые,0,2,2
+fed-fa3c98ac7011e534,Приседания на стул,Chair Squat,Силовые,0,0,2
+fed-4d516c611304ca3c,Присед на одной ноге на высокий ящик,Single-Leg High Box Squat,Силовые,0,0,2
+fed-c9134d043ebfc9c1,Пистолет с гирей,Kettlebell Pistol Squat,Силовые,0,0,2
+fed-37823d7aa4c3c1b7,Приседания в Смите,Smith Machine Squat,Силовые,0,2,2
+fed-8cc2a10a61e7d648,Пистолет в Смите,Smith Machine Pistol Squat,Силовые,0,0,2
+fed-76a66305071601dc,Гакк-приседания,Hack Squat,Силовые,0,0,2
+fed-1e41aa43b4ea7994,Узкий гакк-присед,Narrow Stance Hack Squats,Силовые,0,0,2
+kg-vsquat,V-Squat,V squat,Силовые,0,0,2
+kg-super,Super Squat,Super squat,Силовые,0,0,2
+kg-belt,Поясной присед,Belt squat,Силовые,0,0,2
+kg-safety,Присед с безопасным грифом,Safety bar squat,Силовые,0,0,2
+kg-pistol,Присед на одной ноге,Pistol squat,Силовые,0,2,2
+kg-trx,Присед в петлях,TRX squat,Силовые,0,2,2
+fed-be010510d9e5199a,Выпады со штангой,Barbell Lunge,Силовые,0,2,2
+fed-3e9b169b9d12d938,Выпады в ходьбе со штангой,Barbell Walking Lunge,Силовые,0,0,2
+fed-096992381864dad2,Выпады с гантелями,Dumbbell Lunges,Силовые,0,2,2
+fed-1148a3d41891afbc,Выпады с гантелями назад,Dumbbell Rear Lunge,Силовые,0,2,2
+fed-b70d493c55a7130a,Выпады в ходьбе без веса,Bodyweight Walking Lunge,Силовые,0,0,2
+fed-f14dd16ec57e07d8,Обратные выпады с возвышения,Elevated Back Lunge,Силовые,0,0,2
+fed-9b0798a54822cda0,Сплит-присед с гантелями,Split Squat with Dumbbells,Силовые,0,0,2
+fed-c8f7e55e355fd8f0,Сплит-присед на одной ноге в Смите,Smith Single-Leg Split Squat,Силовые,0,0,2
+fed-ff8b75bdfddec1a9,Сплит-присед в петлях,Suspended Split Squat,Силовые,0,0,2
+kg-bulg,Болгарские приседания,Bulgarian split squat,Силовые,0,2,2
+kg-split,Сплит-присед без веса,Bodyweight split squat,Силовые,0,0,2
+kg-reverse,Обратный выпад,Reverse lunge,Силовые,0,2,2
+fed-78799b065aab73a9,Зашагивания со штангой,Barbell Step Ups,Силовые,0,2,2
+fed-04b3396fa50b3670,Зашагивания с гантелями,Dumbbell Step Ups,Силовые,0,2,2
+fed-6329f290d1d58f18,Зашагивание с подъёмом колена,Step-up with Knee Raise,Силовые,0,0,2
+kg-step,Зашагивание на платформу,Step up,Силовые,0,2,2
+fed-1dadc0f42f95cdc8,Жим ногами,Leg Press,Силовые,0,2,2
+fed-bbfbf4dc55f3fed4,Жим ногами с узкой постановкой,Narrow Stance Leg Press,Силовые,0,0,2
+kg-horizontal,Горизонтальный жим ногами,Horizontal leg press,Силовые,0,2,2
+kg-single,Жим платформы одной ногой,Single leg press,Силовые,0,2,2
+fed-0482edbd24bd9d22,Разгибание ног сидя,Leg Extensions,Силовые,0,0,2
+fed-b28171fba692e740,Разгибание одной ноги сидя,Single-Leg Leg Extension,Силовые,0,0,2
+fed-97b390149833508d,Сгибание ног лёжа,Lying Leg Curls,Силовые,0,2,2
+fed-f6ac64a8914a6058,Сгибание ног сидя,Seated Leg Curl,Силовые,0,2,2
+fed-cb499e0ccadd687a,Сгибание ног стоя,Standing Leg Curl,Силовые,0,2,2
+fed-7487455a042b93b9,Сгибание ног с резинкой сидя,Seated Band Hamstring Curl,Силовые,0,0,2
+fed-bded6d5f2b33a1cc,Становая тяга,Barbell Deadlift,Силовые,0,2,2
+fed-896db60e74113433,Становая тяга сумо,Sumo Deadlift,Силовые,0,2,2
+fed-c526cf242a6ed7df,Становая тяга с трэп-грифом,Trap Bar Deadlift,Силовые,0,2,2
+fed-26d65d0952fc094d,Становая тяга с дефицита,Deficit Deadlift,Силовые,0,0,2
+fed-d4986e8900ad856c,Тяга с плинтов,Rack Pulls,Силовые,0,0,2
+fed-64c78336f6815496,Тяга с плинтов с резиной,Rack Pull with Bands,Силовые,0,0,2
+fed-375a04cd91799a0f,Становая тяга с резиновыми петлями,Deadlift with Bands,Силовые,0,0,2
+fed-6a4dd5a53efbfb88,Становая тяга с цепями,Deadlift with Chains,Силовые,0,0,2
+fed-1438a72f1d5dca9b,Тяга сумо с резиной,Sumo Deadlift with Bands,Силовые,0,0,2
+fed-4ad2ba10d3aae579,Тяга сумо с цепями,Sumo Deadlift with Chains,Силовые,0,0,2
+fed-f2aad6621b745b8f,Тяга с разгрузкой резиной,Reverse Band Deadlift,Силовые,0,0,2
+fed-0eff87806e87718b,Тяга сумо с разгрузкой резиной,Reverse Band Sumo Deadlift,Силовые,0,0,2
+fed-df015b6167bc7e66,Тяга толстого грифа,Axle Deadlift,Силовые,0,0,2
+fed-00551b700e53ede1,Становая тяга рывковым хватом,Snatch Deadlift,Силовые,0,0,2
+fed-09cafca870f133f2,Боковая становая тяга одной рукой,One-Arm Side Deadlift,Силовые,0,0,2
+fed-ba90f5c3c97fdc69,Становая тяга в рычажном тренажёре,Leverage Deadlift,Силовые,0,0,2
+fed-3965c6d02c248daf,Тяга с нижнего блока,Cable Deadlifts,Силовые,0,0,2
+kg-kbdead,Становая тяга с гирей,Kettlebell deadlift,Силовые,0,2,2
+fed-c08a3f61b981cfee,Румынская тяга,Romanian Deadlift,Силовые,0,2,2
+fed-1fe5c5169f98daff,Румынская тяга с возвышения,Romanian Deadlift from Deficit,Силовые,0,0,2
+fed-bdc2e3d3007b0c26,Тяга на прямых ногах со штангой,Stiff-Legged Barbell Deadlift,Силовые,0,0,2
+fed-5da667b03ed28f1e,Тяга на прямых ногах с гантелями,Stiff-Legged Dumbbell Deadlift,Силовые,0,0,2
+fed-73127ddda9390f55,Тяга на прямых ногах в Смите,Smith Machine Stiff-Legged Deadlift,Силовые,0,0,2
+fed-e6d0882f64105a45,Тяга на прямых ногах с широкой постановкой,Wide Stance Stiff Legs,Силовые,0,0,2
+fed-c60e91d52e9a0ed7,Тяга гири на одной ноге,Kettlebell One-Legged Deadlift,Силовые,0,0,2
+fed-a5c85ff90d226b54,Наклоны со штангой на плечах,Good Morning,Силовые,0,2,2
+fed-22aba365c3e96a10,Наклоны со штангой сидя,Seated Good Mornings,Силовые,0,0,2
+fed-0b137d10f08aca21,Наклоны с резинкой на плечах,Band Good Morning,Силовые,0,0,2
+fed-c80507cd031196f4,Протяжка каната между ног,Pull Through,Силовые,0,0,2
+fed-540b66bc074cd005,Гиперэкстензия,Hyperextensions (Back Extensions),Силовые,0,2,2
+kg-dbrdl,Румынская тяга с гантелями,Dumbbell RDL,Силовые,0,2,2
+kg-ghd,Разгибание бедра на GHD,GHD hip extension,Силовые,0,0,2
+fed-745c7be424454ff1,Мах гири одной рукой,One-Arm Kettlebell Swings,Силовые,0,0,2
+kg-swing,Качели с гирей,Kettlebell swing,Силовые,0,2,2
+fed-cba138688d2f5191,Ягодичный мост без веса,Butt Lift (Bridge),Силовые,0,2,2
+fed-0e7afdbdf3d6230b,Ягодичный мост,Barbell Glute Bridge,Силовые,0,2,2
+fed-c020e358a1b6638e,Подъём таза со штангой с опорой на скамью,Barbell Hip Thrust,Силовые,0,2,2
+fed-e8bae802fa554768,Ягодичный мост на одной ноге,Single Leg Glute Bridge,Силовые,0,2,2
+fed-a7e837dbea0e7557,Мост на фитболе,Physioball Hip Bridge,Силовые,0,0,2
+fed-05f17f368983bb24,Разведение ног в тренажёре,Thigh Abductor,Силовые,0,2,2
+fed-c50141138b403c4d,Подъём ноги лёжа на боку,Side Leg Raises,Силовые,0,2,2
+kg-abduct,Отведение бедра с резинкой,Band hip abduction,Силовые,0,0,2
+kg-abblock,Отведение ноги в сторону на блоке,Cable hip abduction,Силовые,0,0,2
+fed-933feed1a9d3267d,Сведение ног в тренажёре,Thigh Adductor,Силовые,0,0,2
+fed-78d2d658179f657f,Приведение ноги с резинкой,Band Hip Adductions,Силовые,0,0,2
+fed-deb67de6160c1f4b,Приведение бедра на блоке,Cable Hip Adduction,Силовые,0,0,2
+fed-6f81c27707aeaa1b,Подъём на носки стоя,Standing Calf Raises,Силовые,0,2,2
+fed-be580e6628742634,Подъём на носки сидя,Seated Calf Raise,Силовые,0,2,2
+fed-3952bfa64a28c45d,Подъём на носки со штангой стоя,Standing Barbell Calf Raise,Силовые,0,0,2
+fed-83fae18e78087c3e,Подъём на носки со штангой сидя,Barbell Seated Calf Raise,Силовые,0,0,2
+fed-ed527460fe50bc10,Подъём на носки с гантелями,Standing Dumbbell Calf Raise,Силовые,0,2,2
+fed-4de2b2400f7d3fec,Подъём на носок одной ноги сидя с гантелью,Dumbbell Seated One-Leg Calf Raise,Силовые,0,0,2
+fed-ccc5bca610b5654a,Подъём на носки в Смите,Smith Machine Calf Raise,Силовые,0,2,2
+fed-17f193ab354b8802,Жим носками в тренажёре для ног,Calf Press On The Leg Press Machine,Силовые,0,0,2
+fed-eddf26eb59051bcd,Подъём на носки с резинкой,Calf Raises - With Bands,Силовые,0,0,2
+kg-calf,Подъём на носки без веса,Bodyweight calf raise,Силовые,0,2,2
+fed-b8bf348818e9bdd0,Скручивания в тренажёре,Ab Crunch Machine,Силовые,0,0,2
+fed-94568ec52fbd063f,Скручивания в блоке,Cable Crunch,Силовые,0,2,2
+fed-b97b6c51683377df,Скручивания на блоке сидя,Cable Seated Crunch,Силовые,0,0,2
+fed-536b6c5e06799a09,Скручивания стоя на блоке,Standing Rope Crunch,Силовые,0,0,2
+fed-8f3db33916b0bc0c,Скручивания лёжа,Crunches,Силовые,0,2,2
+fed-894b0ad5de9047a6,Скручивания с руками над головой,Crunch - Hands Overhead,Силовые,0,0,2
+fed-83c7f60f9508253c,Скручивания с ногами на фитболе,Crunch - Legs On Exercise Ball,Силовые,0,0,2
+fed-e854d381aed708c7,Скручивания на наклонной скамье,Decline Crunch,Силовые,0,2,2
+fed-6404aa954f0da9a3,Скручивания на фитболе,Exercise Ball Crunch,Силовые,0,2,2
+fed-4ca71e8397664ba5,Скручивания с отягощением,Weighted Crunches,Силовые,0,0,2
+fed-e827dc0035788d90,Скручивания в группировке,Tuck Crunch,Силовые,0,0,2
+fed-fc6dd6c26711834b,Скручивания к носкам поднятых ног,Toe Touchers,Силовые,0,0,2
+fed-d05dd5dcfceabbd6,Подъём ног в висе,Hanging Leg Raise,Калистеника,0,2,2
+fed-d7829971637031d9,Попеременный подъём коленей в висе,Alternating Hanging Knee Raises,Калистеника,0,0,2
+fed-3b7a0c257e07a913,Подъём коленей в упоре на брусьях,Knee/Hip Raise On Parallel Bars,Калистеника,0,0,2
+fed-d58bca5885f95dc6,Подъём ног лёжа на скамье,Flat Bench Lying Leg Raise,Калистеника,0,0,2
+fed-533db487ae1f022b,Обратные скручивания,Reverse Crunch,Калистеника,0,0,2
+fed-e35b47cc0de4990c,Обратные скручивания на наклонной скамье,Decline Reverse Crunch,Калистеника,0,0,2
+fed-c6685404058bf594,Обратные скручивания с блоком,Cable Reverse Crunch,Калистеника,0,0,2
+kg-legs,Подъём ног лёжа,Lying leg raise,Калистеника,0,2,2
+kg-kneehang,Подъём коленей в висе,Hanging knee raise,Калистеника,0,2,2
+fed-74c0ca2fe102c254,Планка,Plank,Калистеника,0,1,2
+fed-c04f8348937f625c,Боковая планка,Side Bridge,Калистеника,0,1,2
+kg-highplank,Планка на прямых руках,High plank,Калистеника,0,0,2
+kg-kneeplank,Планка с коленей,Kneeling plank,Калистеника,0,1,2
+kg-ringplank,Планка на кольцах,Ring plank,Калистеника,0,0,2
+fed-47ad355c755949a0,Выкат ролика с колен,Ab Roller,Калистеника,0,2,2
+fed-59a93cd6f04f97c7,Выкат штанги стоя,Barbell Ab Rollout,Калистеника,0,0,2
+fed-2e4a93ea4cb26312,Выкат штанги с колен,Barbell Ab Rollout - On Knees,Калистеника,0,0,2
+fed-a1311340b4deb217,Выкат в петлях,Suspended Fallout,Калистеника,0,0,2
+fed-63027d09d300b86c,Русский твист,Russian Twist,Силовые,0,2,2
+fed-47b710f3df26d9af,Повороты сидя с диском,Plate Twist,Силовые,0,0,2
+fed-48d0e4ae90f702b8,Русский твист на блоке,Cable Russian Twists,Силовые,0,0,2
+fed-6b55352c34f6fc80,Повороты стоя с фитболом,Torso Rotation,Силовые,0,0,2
+fed-38a746c76ede5903,Боковые наклоны со штангой,Barbell Side Bend,Силовые,0,0,2
+fed-3f401794b4e60d2b,Боковые наклоны с гантелью,Dumbbell Side Bend,Силовые,0,0,2
+fed-13c8cfb4bde68118,Боковые наклоны с верхним блоком,One-Arm High-Pulley Cable Side Bends,Силовые,0,0,2
+fed-95605e7cb778b811,Пронация с гантелью лёжа,Dumbbell Lying Pronation,Армрестлинг,0,0,2
+kg-pronstrap,Пронация ремнём через большой палец,Belt pronation,Армрестлинг,0,0,2
+kg-pronpulley,Пронация на армрестлинговом блоке,Cable pronation,Армрестлинг,0,0,2
+kg-pronband,Пронация с резиной,Band pronation,Армрестлинг,0,0,2
+kg-pronlever,Пронация с молотком,Lever pronation,Армрестлинг,0,0,2
+fed-4b15d54266f24889,Супинация с гантелью лёжа,Dumbbell Lying Supination,Армрестлинг,0,0,2
+kg-supblock,Супинация на блоке,Cable supination,Армрестлинг,0,0,2
+kg-supband,Супинация с резиной,Band supination,Армрестлинг,0,0,2
+kg-suplever,Супинация с молотком,Lever supination,Армрестлинг,0,0,2
+fed-a1feb456cc689228,Сгибание запястий на блоке,Cable Wrist Curl,Армрестлинг,0,0,2
+fed-e88bdd6c111f3439,Сгибание кистей со штангой на скамье,Palms-Up Barbell Wrist Curl Over A Bench,Армрестлинг,0,0,2
+fed-a85563e1cb0ccd4f,Сгибание кистей с гантелями на скамье,Palms-Up Dumbbell Wrist Curl Over A Bench,Армрестлинг,0,0,2
+fed-4a7457f8c033c081,Сгибание кистей с гантелями сидя на бёдрах,Seated Dumbbell Palms-Up Wrist Curl,Армрестлинг,0,2,2
+fed-b9ecc8a680d61252,Сгибание кисти одной рукой с гантелью сидя,Seated One-Arm Dumbbell Palms-Up Wrist Curl,Армрестлинг,0,0,2
+fed-87a8d0296e56f515,Сгибание кистей со штангой сидя на бёдрах,Seated Palm-Up Barbell Wrist Curl,Армрестлинг,0,2,2
+kg-cup,Каппинг на толстой рукояти,Wrist cupping,Армрестлинг,0,0,2
+kg-cupbelt,Сгибание кисти с ремнём,Strap wrist curl,Армрестлинг,0,0,2
+fed-7a687b5248b323dc,Разгибание кистей с гантелями на скамье,Palms-Down Dumbbell Wrist Curl Over A Bench,Армрестлинг,0,0,2
+fed-959888f33b08e1ca,Разгибание кистей со штангой на скамье,Palms-Down Wrist Curl Over A Bench,Армрестлинг,0,0,2
+fed-f158a0230f6cbcab,Разгибание кистей с гантелями на бёдрах,Seated Dumbbell Palms-Down Wrist Curl,Армрестлинг,0,2,2
+fed-9357da054fd69e2a,Разгибание одной кисти с гантелью сидя,Seated One-Arm Dumbbell Palms-Down Wrist Curl,Армрестлинг,0,0,2
+fed-c6486466be552911,Разгибание кистей со штангой на бёдрах,Seated Palms-Down Barbell Wrist Curl,Армрестлинг,0,0,2
+kg-wband,Разгибание кисти с лентой,Banded wrist extension,Армрестлинг,0,0,2
+kg-riser,Подъём кисти ремнём через костяшки,Riser belt lift,Армрестлинг,0,0,2
+kg-riserlever,Лучевое отведение с молотком,Hammer radial deviation,Армрестлинг,0,0,2
+kg-risercable,Райзер на нижнем блоке,Cable riser,Армрестлинг,0,0,2
+kg-sidepressure,Боковое давление на блоке — изометрия,Isometric side pressure,Армрестлинг,0,0,2
+kg-backpressure,Заднее давление — тяга на себя в статике,Isometric back pressure,Армрестлинг,0,0,2
+kg-angle,Удержание угла локтя 90°,Elbow angle hold,Армрестлинг,0,0,2
+kg-hook,Удержание в крюке с согнутой кистью,Hook hold,Армрестлинг,0,0,2
+kg-toproll,Удержание верха с пронацией,Top roll hold,Армрестлинг,0,0,2
+kg-armpress,Удержание позиции жима за столом,Armwrestling press hold,Армрестлинг,0,0,2
+fed-20caa82c002afc7a,Щипковое удержание блинов,Plate Pinch,Сила хвата,0,1,2
+kg-blockpinch,Удержание щипкового блока,Pinch block hold,Сила хвата,0,0,2
+kg-bookpinch,Щипковый хват книги,Book pinch,Сила хвата,0,0,2
+kg-dbhold,Удержание гантелей,Dumbbell hold,Сила хвата,0,0,2
+kg-kbhold,Удержание гири одной рукой,Suitcase hold,Сила хвата,0,0,2
+kg-barhold,Удержание штанги со стоек,Barbell hold,Сила хвата,0,0,2
+kg-axlehold,Удержание толстого грифа,Axle hold,Сила хвата,0,0,2
+kg-towelhold,Удержание гири на полотенце,Towel kettlebell hold,Сила хвата,0,0,2
+fed-e3c0262631b979ea,Вис на одной руке,One Handed Hang,Сила хвата,0,0,2
+kg-hang,Вис на турнике,Dead hang,Сила хвата,0,1,2
+kg-towelhang,Вис на полотенце,Towel hang,Сила хвата,0,0,2
+kg-ringhang,Вис на кольцах,Ring hang,Сила хвата,0,0,2
+fed-738575b6bbc23bf0,Прогулка фермера,Farmer's Walk,Сила хвата,0,0,2
+kg-farmerdb,Прогулка фермера с гантелями,Dumbbell farmer walk,Сила хвата,0,0,2
+kg-farmersuit,Переноска гири в одной руке,Suitcase carry,Сила хвата,0,2,2
+kg-farmertrap,Прогулка с трэп-грифом,Trap bar carry,Сила хвата,0,0,2
+kg-gripper,Сжатие кистевого эспандера,Hand gripper,Сила хвата,0,0,2
+kg-ballgrip,Сжимание мяча ладонью,Ball squeeze,Сила хвата,0,0,2
+kg-openhand,Разгибание пальцев с резинкой,Finger band extension,Сила хвата,0,0,2
+fed-9021f15be2a6e781,Бег,"Running, Outdoor",Кардио,0,0,2
+fed-0cc283f117f5db01,Бег на дорожке,"Running, Treadmill",Кардио,0,1,2
+fed-eb838640b6803ba8,Бег трусцой на дорожке,"Jogging, Treadmill",Кардио,0,0,2
+fed-1a2c1145ef58c10f,Ускорения в гору,Hill Sprints,Кардио,0,0,2
+fed-58d6029ae2f418bd,Челночный бег,Shuttle Runs,Кардио,0,0,2
+fed-827909505e73454f,Спринт,Sprints,Кардио,0,0,2
+fed-a5ed21010b83b165,Ходьба на улице,"Walking, Outdoor",Кардио,0,0,2
+fed-a25781db236a6ea4,Ходьба на дорожке,"Walking, Treadmill",Кардио,0,0,2
+fed-95a7000ad2cf3e85,Поход по тропе,Hiking,Кардио,0,0,2
+fed-0a3f9fca0f580262,Ходьба с нагруженным рюкзаком,Rucking,Кардио,0,0,2
+fed-b4981e987589327c,Езда на велосипеде,Bicycling,Кардио,0,0,2
+fed-30ae8a227baecba4,Велотренажёр,"Bicycling, Stationary",Кардио,0,1,2
+fed-bfdb333bdbbb3ea0,Горизонтальный велотренажёр,Recumbent Bike,Кардио,0,0,2
+fed-e04245981d8511ca,Аэробайк,Fan Bike,Кардио,0,1,2
+fed-c59fdadae8eb4979,Выпрыгивания из приседа,Freehand Jump Squat,Калистеника,0,2,2
+fed-057d538ba4ffe744,Прыжок на тумбу,Front Box Jump,Калистеника,0,2,2
+fed-c730de7b8e4e2cda,Прыжок на тумбу боком,Lateral Box Jump,Калистеника,0,0,2
+fed-86632a9f855d6f65,Боковые прыжки через конусы,Lateral Cone Hops,Калистеника,0,0,2
+fed-34e0eb5bb5c6c8de,Прыжки вперёд через конусы,Front Cone Hops (or hurdle hops),Калистеника,0,0,2
+fed-f080bf3c34742817,Прыжок в длину с места,Standing Long Jump,Калистеника,0,2,2
+fed-d2ebcd644088e737,Прыжки с подтягиванием коленей,Knee Tuck Jump,Калистеника,0,2,2
+fed-4d120fdd738775ca,Прыжки из разножки,Split Jump,Калистеника,0,2,2
+fed-b59cb082fe2d76c4,Прыжки в сторону на одной ноге,Single-Leg Lateral Hop,Калистеника,0,0,2
+fed-0268f78b01c21e1f,Прыжки со скакалкой,Rope Jumping,Кардио,0,2,2
+fed-11efbf7e80880d3b,Круги стопой,Ankle Circles,Мобильность,0,0,2
+fed-4e8a8158358120fe,Круги руками,Arm Circles,Мобильность,0,0,2
+fed-d181e60682935516,Круги предплечьями в локтях,Elbow Circles,Мобильность,0,0,2
+fed-79a562279df2fc55,Круги плечами,Shoulder Circles,Мобильность,0,0,2
+fed-d949138a832086ba,Круги тазом стоя,Standing Hip Circles,Мобильность,0,0,2
+fed-0d59adbbb2d970fa,Круги кистями,Wrist Circles,Мобильность,0,0,2
+fed-1b4319cb891155e5,Наклон к ногам сидя на полу,Seated Floor Hamstring Stretch,Мобильность,0,1,2
+fed-cb38c3e4fdc5ae2b,Растяжка задней поверхности бедра лёжа,Lying Hamstring,Мобильность,0,0,2
+fed-4afef9de61af898a,Растяжка бедра на стуле,Chair Leg Extended Stretch,Мобильность,0,0,2
+fed-12f111e786777429,Наклон к прямой ноге стоя,Standing Hamstring and Calf Stretch,Мобильность,0,1,2
+fed-6451d04cb8988668,Растяжка квадрицепса лёжа на животе,Lying Prone Quadriceps,Мобильность,0,0,2
+fed-157281cffc85b555,Растяжка квадрицепса на боку,On Your Side Quad Stretch,Мобильность,0,0,2
+fed-735fd6f3628fc88a,Растяжка квадрицепса стоя,Quad Stretch,Мобильность,0,1,2
+fed-f140a09324f48000,Растяжка икр с ладонями на стене,Calf Stretch Hands Against Wall,Мобильность,0,1,2
+fed-4b6ee2528f6e4ac9,Растяжка икр с опорой на локти,Calf Stretch Elbows Against Wall,Мобильность,0,0,2
+fed-6eec4d26bccdfaff,Растяжка камбаловидной мышцы с согнутым коленом,Standing Soleus And Achilles Stretch,Мобильность,0,0,2
+fed-63170012355c3d8f,Поза ребёнка,Child's Pose,Мобильность,0,1,2
+fed-27fdca9da9ae3f09,Кошка,Cat Stretch,Мобильность,0,2,2
+fed-69ae42775a3de4c5,Жим Паллофа,Pallof Press,Силовые,0,2,2
+fed-1e0f80ac714c0641,Гребной тренажёр,"Rowing, Stationary",Кардио,0,2,2
+kg-tuck,Уголок с коленями у груди,Tuck L sit,Калистеника,0,0,2
+kg-lsit,Уголок на брусьях с прямыми ногами,L sit,Калистеника,0,0,2
+kg-onesit,Уголок с одной выпрямленной ногой,One leg L sit,Калистеника,0,0,2
+kg-tuckfront,Передний вис в группировке,Tuck front lever,Калистеника,0,0,2
+kg-onefront,Передний вис с одной прямой ногой,One leg front lever,Калистеника,0,0,2
+kg-straddlefront,Передний вис с ногами врозь,Straddle front lever,Калистеника,0,0,2
+kg-frontlever,Передний вис с прямыми ногами,Front lever,Калистеника,0,0,2
+kg-tuckback,Задний вис в группировке,Tuck back lever,Калистеника,0,0,2
+kg-backlever,Задний вис с прямыми ногами,Back lever,Калистеника,0,0,2
+kg-lean,Подводящий наклон к горизонту с опорой стоп,Planche lean,Калистеника,0,0,2
+kg-tuckplanche,Горизонт в группировке,Tuck planche,Калистеника,0,0,2
+kg-straddleplanche,Горизонт ноги врозь,Straddle planche,Калистеника,0,0,2
+kg-planche,Горизонт на прямых руках,Full planche,Калистеника,0,0,2
+kg-wallhs,Стойка на руках спиной к стене,Wall handstand,Калистеника,0,0,2
+kg-chesths,Стойка на руках грудью к стене,Chest to wall handstand,Калистеника,0,0,2
+kg-hs,Свободная стойка на руках,Handstand,Калистеника,0,0,2
+fed-80dfac89236ca47a,Выход силой на перекладине,Muscle Up,Калистеника,0,0,2
+kg-ringup,Выход силой на кольцах,Ring muscle up,Калистеника,0,0,2
+kg-bandup,Выход силой с резиновой петлёй,Band assisted muscle up,Калистеника,0,0,2
+fed-c4ec1b3ddf6c576a,Лопаточные подтягивания,Scapular Pull-Up,Калистеника,0,0,2
+kg-scap,Лопаточные отжимания,Scapular push up,Калистеника,0,0,2
+kg-scapwall,Лопаточные отжимания у стены,Wall scapular push up,Калистеника,0,0,2
+fed-21f1b71cbfb8ff90,Наружная ротация плеча с резинкой,External Rotation with Band,Силовые,0,0,2
+fed-c64eb9a6769084b6,Наружная ротация плеча на блоке,External Rotation with Cable,Силовые,0,0,2
+fed-e82490e59b194a75,Внутренняя ротация плеча на блоке,Cable Internal Rotation,Силовые,0,0,2
+fed-18c67d97316ba9d9,Внутренняя ротация плеча с лентой,Internal Rotation with Band,Силовые,0,0,2
+fed-913579c1c1e45eef,Пуловер на блоке с канатом,Rope Straight-Arm Pulldown,Силовые,0,0,2
+fed-703c6969029016d1,Тяга верхнего блока прямыми руками,Straight-Arm Pulldown,Силовые,0,0,2
+kg-straightband,Тяга резинки к бёдрам прямыми руками,Straight arm band pulldown,Силовые,0,0,2
+fed-fb047b65a047c36d,Тяга каната к лицу,Face Pull,Силовые,0,0,2
+kg-bandface,Тяга резины к лицу,Band face pull,Силовые,0,0,2
+fed-5464c784cbcf3797,Протяжка со штангой,Upright Barbell Row,Силовые,0,0,2
+fed-272fd28c0caca4f0,Вертикальная протяжка на блоке,Upright Cable Row,Силовые,0,0,2
+fed-c3eb96e40826b884,Протяжка с резиной,Upright Row - With Bands,Силовые,0,0,2
+fed-135d100b720dceac,Протяжка с гантелями,Standing Dumbbell Upright Row,Силовые,0,0,2
+fed-8cdb2f40ff77e168,Протяжка в Смите,Smith Machine Upright Row,Силовые,0,0,2
+fed-c046a34d8eab1da0,Протяжка одной гантели,Dumbbell One-Arm Upright Row,Силовые,0,0,2
+kg-tib,Подъём носков у стены,Wall tibialis raise,Силовые,0,0,2
+fed-d4577b3c906e363b,Изометрия шеи вперёд и назад,Isometric Neck Exercise - Front And Back,Мобильность,0,0,2
+fed-5abc71859ecb6532,Изометрия шеи вбок,Isometric Neck Exercise - Sides,Мобильность,0,0,2
+kg-openbook,Повороты грудного отдела лёжа на боку,Side lying thoracic rotations,Мобильность,0,0,2
+kg-quadruped,Вращение грудного отдела на четвереньках,Quadruped thoracic rotation,Мобильность,0,0,2
+kg-ankle,Колено к стене,Knee to wall,Мобильность,0,0,2
+kg-hipswitch,Переходы 90/90 для бёдер,90 90 hip switches,Мобильность,0,0,2
+fed-cdaa2ad78d460be9,Растяжка сгибателей бедра в выпаде на колене,Kneeling Hip Flexor,Мобильность,0,0,2
+kg-balance,Стойка на одной ноге,Single leg balance,Мобильность,0,0,2
+fed-a36e98c0ba5c8508,Эллиптический тренажёр,Elliptical Trainer,Кардио,0,0,2
+fed-f18d307ff8b2c773,Степпер,Stairmaster,Кардио,0,0,2
+kg-interval,Интервальный бег с ходьбой,Run walk intervals,Кардио,0,0,2
+kg-spinning,Интервалы на велотренажёре,Bike intervals,Кардио,0,0,2
+fed-a58d557087e98f35,Прыжки «звезда»,Jumping Jacks,Кардио,0,0,2
+fed-da58389200492dce,Бёрпи с прыжком,Burpees,Кардио,0,0,2
+kg-stepburpee,Бёрпи шагом без прыжка,Step back burpee,Кардио,0,0,2
+fed-6ccd21f71b173444,Скалолаз,Mountain Climbers,Кардио,0,0,2
+fed-eb2521c98b842957,Волны канатами,Battling Ropes,Кардио,0,0,2
+fed-a83e59ad27682e6e,Бросок медбола от груди,Medicine Ball Chest Pass,Силовые,0,0,2
+fed-030a2024c1689943,Бросок мяча в пол из-за головы,Overhead Slam,Силовые,0,0,2
+fed-5137c8760c941186,Взятие штанги на грудь в сед,Clean,Силовые,0,0,2
+fed-283ad50b4017ab34,Взятие штанги на грудь в стойку,Power Clean,Силовые,0,0,2
+fed-11f98ea0c6d67318,Жимовой швунг,Push Press,Силовые,0,0,2
+fed-b3494100055670f4,Толкание саней,Sled Push,Силовые,0,0,2
+fed-ae4826975fb09012,Спринт с санями,Prowler Sprint,Силовые,0,0,2
+fed-25c303d95a236365,Тяга саней шагом назад,Backward Drag,Силовые,0,0,2
+fed-cf49f109d82b51f3,Тяга саней в упряжи,Sled Drag - Harness,Силовые,0,0,2
+fed-3c7c96678893f52f,Кистевой роллер,Wrist Roller,Сила хвата,0,0,2
+fed-ada5939a27418fd8,Сгибания пальцев со штангой,Finger Curls,Сила хвата,0,0,2
