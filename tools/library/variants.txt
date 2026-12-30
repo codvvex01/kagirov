@@ -1,0 +1,946 @@
+@side obl:lower hyper b 2
++45-side-bend Боковые наклоны на скамье для гиперэкстензии
+@drill calves+hipflex+quad:glute+ham bw t 2
++a-skip Беговой подскок А с высоким бедром
+@roll abs:lats+obl+serr wheel b 2
++ab-wheel-standing-rollout Выкат ролика стоя
+@hang fore+lats:traps+back bar t 2
++active-hang Активный вис с опущенными лопатками
+@vertical lats:bi+fore+back cable w 2
++alternating-lat-pulldown Попеременная тяга верхних блоков сидя
+@legpress glute+quad:add machine w 2
++alternating-leg-press Попеременный жим ногами
+@mob obl:lats bw t 2
++alternating-side-toe-touch Поочерёдные касания носков стоя с поворотом
+@mob calves+tib bw t 2
++ankle-pump Сгибание и разгибание стоп сидя
+@pull lats:bi+fore+rear+back bar b 2
++archer-pull-up Подтягивания лучника|Поочерёдно тянитесь грудью к одной кисти, разгибая вторую руку
+@push pecs:front+tri bw b 2
++archer-push-up Отжимания лучника|Переносите вес на сгибаемую руку, другую вытяните в сторону
+@cardio bi+front+tri:pecs+back armerg d 2
++arm-ergometer Ручной эргометр
+@dip pecs:front+tri machine assist 2
++assisted-chest-dip Отжимания с противовесом с акцентом на грудь
+@pull lats:fore+back machine assist 2
++assisted-chin-up Подтягивания обратным хватом с противовесом
+@pull lats:bi+fore+back machine assist 2
++assisted-neutral-grip-pull-up Подтягивания нейтральным хватом с противовесом
+@legjump calves+glute+quad:ham bw b 2
++backward-jump Прыжок назад с места
+@curl bi:fore band b 2
++band-alternating-curl Попеременное сгибание рук с резинкой
+@corework abs:hipflex+obl band b 2
++band-alternating-v-up Попеременная складка с резинкой
+@roll abs:lats+obl+serr wheel+band b 2
++band-assisted-ab-wheel-rollout Выкат ролика с помощью резины
+@dip pecs+tri:front bars+band b 2
++band-assisted-dip Отжимания на брусьях с помощью петли
+@bench pecs:front+tri band+flat b 2
++band-bench-press Жим резинки лёжа
+@corework abs+obl:hipflex band b 2
++band-bicycle-crunch Велосипед лёжа с резинкой на стопах
+@lunge glute+quad:add+ham band+flat b 2
++band-bulgarian-split-squat Болгарский присед с резинкой
+@abduct glmed:glute band b 2
++band-clamshell Ракушка с резинкой|Лёжа на боку оставьте стопы вместе и разведите колени
+@vertical lats:bi+fore+back band b 2
++band-close-grip-pulldown Тяга резинки сверху узким хватом
+@push pecs+tri:front band b 2
++band-close-grip-push-up Узкие отжимания с резинкой
+@curl bi:fore band+flat b 2
++band-concentration-curl Концентрированное сгибание с резинкой
+@front front:pecs band b 2
++band-front-raise Подъём рук перед собой с резинкой
+@raiseleg hipflex:abs band b 2
++band-hip-flexor-march Марш на месте с резинкой на стопах
+@hip glute:abs+ham band b 2
++band-kneeling-hip-thrust Разгибание таза на коленях с лентой
+@corework obl:abs band b 2
++band-kneeling-rotational-crunch Скручивание на коленях с поворотом и резинкой
+@vertical lats:bi+obl+back band b 2
++band-kneeling-single-arm-pulldown Тяга резинки сверху одной рукой на колене
+@knee quad band b 2
++band-leg-extension Разгибание ноги с резинкой
+@mob glmed:add band b 2
++band-lying-hip-internal-rotation Внутренняя ротация бедра лёжа с лентой
+@raise abs:hipflex band b 2
++band-lying-leg-raise Подъём ног лёжа с резинкой
+@pallof abs+obl:front+tri band b 2
++band-overhead-pallof-press Жим Паллофа с подъёмом резинки над головой
+@corework abs:hipflex band b 2
++band-press-sit-up Подъём корпуса с жимом резинки
+@hinge glute+ham:lower band b 2
++band-pull-through Протяжка ленты между ног
+@push pecs:abs+front+tri band b 2
++band-push-up Отжимания с резинкой за спиной
+@row rear+back:bi+traps band b 2
++band-rear-delt-row Тяга резинки с разведёнными локтями
+@vertical lats:bi+fore+back band b 2
++band-reverse-grip-pulldown Тяга резины сверху обратным хватом
+@wrist fore band b 2
++band-reverse-wrist-curl Разгибание запястий с резинкой
+@over front+mid:obl+traps+tri band b 2
++band-rotational-overhead-press Жим резинки вверх с поворотом корпуса
+@press pecs:front+tri band b 2
++band-seated-chest-press Жим резинки от груди сидя
+@curl bi:fore band+flat b 2
++band-seated-curl Сгибание рук с резинкой сидя
+@abduct glmed:glute band b 2
++band-seated-hip-abduction Разведение коленей сидя с резинкой
+@mob glmed:add band b 2
++band-seated-hip-internal-rotation Внутреннее вращение бедра сидя с резинкой
+@over front+mid:traps+tri band+flat b 2
++band-seated-shoulder-press Жим резинки вверх сидя
+@row lats+back:bi+obl+rear band b 2
++band-seated-single-arm-rotational-row Тяга резины сидя одной рукой с поворотом
+@turn obl:abs band b 2
++band-seated-twist Повороты корпуса сидя с резинкой
+@serr serr:pecs+front band b 2
++band-serratus-punch Удар вперёд с резинкой для передней зубчатой
+@mob pecs+front:lats+cuff band t 2
++band-shoulder-pass-through Перенос резинки через голову прямыми руками
+@shrug traps:fore band b 2
++band-shrug Шраги с резиной
+@extension tri band b 2
++band-side-triceps-extension Боковое разгибание руки с резинкой
+@curl bi:fore band b 2
++band-single-arm-overhead-curl Сгибание одной руки с высокой резинкой
+@press pecs:front+obl+tri band b 2
++band-single-arm-rotational-chest-press Жим одной рукой с поворотом и лентой
+@row lats+back:bi+obl+rear band b 2
++band-single-arm-row Тяга резинки к поясу одной рукой
+@calf calves band b 2
++band-single-leg-calf-raise Подъём на носок одной ноги с резиной
+@tib tib band b 2
++band-single-leg-reverse-calf-raise Подъём носка одной ноги с лентой
+@squat quad:glute band b 2
++band-spanish-squat Испанский присед с лентой за коленями|Проверьте крепление петли и отклонитесь на неё, удерживая голени почти вертикально
+@squat quad+back:bi+glute+lats band b 2
++band-squat-to-row Приседание с тягой ленты к поясу|При подъёме из приседа отведите локти назад
+@crunch abs:obl band b 2
++band-standing-crunch Скручивание стоя с резинкой
+@corework obl:abs band b 2
++band-standing-rotational-crunch Диагональное скручивание стоя с резинкой
+@step glute+quad:add+ham box+band b 2
++band-step-up Зашагивание с резинкой
+@hinge glute+ham:lower band b 2
++band-stiff-leg-deadlift Тяга резинки на прямых ногах
+@knee quad band b 2
++band-terminal-knee-extension Конечное разгибание колена с лентой стоя|Выпрямляйте колено из небольшого сгибания против натяжения за коленом
+@extension tri band b 2
++band-triceps-pushdown Разгибание рук вниз с резинкой
+@corework abs:hipflex band b 2
++band-v-up Складка с резинкой
+@turn obl:abs+front band b 2
++band-woodchop Дровосек с резинкой
+@cup fore band b 2
++band-wrist-curl Сгибание запястий с резинкой
+@front traps:rear+cuff+serr band b 2
++band-y-raise Подъём рук буквой Y с резинкой
+@over front+tri:mid+traps bb w 2
++barbell-close-grip-overhead-press Вертикальный жим штанги узким хватом
+@pullover pecs+lats:serr+tri bb+dec w 2
++barbell-decline-pullover Пуловер со штангой на скамье головой вниз
+@bench pecs:front+tri bb+dec w 2
++barbell-decline-reverse-grip-bench-press Жим вниз головой обратным хватом
+@bridge glute:ham bb+box w 2
++barbell-feet-elevated-glute-bridge Мост со штангой и стопами на скамье
+@front front:pecs bb w 2
++barbell-front-raise Подъём штанги перед собой до плеч
+@strong glute+quad+traps:front+ham bb w 2
++barbell-hang-high-pull Высокая тяга штанги с виса
+@clean glute+ham+quad:calves+lower+traps bb w 2
++barbell-hang-power-clean Взятие штанги с виса в стойку
+@snatch glute+ham+quad:front+lower+traps+back bb w 3
++barbell-hang-power-snatch Рывок с виса в полуприсед
+@bench pecs+tri:front bb+inc w 2
++barbell-incline-close-grip-bench-press Жим штанги узким хватом на наклонной скамье
+@bench pecs:front+tri bb+inc w 2
++barbell-incline-reverse-grip-bench-press Наклонный жим штанги обратным хватом
+@row lats+back:bi+rear bb+inc w 2
++barbell-incline-reverse-grip-row Тяга штанги лёжа на наклонной скамье обратным хватом
+@legjump glute+quad:calves+ham bb w 2
++barbell-jump-squat Выпрыгивание со штангой
+@squat glute:ham bb w 2
++barbell-kneeling-squat Приседания со штангой стоя на коленях|Начните на коленях на мягком мате, направьте таз к пяткам и разогните бёдра
+@lateral mid:front+traps bb w 2
++barbell-landmine-lateral-raise Отведение руки в лэндмайне
+@over pecs+front:serr+tri bb w 2
++barbell-landmine-press Жим лэндмайна двумя руками
+@squat glute+quad:abs+add+back bb w 2
++barbell-landmine-squat Присед с закреплённым концом штанги
+@squat glute+quad:add+lower bb w 2
++barbell-low-bar-back-squat Присед с низким положением грифа
+@dead glute+ham:fore+lower+quad+back bb w 2
++barbell-pause-deadlift Становая тяга с паузой|Остановите гриф ниже колена без потери натяжения, затем завершите подъём
+@squat glute+quad:add+lower bb w 2
++barbell-pause-squat Присед со штангой с паузой|Выдержите неподвижную паузу в контролируемой нижней точке
+@pullover pecs+lats:front+tri bb+flat w 2
++barbell-pullover-to-press Пуловер со штангой и жимом|Вернув гриф к груди, выполните жим вверх
+@bench pecs+tri:front bb+flat w 2
++barbell-reverse-grip-close-grip-bench-press Узкий жим штанги обратным хватом
+@extension tri bb+flat w 2
++barbell-reverse-grip-lying-triceps-extension Французский жим штанги обратным хватом лёжа
+@row lats+back:bi+rear bb+flat w 2
++barbell-seal-row Тяга штанги лёжа на высокой горизонтальной скамье
+@raise hipflex:abs+quad bb+flat w 2
++barbell-seated-alternating-leg-raise Поочерёдный подъём ног сидя над грифом
+@extension tri bb+flat w 2
++barbell-seated-overhead-triceps-extension Французский жим штанги сидя
+@bench pecs:front+obl+tri bb w 2
++barbell-single-arm-floor-press Жим штанги одной рукой на полу
+@dead glute+ham:fore+lower bb w 2
++barbell-single-leg-deadlift Становая тяга со штангой на одной ноге
+@bench pecs:front+tri bb+flat w 2
++barbell-spoto-press Жим Спото|Удержите гриф неподвижно чуть выше груди, не касаясь её, затем выжмите
+@turn obl:abs bb w 2
++barbell-standing-twist Повороты стоя со штангой на плечах
+@upright glute+ham+traps:quad+mid+back bb w 2
++barbell-sumo-deadlift-high-pull Становая сумо с высокой протяжкой штанги
+@strong front+glute+quad:mid+tri bb w 2
++barbell-thruster Трастер со штангой|Из фронтального приседа разогните ноги и направьте гриф вверх над плечами
+@over front+mid:traps+tri bb w 2
++barbell-wide-grip-overhead-press Жим штанги широким хватом над головой
+@upright mid+traps:bi bb w 2
++barbell-wide-grip-upright-row Протяжка штанги широким хватом
+@over front+mid:abs+tri+back bb w 2
++barbell-z-press Z-жим штанги|Сядьте на пол с вытянутыми ногами и выжимайте гриф без отклонения назад
+@ropewave fore+front:abs+back ropes t 2
++battle-rope-double-wave Одновременная волна двумя канатами
+@ropewave abs+front+lats:fore+glute+quad ropes t 2
++battle-rope-slam Удары канатами о пол
+@plank abs:front+quad+serr bw t 2
++bear-plank Медвежья планка|Поднимите колени на несколько сантиметров над полом, удерживая их под тазом
+@hip glute+lower:ham flat b 2
++bench-reverse-hyperextension Обратная гиперэкстензия на обычной скамье
+@inverted lats+back:bi+rear bar b 2
++bent-knee-inverted-row Австралийские подтягивания с согнутыми коленями
+@bridge glute:ham flat b 2
++bodyweight-hip-thrust Подъём таза без веса с лопатками на скамье
+@curl bi:fore bw b 2
++bodyweight-side-lying-biceps-curl Сгибание руки с подъёмом корпуса лёжа на боку
+@hinge glute+ham:calves+lower bw b 2
++bodyweight-single-leg-deadlift Наклон на одной ноге без веса
+@flex ham:calves bw b 2
++bodyweight-standing-leg-curl Сгибание ноги стоя без отягощения
+@squat add+glute+quad:ham bw b 2
++bodyweight-sumo-squat Присед сумо без отягощения
+@plank abs:front+glute+obl bosu t 2
++bosu-ball-plank Планка на полусфере BOSU
+@push pecs:abs+front+tri bosu b 2
++bosu-ball-push-up Отжимания от полусферы BOSU
+@squat glute+quad:add+calves bosu b 2
++bosu-ball-squat Присед на полусфере BOSU
+@legjump calves+glute+quad:ham box b 2
++box-drop-to-single-leg-landing Спрыгивание с тумбы с приземлением на одну ногу
+@burpee pecs+glute+quad:calves+front+ham+tri box b 2
++burpee-box-jump Бёрпи с запрыгиванием на тумбу
+@burpee pecs+glute+quad:calves+front+ham+tri bw b 2
++burpee-broad-jump Бёрпи с прыжком в длину
+@extension tri cable w 2
++cable-alternating-triceps-extension Попеременное разгибание рук на блоке
+@flex ham:calves cable assist 2
++cable-assisted-nordic-hamstring-curl Нордические сгибания с помощью верхнего блока
+@curl bi:fore cable w 2
++cable-bayesian-curl Байесовское сгибание на блоке|Встаньте спиной к блоку и оставьте локоть позади туловища
+@cup fore cable w 2
++cable-behind-the-back-wrist-curl Сгибание запястий за спиной на блоке
+@curl bi:fore cable w 2
++cable-close-grip-curl Сгибание рук на блоке узким хватом
+@curl bi:fore cable+flat w 2
++cable-concentration-curl Концентрированное сгибание на блоке
+@extension tri cable w 2
++cable-concentration-triceps-extension Концентрированное разгибание руки с блока
+@extension tri cable w 2
++cable-cross-body-triceps-extension Разгибание руки на блоке поперёк корпуса
+@vertical lats:bi+back cable w 2
++cable-crossover-lat-pulldown Перекрёстная тяга двух верхних блоков
+@bench pecs:front+tri cable+dec w 2
++cable-decline-bench-press Жим блоков на скамье головой вниз
+@fly pecs:front cable+dec w 2
++cable-decline-fly Разводка на блоках на скамье головой вниз
+@curl bi:fore+rear cable w 2
++cable-drag-curl Сгибание вдоль корпуса на блоке
+@curl bi+fore cable+scott w 2
++cable-hammer-preacher-curl Молотковое сгибание на блоке на скамье Скотта
+@curl bi:fore cable+inc w 2
++cable-incline-curl Сгибание на нижнем блоке сидя на наклонной скамье
+@row lats+back:bi+rear cable+inc w 2
++cable-incline-row Тяга блока с опорой грудью на наклонную скамью
+@row lats:obl+rear+tri cable w 2
++cable-kayak-row Тяга «каяк» на блоке
+@row rear+back:bi+traps cable w 2
++cable-kneeling-rear-delt-row Тяга блока на задние дельты с колен
+@pullover lats:pecs+tri cable+flat w 2
++cable-lying-pullover Пуловер на блоке лёжа на скамье
+@reverse rear:traps+back cable+flat w 2
++cable-lying-reverse-fly Обратное разведение на блоках лёжа
+@row rear+back:bi+traps cable w 2
++cable-rear-delt-row Тяга блока с разведёнными локтями на задние дельты
+@curl bi+fore cable+scott w 2
++cable-reverse-grip-preacher-curl Сгибание на блоке обратным хватом на скамье Скотта
+@wrist fore cable+flat w 2
++cable-reverse-wrist-curl Разгибание кистей на нижнем блоке
+@row lats+back:bi+obl+rear cable w 2
++cable-seated-alternating-row Попеременная горизонтальная тяга блоков сидя
+@press pecs:front+tri cable+flat w 2
++cable-seated-chest-press Жим тросовых рукоятей от груди сидя
+@curl bi:fore cable+flat w 2
++cable-seated-curl Сгибание рук на блоке сидя
+@row lats+back:bi+rear cable w 2
++cable-seated-high-row Тяга верхнего блока к груди сидя с отклонением
+@reverse rear:traps+back cable+flat w 2
++cable-seated-reverse-fly Обратное разведение на блоках сидя
+@row lats+back:bi+rear cable w 2
++cable-seated-reverse-grip-high-row Высокая тяга блока сидя обратным хватом
+@internal cuff:pecs cable+flat w 2
++cable-seated-shoulder-internal-rotation Внутреннее вращение плеча на блоке сидя
+@row lats+back:bi+rear cable w 2
++cable-seated-wide-grip-row Горизонтальная тяга блока широким хватом
+@reverse rear:traps+back cable w 2
++cable-single-arm-bent-over-reverse-fly Разведение одной рукой с блока в наклоне
+@row lats+back:bi+lower+rear cable w 2
++cable-single-arm-bent-over-row Тяга нижнего блока одной рукой в наклоне
+@bench pecs:front+obl+tri cable+dec w 2
++cable-single-arm-decline-bench-press Жим одной рукой на блоке головой вниз
+@fly pecs:front cable+dec w 2
++cable-single-arm-decline-fly Одноручное сведение на блоке головой вниз
+@curl bi+fore cable+scott w 2
++cable-single-arm-hammer-preacher-curl Молоток одной рукой на блоке на скамье Скотта
+@bench pecs:front+tri cable+inc w 2
++cable-single-arm-incline-bench-press Наклонный жим одной рукой на блоке
+@extension tri cable w 2
++cable-single-arm-overhead-triceps-extension Разгибание одной руки из-за головы на блоке
+@curl bi:fore cable+scott w 2
++cable-single-arm-preacher-curl Сгибание одной руки на блоке на скамье Скотта
+@row rear+back:bi+traps cable w 2
++cable-single-arm-rear-delt-row Тяга блока одной рукой на заднюю дельту
+@curl bi+fore cable w 2
++cable-single-arm-reverse-curl Сгибание одной руки на блоке хватом сверху
+@curl bi+fore cable+scott w 2
++cable-single-arm-reverse-grip-preacher-curl Сгибание одной руки обратным хватом на блоке Скотта
+@row lats+back:bi+obl+rear cable w 2
++cable-single-arm-rotational-row Одноручная тяга троса с разворотом корпуса
+@calf calves cable w 2
++cable-single-leg-calf-raise Подъём на носок одной ноги с нижним блоком
+@squat quad+back:bi+glute+lats cable w 2
++cable-squat-to-row Присед с горизонтальной тягой блока
+@press pecs:front+tri cable+fit w 2
++cable-stability-ball-chest-press Жим блоков на фитболе
+@fly pecs:front cable+fit w 2
++cable-stability-ball-incline-fly Наклонное сведение блоков на фитболе
+@turn obl:abs cable+fit w 2
++cable-stability-ball-russian-twist Русский твист на фитболе с блоком
+@press pecs:front+tri cable+fit w 2
++cable-stability-ball-single-arm-chest-press Жим одной рукой с блока на фитболе
+@fly pecs:front cable+fit w 2
++cable-stability-ball-single-arm-fly Сведение одной рукой на блоке на фитболе
+@calf calves cable w 2
++cable-standing-calf-raise Подъём на носки стоя на нижнем блоке
+@row lats+back:bi+rear cable w 2
++cable-standing-row Тяга блока к поясу стоя
+@pull lats+back:bi+fore+rear bar b 2
++chest-to-bar-pull-up Подтягивание с касанием перекладины грудью
+@mob neck bw t 2
++chin-tuck Втягивание подбородка назад
+@abduct glmed:glute bw b 2
++clamshell Ракушка лёжа на боку без резины
+@pull lats:fore+back bar b 2
++close-grip-chin-up Подтягивания узким обратным хватом
+@pull lats:bi+fore+back bar b 2
++close-grip-neutral-grip-pull-up Подтягивания узким нейтральным хватом
+@plank add:glute+obl flat t 2
++copenhagen-plank Копенгагенская планка|В боковом упоре расположите верхнюю ногу на устойчивой скамье, удерживайте таз на весу
+@squat glute+quad:add+ham bw b 2
++cossack-squat Казачий присед|Перенесите таз к одной пятке, противоположную ногу выпрямите и разверните носок вверх
+@stretch hipflex+quad bw t 1
++couch-stretch Растяжка передней поверхности бедра у дивана
+@corework obl:abs+glute+tri bw b 2
++crab-toe-touch Касания противоположной стопы в обратном упоре
+@crawl glute+tri:abs+front+ham+rear bw t 2
++crab-walk Крабовая проходка животом вверх
+@climb hipflex+obl:front+quad bw t 2
++cross-body-mountain-climber Скалолаз по диагонали
+@lunge glute+quad:glmed+add+ham bw b 2
++curtsy-lunge Выпады реверанс
+@crunch abs:hipflex dec b 2
++decline-sit-up Полный подъём туловища на наклонной скамье
+@corework obl:hipflex dec b 2
++decline-twisting-sit-up Подъём туловища с поворотом на наклонной скамье
+@balance add+calves+glute:ham+lower+quad bw t 2
++deep-squat-hold Удержание глубокого приседа
+@stretch pecs:front bw t 1
++doorway-chest-stretch Растяжка груди в дверном проёме
+@corework abs:hipflex+lats+obl flat b 2
++dragon-flag Флаг дракона|Держитесь за опору за головой, опирайтесь на верх спины. Опускайте прямой корпус только в доступной амплитуде
+@curl bi+front:fore+tri db w 2
++dumbbell-alternating-hammer-curl-to-press Попеременный молоток с жимом гантели
+@lateral mid:front+traps db w 2
++dumbbell-alternating-lateral-raise Попеременное разведение гантелей в стороны
+@curl bi:fore db+scott w 2
++dumbbell-alternating-preacher-curl Попеременное сгибание гантелей на скамье Скотта
+@extension tri db w 2
++dumbbell-alternating-triceps-kickback Попеременное разгибание рук назад с гантелями
+@burpee pecs+glute+quad:abs+front+tri db w 2
++dumbbell-burpee Бёрпи с гантелями
+@strong front+glute+quad:ham+lower+traps+tri db w 2
++dumbbell-clean-and-press Взятие гантелей на плечи с жимом
+@push pecs+tri:front db b 2
++dumbbell-close-grip-push-up Узкие отжимания с опорой на две гантели
+@lunge glute+quad:add+ham+obl db w 2
++dumbbell-contralateral-forward-lunge Выпад с гантелью в противоположной руке
+@squat glute+quad:add+ham db w 2
++dumbbell-cossack-squat Казачий присед с гантелью
+@lunge glute+quad:glmed+add+ham db w 2
++dumbbell-curtsy-lunge Выпады реверанс с гантелями
+@dead glute+ham:fore+lower+quad+traps db w 2
++dumbbell-deadlift Классическая становая тяга с гантелями
+@bench pecs:front+tri db+dec w 2
++dumbbell-decline-neutral-grip-bench-press Жим гантелей нейтральным хватом головой вниз
+@shrug traps:fore+back db+dec w 2
++dumbbell-decline-shrug Шраги гантелями на скамье головой вниз
+@push pecs:front+tri db b 2
++dumbbell-deficit-push-up Отжимания между гантелями с увеличенной амплитудой
+@strong front+glute+quad:pecs+ham+lower+traps+tri db w 2
++dumbbell-devil-press Дьявольский жим с двумя гантелями|После отжимания подведите стопы к гантелям и выполните подъём снарядов над головой
+@fingerflex fore db+flat w 2
++dumbbell-finger-curl Сгибание пальцев с гантелями
+@fly pecs:front db w 2
++dumbbell-floor-fly Разводка гантелей на полу
+@squat glute+quad:abs+back db w 2
++dumbbell-front-squat Фронтальный присед с двумя гантелями
+@bridge glute:ham db w 2
++dumbbell-glute-bridge Ягодичный мост с гантелью
+@squat glute+quad:add db w 2
++dumbbell-goblet-squat Кубковый присед с гантелью
+@curl bi+fore db+inc w 2
++dumbbell-hammer-spider-curl Паучьи сгибания гантелей нейтральным хватом
+@bridge glute:ham db+flat w 2
++dumbbell-hip-thrust Подъём таза от скамьи с гантелью
+@bench pecs:front+tri db+inc w 2
++dumbbell-incline-alternating-bench-press Попеременный жим гантелей на наклонной скамье
+@row lats+back:bi+rear db+inc w 2
++dumbbell-incline-reverse-grip-row Тяга гантелей обратным хватом лёжа на наклонной скамье
+@extension tri db+inc w 2
++dumbbell-incline-triceps-extension Французский жим гантелей на наклонной скамье
+@front traps:rear+cuff+serr db+inc w 2
++dumbbell-incline-y-raise Подъём гантелей буквой Y на наклонной скамье
+@hinge glute+ham:lower box+db w 2
++dumbbell-kickstand-deadlift Румынская тяга с гантелями с опорой на носок задней ноги
+@lunge glute+quad:add+ham db w 2
++dumbbell-lateral-lunge Боковые выпады с гантелями
+@lunge bi+glute+quad:fore+ham db w 2
++dumbbell-lunge-to-curl Выпад с гантелями и сгибанием рук
+@extension tri db+flat w 2
++dumbbell-lying-alternating-triceps-extension Попеременный французский жим гантелей лёжа
+@flex ham:calves db+flat w 2
++dumbbell-lying-leg-curl Сгибание ног лёжа с гантелью между стоп
+@row rear+back:bi+traps db+flat w 2
++dumbbell-lying-rear-delt-row Тяга гантелей на заднюю дельту лёжа грудью на скамье
+@extension tri db+flat w 2
++dumbbell-lying-single-arm-triceps-extension Разгибание одной руки с гантелью лёжа
+@cup fore db+flat w 2
++dumbbell-neutral-grip-wrist-curl Сгибание запястья с гантелью нейтральным хватом
+@squat glute+quad:add+ham db w 2
++dumbbell-pistol-squat Присед пистолет с гантелью
+@over front+quad:glute+traps+tri db w 2
++dumbbell-push-press Швунг с гантелями
+@row rear+back:bi+lower+traps db w 2
++dumbbell-rear-delt-row Тяга гантелей на задние дельты в наклоне
+@bench pecs:front+tri db+flat w 2
++dumbbell-reverse-grip-bench-press Жим гантелей лёжа обратным хватом
+@row lats+back:bi+lower+rear db w 2
++dumbbell-reverse-grip-bent-over-row Тяга гантелей в наклоне обратным хватом
+@curl bi+fore db+flat w 2
++dumbbell-reverse-grip-concentration-curl Концентрированное сгибание гантели обратным хватом
+@curl bi+fore db+scott w 2
++dumbbell-reverse-grip-preacher-curl Сгибание гантелей на скамье Скотта обратным хватом
+@curl bi+fore db+inc w 2
++dumbbell-reverse-spider-curl Паучье сгибание гантелей обратным хватом
+@front front:pecs db+flat w 2
++dumbbell-seated-alternating-front-raise Попеременный подъём гантелей вперёд сидя
+@curl bi+fore db+flat w 2
++dumbbell-seated-alternating-hammer-curl Попеременный молоток сидя
+@over front+mid:traps+tri db+flat w 2
++dumbbell-seated-alternating-shoulder-press Попеременный жим гантелей сидя
+@calf calves db+flat w 2
++dumbbell-seated-calf-raise Подъём на носки сидя с гантелями на обоих коленях
+@curl bi+front:fore+mid+tri db+flat w 2
++dumbbell-seated-curl-to-press Сгибание гантелей с переходом в жим сидя
+@front front:pecs db+flat w 2
++dumbbell-seated-front-raise Подъём двух гантелей перед собой сидя
+@curl bi+fore db+flat w 2
++dumbbell-seated-hammer-curl Молотки сидя
+@over front+mid:traps+tri db+flat w 2
++dumbbell-seated-neutral-grip-shoulder-press Жим гантелей сидя параллельным хватом
+@lateral mid:front+traps db w 2
++dumbbell-side-lying-lateral-raise Мах гантелью в сторону лёжа на боку
+@reverse obl+rear:glmed+abs+back db w 2
++dumbbell-side-plank-rear-delt-fly Разведение гантели в боковой планке
+@bench pecs:front+tri db+dec w 2
++dumbbell-single-arm-decline-bench-press Жим одной гантели лёжа головой вниз
+@fly pecs:front db+dec w 2
++dumbbell-single-arm-decline-fly Разведение одной гантели на скамье головой вниз
+@curl bi+fore db+scott w 2
++dumbbell-single-arm-hammer-preacher-curl Молоток одной рукой на скамье Скотта
+@bench pecs:front+tri db+inc w 2
++dumbbell-single-arm-incline-bench-press Жим одной гантели лёжа на наклонной скамье
+@fly pecs:front db+inc w 2
++dumbbell-single-arm-incline-fly Разведение одной гантели на наклонной скамье
+@row lats+back:bi+rear db+inc w 2
++dumbbell-single-arm-incline-reverse-grip-row Тяга гантели одной рукой обратным хватом с опорой грудью
+@over front+mid:obl+traps+tri db w 2
++dumbbell-single-arm-neutral-grip-shoulder-press Жим гантели одной рукой нейтральным хватом стоя
+@riser fore db+flat w 2
++dumbbell-single-arm-neutral-grip-wrist-curl Подъём кисти с одной гантелью нейтральным хватом
+@carry front+obl:fore+serr+traps db dw 2
++dumbbell-single-arm-overhead-carry Перенос гантели над головой одной рукой
+@curl bi+fore db w 2
++dumbbell-single-arm-reverse-curl Сгибание одной руки с гантелью хватом сверху
+@reverse rear:traps+back db+flat w 2
++dumbbell-single-arm-reverse-fly Отведение одной гантели в наклоне на заднюю дельту
+@bench pecs:front+obl+tri db+flat w 2
++dumbbell-single-arm-reverse-grip-bench-press Жим одной гантели обратным хватом лёжа
+@curl bi+fore db+scott w 2
++dumbbell-single-arm-reverse-grip-preacher-curl Сгибание одной руки обратным хватом на скамье Скотта с гантелью
+@curl bi:fore db+inc w 2
++dumbbell-single-arm-spider-curl Паучье сгибание одной руки с гантелью
+@bridge glute:ham db+flat w 2
++dumbbell-single-leg-hip-thrust Ягодичный мост на одной ноге с гантелью и опорой на скамью
+@squat bi+glute+quad:fore+ham db w 2
++dumbbell-squat-to-curl Приседание с гантелями и сгибанием рук
+@bench pecs:front+tri db+fit w 2
++dumbbell-stability-ball-chest-press Жим гантелей на фитболе
+@fly pecs:front db+fit w 2
++dumbbell-stability-ball-fly Разведение гантелей на фитболе
+@pullover lats:tri db+fit w 2
++dumbbell-stability-ball-pullover Пуловер с гантелью на фитболе
+@side obl:lower db+fit w 2
++dumbbell-stability-ball-side-bend Боковой наклон на фитболе с гантелью
+@bench pecs:front+tri db+fit w 2
++dumbbell-stability-ball-single-arm-chest-press Жим одной гантели на фитболе
+@fly pecs:front db+fit w 2
++dumbbell-stability-ball-single-arm-fly Разведение одной гантели на фитболе
+@step bi+glute+quad:fore+ham box+db w 2
++dumbbell-step-up-to-curl Зашагивание со сгибанием рук с гантелями
+@hinge glute+ham:lower db w 2
++dumbbell-sumo-pull-through Протяжка гантели между ног в стойке сумо
+@curl bi:fore db w 2
++dumbbell-waiter-curl Сгибание рук с гантелью «Официант»|Поддерживайте верхний диск ладонями снизу, удерживая гантель вертикально.
+@turn obl:abs+front db w 2
++dumbbell-woodchop Дровосек с гантелью
+@over front+mid:traps+tri ez+inc w 2
++ez-bar-anti-gravity-press Антигравитационный жим EZ-грифа лёжа грудью на скамье
+@curl bi:fore ez+flat w 2
++ez-bar-concentration-curl Концентрированное сгибание рук с EZ-грифом
+@extension tri:pecs+front ez+flat w 2
++ez-bar-jm-press JM-жим с EZ-грифом
+@extension tri ez+flat w 2
++ez-bar-lying-behind-the-head-triceps-extension Французский жим EZ-грифа лёжа с опусканием за голову
+@pullover lats:pecs+tri ez+flat w 2
++ez-bar-pullover Пуловер лёжа с EZ-грифом
+@row lats+back:bi+fore+lower+rear ez w 2
++ez-bar-reverse-grip-bent-over-row Тяга EZ-грифа обратным хватом в наклоне
+@curl bi+fore ez+scott w 2
++ez-bar-reverse-grip-preacher-curl Сгибание рук с EZ-грифом хватом сверху на скамье Скотта
+@curl bi:fore ez+flat w 2
++ez-bar-seated-curl Сгибание рук с EZ-грифом сидя
+@extension tri ez+flat w 2
++ez-bar-seated-overhead-triceps-extension Разгибание рук с EZ-грифом из-за головы сидя
+@curl bi:fore ez w 2
++ez-bar-wide-grip-curl Сгибание рук с EZ-грифом широким хватом
+@benchdip tri:pecs+front bw b 2
++floor-triceps-dip Обратные отжимания от пола
+@corework abs:lats+obl+serr foam b 2
++foam-roller-body-saw Планка с прокатом голеней на ролле
+@stretch pecs+front:back foam t 1
++foam-roller-seated-chest-stretch Растяжка грудных мышц сидя с роллом
+@smr tib foam t 2
++foam-roller-shin-roll Прокат передней поверхности голени
+@stretch lats:back foam t 1
++foam-roller-side-lat-stretch Боковая растяжка широчайших с роллом
+@mob back:pecs+lats foam t 2
++foam-roller-thoracic-extension Разгибание грудного отдела на ролле
+@drill ham:hipflex+quad bw t 2
++frankenstein-walk Шаги с махом прямой ноги к противоположной ладони
+@crunch abs:obl bw b 2
++frog-crunch Скручивание «Лягушка»
+@bridge glute:add+ham bw b 2
++frog-pump Ягодичный мост со сведёнными стопами
+@balance abs+front:pecs+fore+tri bw t 2
++frog-stand Баланс «Лягушка» на руках
+@lever abs+lats:glute+back bar b 3
++front-lever-raise Подъём в передний вис
+@crunch abs+hipflex:obl+quad hyper b 2
++ghd-sit-up Подъём туловища на GHD
+@bridge glute:abs+ham bw b 2
++glute-bridge-march Марш в ягодичном мосту
+@calf calves machine w 2
++hack-squat-calf-raise Подъём на носки в гакк-тренажёре
+@mob add bw t 2
++half-kneeling-adductor-rock-back Перекаты таза назад с отведённой ногой в упоре на руках
+@raise obl:fore+hipflex+lats bar b 2
++hanging-twisting-leg-raise Подъём ног в висе со скручиванием
+@corework ham+quad bw t 2
++heel-slide Скольжение пяткой лёжа
+@abduct glmed:glute+obl box b 2
++hip-hike Подъём таза на одной ноге на краю ступени
+@corework abs:hipflex+obl+quad bw b 2
++hollow-body-rock Перекаты в положении лодочки на спине
+@flag lats+obl:abs+mid+tri post t 3
++human-flag Флаг на вертикальной опоре
+@dip tri:front bars b 3
++impossible-dip Невозможные отжимания на брусьях|Переносите опору с предплечий на ладони. Используйте страховку.
+@serr serr flat b 2
++incline-scapular-push-up Лопаточные отжимания от возвышения
+@plank obl:glmed+abs flat t 2
++incline-side-plank Боковая планка с опорой рукой на скамью
+@raise abs inc b 2
++incline-straight-leg-hip-raise Подъём таза с прямыми ногами на наклонной скамье
+@swing glute+ham:abs+front+lower+traps bell w 2
++kettlebell-american-swing Американский мах гирей|Завершайте мах над головой только при свободной подвижности плеч.
+@over fore+front+mid:abs+cuff+tri bell w 2
++kettlebell-bottoms-up-press Жим гири дном вверх|Удерживайте дужку над запястьем, начните с лёгкой гири.
+@row lats+back:bi+fore+glute+lower+rear bell w 2
++kettlebell-gorilla-row Тяга двух гирь «Горилла»|Пока одна гиря поднимается, вторая служит опорой на полу.
+@carry front+obl:abs+cuff+traps+tri bell dw 2
++kettlebell-overhead-carry Ходьба с гирями над головой
+@carry abs+back:fore+front+glute+quad bell dw 2
++kettlebell-rack-carry Перенос гирь в стойке на груди
+@lunge glute+quad:add+ham bell w 2
++kettlebell-reverse-lunge Выпад назад с гирями
+@hinge glute+ham:fore+lower bell w 2
++kettlebell-romanian-deadlift Румынская тяга с гирями
+@over front+mid:traps+tri bell+flat w 2
++kettlebell-seated-overhead-press Жим гирь сидя
+@pull lats:abs+bi+fore+back bar b 2
++kipping-pull-up Подтягивания киппингом
+@push pecs+tri:front bw b 2
++kneeling-close-grip-push-up Узкие отжимания с колен
+@stretch tib:quad bw t 1
++kneeling-shin-stretch Растяжка передней поверхности голени на коленях
+@plank obl:abs+glmed bw t 2
++kneeling-side-plank Боковая планка на коленях
+@dip pecs+tri:front bar b 3
++korean-dip Корейские отжимания на перекладине за спиной
+@pull abs+lats:bi+fore+hipflex+back bar b 2
++l-sit-pull-up Подтягивания уголком
+@legjump calves:quad+glute bw b 2
++lateral-line-hop Боковые прыжки через линию
+@curl bi:fore bw b 2
++leg-resisted-concentration-curl Концентрированное сгибание руки с сопротивлением ноги
+@stretch neck+traps bw t 1
++levator-scapulae-stretch Растяжка мышцы, поднимающей лопатку
+@calfstretch calves bw t 2
++lying-calf-stretch Растяжка икры лёжа
+@neckmove neck flat b 2
++lying-neck-curl Сгибание шеи лёжа на спине без отягощения
+@turn obl:abs bw b 2
++lying-windshield-wiper Дворники лёжа на спине
+@grip fore machine w 2
++machine-grip-squeeze Сжатие рукоятей в кистевом тренажёре
+@shrug traps:back machine w 2
++machine-gripless-shrug Шраги в тренажёре с опорой плечами под валики
+@curl bi+fore machine w 2
++machine-hammer-preacher-curl Молотковые сгибания в тренажёре с упором локтей
+@turn obl:abs machine w 2
++machine-kneeling-torso-rotation Вращение корпуса в тренажёре стоя на коленях
+@row lats+back:bi+rear machine w 2
++machine-reverse-grip-high-row Высокая тяга в тренажёре обратным хватом
+@vertical lats:bi+fore+back machine w 2
++machine-reverse-grip-lat-pulldown Вертикальная тяга обратным хватом в рычажном тренажёре
+@curl bi+fore machine w 2
++machine-reverse-grip-preacher-curl Сгибание рук на тренажёре Скотта обратным хватом
+@row lats+back:bi+rear machine w 2
++machine-reverse-grip-t-bar-row Тяга Т-грифа в тренажёре обратным хватом
+@row lats+back:bi+rear machine w 2
++machine-seated-alternating-close-grip-row Попеременная тяга узким хватом сидя в тренажёре
+@row lats+back:bi+rear machine w 2
++machine-seated-close-grip-row Горизонтальная тяга узким хватом в тренажёре
+@hinge glute+lower:ham machine w 2
++machine-seated-good-morning Наклоны сидя в тренажёре гудморнинг
+@crunch abs:hipflex machine w 2
++machine-seated-leg-raise-crunch Скручивания сидя со встречным подъёмом ног в тренажёре
+@row lats+back:bi+rear+traps machine w 2
++machine-single-arm-high-row Высокая рычажная тяга одной рукой
+@vertical lats:bi+back machine w 2
++machine-single-arm-lat-pulldown Вертикальная рычажная тяга одной рукой
+@over front+mid:traps+tri machine w 2
++machine-single-arm-shoulder-press Жим одной рукой вверх в тренажёре
+@press pecs:front+tri machine w 2
++machine-standing-chest-press Жим от груди стоя в тренажёре
+@crunch abs:obl bw b 2
++mcgill-curl-up Скручивание Макгилла|Одну ногу согните, кисти поместите под поясницу и лишь слегка приподнимите голову и плечи.
+@slam abs+lats+obl:front+glute+quad med w 2
++medicine-ball-rotational-slam Удар медболом об пол с разворотом
+@slamthrow quad+glute+front:tri+abs med w 2
++medicine-ball-squat-throw-to-wall Бросок медбола в стену из приседа
+@raise obl:abs+hipflex+tri bars b 2
++parallel-bar-side-leg-raise Подъём ног в сторону в упоре на брусьях
+@extension tri bw b 2
++partner-resisted-overhead-triceps-extension Разгибание рук из-за головы с сопротивлением партнёра
+@squat glute+quad:add+calves machine w 2
++pendulum-squat Маятниковый присед в тренажёре
+@push pecs+front:abs+serr+tri bw b 3
++planche-push-up Отжимания в горизонте
+@plankjack abs+glmed:serr+calves+obl bw t 2
++plank-jack Прыжки ногами врозь в планке
+@turn obl:abs+front bw b 2
++plank-rotation Повороты из высокой планки в боковую
+@plank abs+tri:front+obl+serr bw b 2
++plank-up-down Переходы с предплечий на ладони в планке
+@circle front+cuff:tri+back plate t 2
++plate-halo Ореол с блином
+@legjump calves:quad+tib bw b 2
++pogo-jump Пружинящие прыжки за счёт голеностопа
+@drill glute+quad+calves:hipflex+ham bw b 2
++power-skip Подскоки вверх с выносом бедра
+@raiseleg glute+lower:ham bw t 2
++prone-flutter-kick Ножницы животом вниз
+@neckmove neck:traps flat b 2
++prone-neck-extension Разгибание шеи лёжа без отягощения
+@mob hipflex+lower+obl:pecs+glute bw t 2
++prone-scorpion Повороты «Скорпион» лёжа на животе
+@mob rear+traps+back:lower+cuff bw b 2
++prone-y-t-w-raise Подъёмы рук Y–T–W лёжа на животе
+@push pecs+front:abs+serr+tri bw b 2
++pseudo-planche-push-up Псевдогоризонтальные отжимания с выносом плеч за кисти
+@quadset quad bw t 2
++quadriceps-set Изометрическое напряжение квадрицепса лёжа
+@quadstretch quad bw t 2
++quadruped-quad-stretch Растяжка квадрицепса на четвереньках
+@stretch fore bw t 1
++quadruped-wrist-stretch Растяжка запястий на четвереньках
+@drill calves+quad:glute+hipflex bw t 2
++quick-feet Быстрые шаги на месте
+@lunge hipflex+quad:front+glute bw b 2
++reverse-lunge-with-overhead-reach Выпад назад с вытягиванием рук вверх
+@revnordic quad:abs+glute+hipflex bw b 2
++reverse-nordic-curl Обратное нордическое сгибание|Начните стоя на коленях. Отклоняйтесь назад прямой линией от коленей до плеч.
+@plank glute:rear+tri bw b 2
++reverse-plank-with-leg-lift Обратная планка с подъёмом ноги
+@curl bi:abs+fore ring b 2
++ring-biceps-curl Сгибание рук на кольцах
+@fly pecs:abs+bi+front ring b 2
++ring-chest-fly Разведение рук на кольцах
+@face rear+cuff+back:bi+traps ring b 2
++ring-face-pull Тяга к лицу на кольцах
+@roll abs:lats+obl+serr ring b 2
++ring-fallout Выкат на кольцах
+@support abs+hipflex:front+quad+tri ring t 2
++ring-l-sit Уголок на кольцах
+@maltese pecs+front:abs+bi+serr ring t 3
++ring-maltese-hold Мальтийский крест на кольцах
+@maltese pecs+front:abs+bi+serr ring t 3
++ring-straddle-maltese-hold Мальтийский крест на кольцах с разведёнными ногами
+@extension tri:abs ring b 2
++ring-triceps-extension Разгибание рук на кольцах
+@mob add bw t 2
++rocking-frog-stretch Покачивания в позе лягушки
+@dip pecs+tri:front bars b 3
++russian-dip Русские отжимания на брусьях
+@carry abs+back:bi+fore+glute+quad sand dw 2
++sandbag-bear-hug-carry Перенос мешка в обхват
+@squat glute+quad:add+back sand w 2
++sandbag-bear-hug-squat Присед с мешком в обхват
+@strong glute+ham+quad:bi+fore+lower+traps+back sand w 2
++sandbag-shouldering Заброс мешка на плечо
+@lunge glute+quad:abs+add+ham sand w 2
++sandbag-walking-lunge Ходьба выпадами с мешком
+@serr traps:lats bars b 2
++scapular-dip Лопаточные отжимания в упоре на брусьях
+@stretch glute:glmed bw t 1
++seated-figure-four-stretch Растяжка ягодичных сидя «Четвёрка»
+@turn obl:lower bw t 2
++seated-spine-twist Скручивание позвоночника сидя
+@boxing front+obl:pecs+glute+tri bw t 2
++shadowboxing-hook Боковые удары в бою с тенью
+@mob front+cuff+mid:rear+back bw t 2
++shoulder-car Контролируемые суставные вращения плеча
+@push pecs:front+obl+tri bw b 2
++shoulder-tap-push-up Отжимания с касанием противоположного плеча
+@squat glute+quad:calves+ham bw b 2
++shrimp-squat Приседание «Креветка»|Удерживайте свободную стопу за спиной. Опускайте колено свободной ноги к полу.
+@stretch lats:obl bw t 1
++side-lying-lat-stretch Растяжка широчайших лёжа на боку
+@extension tri:pecs+front bw b 2
++side-lying-triceps-push-up Отжимания на трицепс лёжа на боку
+@corework obl:abs+glmed+glute bw b 2
++side-plank-dip Опускание и подъём таза в боковой планке
+@abduct glmed+obl:abs+glute bw b 2
++side-plank-hip-abduction Боковая планка с отведением верхней ноги
+@adduct add+obl:glute bw b 2
++side-plank-hip-adduction Боковая планка с приведением нижней ноги
+@turn obl:abs+mid bw b 2
++side-plank-rotation Боковая планка со скручиванием под корпус
+@benchdip tri:pecs+front flat b 2
++single-arm-bench-dip Обратные отжимания на одной руке
+@pull lats:abs+bi+fore+back bar b 3
++single-arm-pull-up Подтягивание на одной руке прямым хватом
+@hinge glute+lower:ham hyper b 2
++single-leg-back-extension Гиперэкстензия на одной ноге
+@legjump calves+glute+quad:ham box b 2
++single-leg-box-jump Запрыгивание на тумбу на одной ноге
+@calf calves bw b 2
++single-leg-donkey-calf-raise Подъём на носок «Ослик» на одной ноге
+@calf calves machine w 2
++single-leg-hack-squat-calf-raise Подъём на носок одной ноги в гакк-тренажёре
+@legjump calves+glute+quad:ham bw b 2
++single-leg-hop Повторные прыжки на одной ноге
+@calf calves machine w 2
++single-leg-leg-press-calf-raise Жим носком одной ноги в тренажёре
+@step glute+quad:glmed+calves box b 2
++single-leg-step-down Контролируемый спуск с тумбы на одной ноге
+@squat quad+glute:abs bw b 2
++sit-to-stand Вставание со стула
+@skin abs+lats:bi+pecs+back bar b 3
++skin-the-cat Переворот назад в висе «Шкура кота»
+@stretch cuff:rear bw t 1
++sleeper-stretch Растяжка задней части плеча лёжа на боку
+@lunge glute+quad:add+ham bw b 2
++sliding-reverse-lunge Обратный выпад со скольжением
+@cup fore smith w 2
++smith-machine-behind-the-back-wrist-curl Сгибание кистей в Смите за спиной
+@lunge glute+quad:add+ham smith+flat w 2
++smith-machine-bulgarian-split-squat Болгарский присед в Смите
+@row lats+back:bi+lower+rear smith w 2
++smith-machine-close-grip-bent-over-row Тяга в наклоне узким хватом в Смите
+@curl bi:fore smith w 2
++smith-machine-curl Сгибание рук в Смите
+@dead glute+ham:fore+lower+quad+traps smith w 2
++smith-machine-deadlift Становая тяга в Смите
+@bench pecs+tri:front smith+dec w 2
++smith-machine-decline-close-grip-bench-press Жим в Смите узким хватом головой вниз
+@bench pecs:front+tri smith+dec w 2
++smith-machine-decline-reverse-grip-bench-press Жим в Смите обратным хватом головой вниз
+@bench pecs:front+tri smith+dec w 2
++smith-machine-decline-wide-grip-bench-press Жим в Смите широким хватом головой вниз
+@hinge glute+ham:lower smith w 2
++smith-machine-good-morning Гудморнинг в Смите
+@squat glute+quad:ham smith w 2
++smith-machine-hack-squat Гакк-присед в Смите с выносом стоп
+@bench pecs:front+tri smith+inc w 2
++smith-machine-incline-reverse-grip-bench-press Жим в Смите обратным хватом на наклонной скамье
+@serr serr smith+inc w 2
++smith-machine-incline-scapular-press Лопаточный жим на наклонной скамье в Смите
+@extension tri smith+inc w 2
++smith-machine-incline-triceps-extension Французский жим в Смите на наклонной скамье
+@row rear+back:bi+lower+traps smith w 2
++smith-machine-rear-delt-row Тяга в Смите в наклоне на заднюю дельту
+@bench pecs:front+tri smith+flat w 2
++smith-machine-reverse-grip-bench-press Жим лёжа в Смите обратным хватом
+@row lats+back:bi+lower+rear smith w 2
++smith-machine-reverse-grip-bent-over-row Тяга в наклоне обратным хватом в Смите
+@lunge glute+quad:add+ham smith w 2
++smith-machine-reverse-lunge Выпад назад в Смите
+@hinge glute+ham:fore+lower smith w 2
++smith-machine-romanian-deadlift Румынская тяга в Смите
+@calf calves smith+flat w 2
++smith-machine-seated-single-leg-calf-raise Подъём на носок одной ноги сидя в Смите
+@cup fore smith+flat w 2
++smith-machine-seated-wrist-curl Сгибание кистей сидя в Смите
+@row lats+back:bi+lower+rear smith w 2
++smith-machine-single-arm-row Тяга в Смите одной рукой
+@calf calves smith w 2
++smith-machine-single-leg-calf-raise Подъём на носок одной ноги стоя в Смите
+@lunge glute+quad:add+ham smith w 2
++smith-machine-sprinter-lunge Спринтерский выпад в Смите
+@over front+mid:traps+tri smith w 2
++smith-machine-standing-shoulder-press Жим вверх стоя в Смите
+@squat glute+quad:add+ham smith w 2
++smith-machine-sumo-squat Присед сумо в Смите
+@bench pecs:front+tri smith+flat w 2
++smith-machine-wide-grip-bench-press Жим лёжа в Смите широким хватом
+@burpee abs+glute+quad:pecs+front+hipflex bw b 2
++squat-thrust Переход прыжком из упора присев в планку
+@squat glute+quad:front+obl+back bw b 2
++squat-to-overhead-reach Присед с вытягиванием рук вверх
+@corework rear+back:lower fit b 2
++stability-ball-alternating-arm-raise Попеременный подъём рук с опорой животом на фитбол
+@push pecs+tri:abs+front fit b 2
++stability-ball-close-grip-push-up Узкие отжимания от фитбола
+@benchdip tri:abs+pecs+front fit b 2
++stability-ball-dip Обратные отжимания от фитбола
+@hipstretch hipflex:quad fit t 2
++stability-ball-hip-flexor-stretch Растяжка сгибателей бедра с фитболом
+@stretch lats:obl fit t 1
++stability-ball-lat-stretch Растяжка широчайших с фитболом
+@stretch lower fit t 1
++stability-ball-lower-back-stretch Растяжка поясницы на фитболе
+@push front+mid:traps+tri fit b 2
++stability-ball-pike-push-up Отжимания уголком с ногами на фитболе
+@mob glmed+glute:lower fit t 2
++stability-ball-prone-hip-rotation Вращения тазобедренного сустава лёжа животом на фитболе
+@turn obl:glute+lower fit b 2
++stability-ball-prone-twist Повороты корпуса в упоре ногами на фитбол
+@raiseleg glute+lower:ham fit b 2
++stability-ball-reverse-hyperextension Обратная гиперэкстензия на фитболе
+@hinge lower+obl:glute+ham fit b 2
++stability-ball-rotational-back-extension Гиперэкстензия на фитболе с поворотом
+@hamstretch ham:calves fit t 2
++stability-ball-seated-hamstring-stretch Растяжка задней поверхности бедра сидя на фитболе
+@flex glute+ham:abs+calves fit b 2
++stability-ball-single-leg-hamstring-curl Сгибание одной ноги на фитболе
+@corework abs+obl:front+glute+serr fit b 2
++stability-ball-stir-the-pot Круги предплечьями в планке на фитболе
+@run calves+glute+quad:ham+hipflex bw d 2
++stair-running Бег вверх по лестнице
+@handstand front:hipflex+traps+tri bw b 3
++stalder-press Силовой выход в стойку из угла ноги врозь
+@pull lats+back:bi+fore+rear bar b 2
++sternum-chin-up Подтягивание обратным хватом до грудины
+@push pecs+tri:abs+front bw b 3
++superman-push-up Отжимания с отрывом рук и ног «Супермен»
+@row rear+back:lats+traps bw b 2
++supine-elbow-press Подъём верха спины лёжа с упором локтями в пол
+@mob abs+lower:glute bw t 2
++supine-pelvic-tilt Подкручивание таза лёжа
+@fly pecs:abs+front trx b 2
++suspension-chest-fly Разведение рук в петлях TRX
+@face rear+cuff+back:bi+traps trx b 2
++suspension-face-pull Тяга к лицу в петлях TRX
+@flex ham:abs+glute trx b 2
++suspension-hamstring-curl Сгибание ног в петлях TRX
+@corework abs:front+hipflex+obl trx b 2
++suspension-pike Подъём таза уголком в петлях TRX
+@squat glute+quad:calves+ham trx b 2
++suspension-pistol-squat Пистолет с поддержкой TRX
+@reverse rear+traps+back:abs+mid trx b 2
++suspension-y-fly Разведение рук буквой Y в петлях TRX
+@mob pecs+back:front+obl bw t 2
++thoracic-open-book Раскрытие грудного отдела лёжа «Открытая книга»
+@mob rear+back:lats+obl bw t 2
++thread-the-needle Поворот «Нитка в иголку» на четвереньках
+@legjump calves+glute+quad:ham+traps trap w 2
++trap-bar-jump Прыжок с трэп-грифом
+@shrug traps:fore+back trap w 2
++trap-bar-shrug Шраги с трэп-грифом
+@walk calves+glute+quad:ham treadmill d 2
++treadmill-incline-walk Ходьба по дорожке под уклоном
+@drill glute:hipflex+calves bw t 2
++walking-knee-hug Ходьба с подтягиванием колена к груди
+@drill hipflex+quad:abs+calves bw t 2
++wall-high-knee Бег с высоким бедром в упоре у стены
+@corework obl bw b 2
++wall-seated-side-crunch Боковые скручивания в стульчике у стены
+@squat glute+quad:abs+hipflex bw b 2
++wall-sit-march Марш в стульчике у стены
+@crunch abs:hipflex plate+dec extra 2
++weighted-decline-sit-up Подъём корпуса на наклонной скамье с отягощением
+@raise abs:fore+hipflex db+bar extra 2
++weighted-hanging-leg-raise Подъём ног в висе с отягощением
+@muscleup lats+tri:bi+pecs+front+back bar+plate extra 3
++weighted-muscle-up Выход силой на перекладине с отягощением
+@pull lats:bi+fore+back bar+plate extra 3
++weighted-single-arm-pull-up Подтягивание на одной руке с отягощением
+@squat quad:hipflex plate extra 2
++weighted-sissy-squat Сисси-присед с отягощением
+@hinge lower:glute+ham fit+plate extra 2
++weighted-stability-ball-back-extension Гиперэкстензия на фитболе с отягощением
+@crunch abs:obl fit+plate extra 2
++weighted-stability-ball-overhead-crunch Скручивания на фитболе с отягощением в вытянутых руках
+@turn obl:abs fit+plate extra 2
++weighted-stability-ball-seated-twist Повороты сидя на фитболе с отягощением
+@dip pecs:front+tri bar+plate extra 2
++weighted-straight-bar-dip Отжимания на перекладине с отягощением

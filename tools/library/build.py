@@ -92,8 +92,10 @@ for raw in Path('tools/library/moves.txt').read_text().splitlines():
     grip=next((p for p in ['узким','широким','обратным','нейтральным','сверху','разнохватом'] if p in name.lower()),None)
     assert name and en and primary and all(t in gear or t in mus or t in measure or t in ('one','1','2','3') for t in tags),raw
     rows.append(dict(id=uid,name=name,en=en,aliases=alias.split(';') if alias else [],family=f,category=catname,group=group,primary=primary,secondary=second,tools=tools,level=level,mode=mode,one=one,kind=kind,home=home,posture=posture,grip=grip,source=key if e else None,media=code if code in media else None))
+from extend import extend
+extend(rows,tech,gear,groups,mus,measure,cat,fed,media,Path(sys.argv[2]))
 assert len(rows)==len(set(x['id'] for x in rows))==len(set(x['name'].lower().replace('ё','е') for x in rows))
-assert set(media)<=ids.keys()
+assert {k for k in media if not k.startswith('ref-')}<=ids.keys()
 # Confirmed equivalent movements. Keep the retired source identity as a redirect.
 for retired,keeper in [(314,347),(206,575),(846,129),(511,84)]:
     duplicate=fed[retired]
@@ -106,13 +108,13 @@ def write(file,obj):
     p=out/file
     p.write_text(json.dumps(obj,ensure_ascii=False,separators=(',',':')))
     return [p.stat().st_size, hashlib.sha256(p.read_bytes()).hexdigest()]
-info=write('index.json',dict(schema=1,version='3.4.0',updated='2026-12-30',review='Редакционная подборка без экспертной проверки',source=sha,gear=gear,groups=groups,mus=mus,redirects=aliases,rows=rows))
+info=write('index.json',dict(schema=1,version='3.4.1',updated='2026-12-30',review='Редакционная подборка без экспертной проверки',source=sha,gear=gear,groups=groups,mus=mus,redirects=aliases,rows=rows))
 steps=write('technique.json',tech)
 files=list((out/'media').glob('*.webp'))
 checks={p.name:[p.stat().st_size,hashlib.sha256(p.read_bytes()).hexdigest()] for p in files}
-summary=dict(count=len(rows),merged=len(aliases),fedTotal=len(fed),fed=sum(bool(x['source']) for x in rows),categories=Counter(x['category'] for x in rows),groups=len(set(groups.values())),muscles=len(mus),equipment=len(set(t for x in rows for t in x['tools'])),illustrated=len(media),pairs=sum(len(x)>=2 for x in media.values()),frames=sum(map(len,media.values())),images={s:sum(p.stat().st_size for p in files if p.name.endswith(s+'.webp')) for s in ['208','640','1080']},index=info,technique=steps)
+summary=dict(count=len(rows),merged=len(aliases),fedTotal=len(fed),fed=sum(bool(x['source']) for x in rows),categories=Counter(x['category'] for x in rows),groups=len(set(groups.values())),muscles=len(mus),equipment=len(set(t for x in rows for t in x['tools'])),illustrated=sum(bool(x['media']) and not x.get('photo') for x in rows),photos=sum(x.get('photo')=='photo' for x in rows),stills=sum(x.get('photo')=='still' for x in rows),pairs=sum(len(media[x['media']])>=2 for x in rows if x['media']),frames=sum(len(media[x['media']]) for x in rows if x['media']),images={s:sum(p.stat().st_size for p in files if p.name.endswith(s+'.webp')) for s in ['208','640','1080']},index=info,technique=steps)
 print(summary)
-write('manifest.json',dict(summary,schema=1,version='3.4.0',date='2026-12-30',metadata=[(out/'media.json').stat().st_size,hashlib.sha256((out/'media.json').read_bytes()).hexdigest()],media=checks))
+write('manifest.json',dict(summary,schema=1,version='3.4.1',date='2026-12-30',metadata=[(out/'media.json').stat().st_size,hashlib.sha256((out/'media.json').read_bytes()).hexdigest()],media=checks))
 Path('tools/library/without-illustration.txt').write_text('\n'.join(x['id']+' '+x['name'] for x in rows if not x['media'])+'\n')
 legacy=[]
 for old in json.loads(Path('tools/library/legacy.json').read_text()):

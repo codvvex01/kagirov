@@ -245,6 +245,14 @@ function session(){
       </section></div>`
   })
   refreshClock(root,s)
+  const strip=root.querySelector('.tr-technique')
+  if(strip&&cur){
+    const different=x=>x.j!==cur.j&&pending(x)
+    const next=rows.slice(rows.indexOf(cur)+1).find(different)||rows.find(different)
+    import('./library/session.js?v=kgrv-33-23d6f9f5b18fcd07')
+      .then(module=>module.showTechnique(strip,cur.e,next?.e))
+      .catch(()=>{if(strip.isConnected)strip.textContent='Фото недоступно'})
+  }
 }
 
 function activeCard({root,b,i,input,valid},s,{e,set,j,k},jump){
@@ -343,6 +351,7 @@ function activeCard({root,b,i,input,valid},s,{e,set,j,k},jump){
       <h2>${b(esc(e.name),()=>chooseExercise({current:e}),'tr-link')}</h2></div>${i('Изменить упражнение',modify,'edit')}
     </div>
     ${e.notes?`<p class="tr-notes small">${esc(e.notes)}</p>`:''}
+    <div class="tr-technique"></div>
     <div class="tr-plan small">
       <div class="tr-target"><span>План</span> <strong>${esc(description(e,set.plan||set))}</strong></div>
       ${prev.length?`<details class="tr-details"><summary>В прошлый раз · ${esc(description(e,prev[0],false))}</summary>

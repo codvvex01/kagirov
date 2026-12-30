@@ -152,3 +152,54 @@ test('Local assistant selection respects training permission and excludes local 
   assert.doesNotMatch(JSON.stringify(extra),/private|secret/)
  }finally{state.custom=[];globalThis.fetch=saved}
 })
+
+test('3.4 exercise identities, names, modes, muscles and equipment survive expansion',()=>{
+ const snapshots=data.rows.slice(0,556).map(x=>[x.id,x.name,x.mode,x.group,x.tools])
+ assert.equal(createHash('sha256').update(JSON.stringify(snapshots)).digest('hex'),
+  'c7f3e4bff6109e6589ac944ae5dd27cd4b3827e6416101eab1a1e0713c6c4161')
+ const audit=file('tools/library/review.tsv','utf8').trim().split('\n').slice(1)
+ assert.equal(audit.length,448)
+ assert.equal(new Set(audit.map(x=>x.split('\t')[0])).size,448)
+ assert.equal(audit.filter(x=>x.endsWith('\tдобавлено')).length,313)
+ assert.equal(new Set(data.rows.map(x=>x.name.toLowerCase().replaceAll('ё','е'))).size,data.rows.length)
+})
+test('Every real exercise image has a source, author, allowed license and pinned mirror',()=>{
+ const {sources,frames}=read('media'),used=new Set()
+ for(const x of data.rows.filter(x=>x.photo)){
+  assert.equal(x.media,'ref-'+x.id)
+  const slides=frames[x.media],key=slides[0].ref,m=sources[key]
+  assert.ok(!used.has(key))
+  used.add(key)
+  assert.ok(slides.every(s=>s.ref===key))
+  assert.equal(m.kind,x.photo)
+  assert.ok(['photo','still'].includes(x.photo))
+  assert.ok(m.author&&m.title)
+  assert.match(m.license,/^(CC[- ]BY([- ]SA)?[- ][234]\.[05]|public domain( \(US\))?)$/i)
+  assert.match(m.licenseUrl,/^https:/)
+  assert.match(m.mirror,/\/blob\/[0-9a-f]{40}\//)
+  assert.match(m.source,/^https:/)
+  assert.match(m.sourceDigest,/^[a-f0-9]{64}$/)
+  if(slides.length>1){
+   assert.equal(slides[0].phase,'start')
+   assert.equal(slides.at(-1).phase,'end')
+  }
+ }
+ assert.equal(used.size,Object.keys(sources).length)
+ assert.equal(data.rows.filter(x=>x.photo==='photo').length,manifest.photos)
+ assert.equal(data.rows.filter(x=>x.photo==='still').length,manifest.stills)
+ assert.equal(data.rows.filter(x=>x.media&&!x.photo).length,manifest.illustrated)
+})
+test('Bench press variants carry distinct equipment cues and no substitution by family',()=>{
+ const [barbell,dumbbell,smith]=[0,1,14].map(i=>lib.rows[i])
+ assert.match(barbell.cue,/гриф/)
+ assert.match(dumbbell.cue,/гантел/)
+ assert.match(smith.cue,/стопор/)
+ assert.notEqual(dumbbell.media,barbell.media)
+ assert.ok(!smith.photo)
+})
+test('The offline manifest covers originals, stills and retained fallback files',()=>{
+ const wanted=new Set()
+ for(const slides of Object.values(read('media').frames))for(const slide of slides)
+  for(const [name] of [slide.thumb,slide.standard,slide.full].filter(Boolean))wanted.add(name)
+ assert.deepEqual(new Set(Object.keys(manifest.media)),wanted)
+})

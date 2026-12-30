@@ -12,6 +12,6 @@ export async function suggestions(question,permissions){
  if(/замен|альтернатив/i.test(question)&&items.length)items.splice(1,0,...lib.getExerciseAlternatives(items[0]).slice(0,4))
  return [...new Set(items)].slice(0,6).map((x,i)=>({
   name:x.name,muscle:x.group,equipment:x.equipment,mode:x.mode,
-  ...(!x.local?{reference:x.id,action:lib.tech[x.family][0],...(/техник|выполня/i.test(question)&&i<2?{steps:lib.tech[x.family].slice(1,4)}:{})}:{custom:x.id})
+  ...(!x.local?{reference:x.id,action:lib.tech[x.family][0],...(/техник|выполня/i.test(question)&&i<2?{steps:[x.cue,...lib.tech[x.family].slice(1,4)].filter(Boolean)}:{})}:{custom:x.id})
  }))
 }

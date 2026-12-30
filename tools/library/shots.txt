@@ -1,0 +1,120 @@
+fed-21736251a28ebe61 f1 2 4
+fed-94bb9ae4fbcd26d6 p26 5 7
+fed-b61b23bfc7a486d7 f4 8 9
+fed-f7e601c5553cb933 p27 8 3
+fed-ae5e52bb5c0f4309 f35 0 2
+fed-f9b2c9bfef54d3ac f21 0 4
+fed-45d94106bd20b545 t1551 1 3
+fed-c2156aa92741349f f92 9 10
+fed-b32f51631d23f099 f78 4 6
+fed-71dc7774cd0a32db f79 1 2
+fed-58c6fb4958f7dc37 f48 0 1
+kg-latmach f61 2 0
+fed-55c6e07689851374 f36 0 3
+fed-10686839d92628e5 f64 0 2
+fed-a254c894e3533929 f16 0 2
+kg-lat f47 0 4
+fed-e62327377db86465 f69 10 9
+fed-5b626a6da0e8c8f1 f7 0 2
+fed-2490715d9730be3b f12 0 2
+fed-0c77d209ac952d68 f13 2 3
+fed-5f30d66c13abb0d3 f71 0 1
+fed-6edb7a5269bb85f9 f57 1 0
+fed-c04826207902deb0 f66 1 0
+kg-bandrow p16 0 2
+fed-1ce9a06fc4b290c9 t1198 0 1
+fed-5ed42a422bb04e53 f82 0 1
+fed-cb04287c947b7248 f18 0 2
+fed-c4897cd6bed6c084 f0 0 2
+fed-36f6158913a5612b f40 0 4
+fed-90a570a5ca38ccb9 f41 0 3
+fed-30ebd1a24f274b92 f84 2 4
+fed-f7af96d8812657a7 f17 0 4
+fed-18e6f7198a768010 f87 4 9
+fed-02bba023c04d20f8 f86 0 3
+fed-e68b25c2488899b8 f98 3 5
+fed-2c67a968a2d923a2 f96 3 4
+fed-b3a24519378ad6b1 f83 1 0
+fed-cbb7aa38767e916d f63 0 2
+fed-fc162ccd01e639cc f95 1 0
+fed-0c424bff4cceffa3 p0 0 1
+fed-65940a953d93eb87 f3 5 7
+fed-bce3e3a23128c34b p15 0 2
+fed-b5c618ef49bb7c27 p59 2 3
+fed-2e7eadc747c48f98 t1312 0 1
+fed-37823d7aa4c3c1b7 f90 0 1
+fed-76a66305071601dc f39 0 1
+fed-be010510d9e5199a f5 0 1
+fed-3e9b169b9d12d938 f6 0 2
+fed-096992381864dad2 f30 0 4
+fed-b70d493c55a7130a t1903 0 2
+fed-9b0798a54822cda0 t1366 0 1
+fed-c8f7e55e355fd8f0 f88 1 2
+kg-bulg f20 0 1
+kg-reverse t999 0 2
+fed-1dadc0f42f95cdc8 f53 0 1
+fed-97b390149833508d f50 4 0
+fed-f6ac64a8914a6058 f51 1 9
+fed-cb499e0ccadd687a f52 0 6
+fed-bded6d5f2b33a1cc f2 1 9
+fed-c08a3f61b981cfee p32 0 2
+kg-swing p12 1 2
+fed-05f17f368983bb24 f60 1 7
+fed-933feed1a9d3267d f74 3 1
+fed-6f81c27707aeaa1b f91 0 1
+fed-be580e6628742634 f85 0 1
+fed-8f3db33916b0bc0c t167 0 1
+fed-d05dd5dcfceabbd6 f42 3 6
+fed-74c0ca2fe102c254 p61 3
+fed-c04f8348937f625c p28 1
+fed-057d538ba4ffe744 p14 0 2 3
+fed-735fd6f3628fc88a t1873 3
+fed-63170012355c3d8f p40 1
+fed-27fdca9da9ae3f09 p45 1 4
+fed-703c6969029016d1 f93 0 2
+kg-hipswitch p47 1 4
+fed-da58389200492dce p65 7 9 10
+fed-6ccd21f71b173444 t996 2 3
+fed-030a2024c1689943 t1525 0 1 3
+fed-283ad50b4017ab34 t683 1 2
+fed-11f98ea0c6d67318 t1440 6 7
+kg-pullover-db f27 3 0
+kg-kick-cable f24 0 1
+kg-chest-fly-seat f73 1 0
+kg-pendlay f65 2 3
+kg-leg-wide f54 1 3
+kg-swim-crawl f33 0 3
+kg-bar-split p13 0 1
+kg-band-pull p9 0 2
+kg-bar-bulg p22 0 2
+kg-trxhigh p23 2 3
+kg-stepdown p30 2 4
+kg-one-rdl t1211 4 6
+kg-bandstep p19 1 2
+kg-cuffstretch p43 2
+kg-inchworm p48 0 2 3
+kg-hip-leg p49 3 4
+kg-figure4 p39 2
+kg-pvc-kneel p37 2
+kg-hiptwist p41 2
+kg-rollcalf p50 0 1
+kg-rollham p51 0 1
+kg-rollglute p52 0 1
+kg-bearcrawl t57 2 3
+kg-flutter t235 1 2
+kg-trxcurl t958 0 2
+kg-medv t976 3 5
+kg-forward t984 0 2
+kg-side-step t986 1 4
+kg-medtwist t1089 0 2
+kg-trxoblique t1259 1 2
+kg-trxtri t1266 2 4
+kg-side-swing t1395 0 1
+kg-heels t1411 0 1
+kg-kneechest t1452 5
+kg-landturn t1779 6 8
+kg-landpress t1829 4 8
+kg-bar-back t1830 0 3
+kg-clap t2529 2 3
+kg-v-up t2689 3 5
+kg-ez-upright f99 1 3

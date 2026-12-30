@@ -49,7 +49,7 @@ with sync_playwright() as pw:
  txt('Библиотека упражнений')
  sel('[data-star]').first.click()
  sel('[data-menu]').click()
- txt('Скачать иллюстрации')
+ txt('Скачать изображения')
  # Synthetic storage pressure, corrupt response of matching size, slow transfer, resume
  p.evaluate("""()=>{
   navigator.storage.estimate=async()=>({quota:1,usage:1})
