@@ -141,7 +141,8 @@ function validate(step,p,scope,commit){
   check(fresh?scope.create:typeof target==='string'&&Object.hasOwn(scope.refs,target)&&p.training&&readable(p,'training'))
   const targetId=fresh?null:scope.refs[target]
   check(!targetId||targetId===state.activeId||p.library)
-  return {plan:planChange(c,targetId)}
+  if(scope.registry?.length)check(p.training&&p.library&&readable(p,'training'))
+  return {plan:planChange(c,targetId,state,scope.registry)}
  }
  check(isDate(date),'Проверьте дату действия · '+t.label)
  if(op==='water'){
@@ -308,6 +309,7 @@ export async function mountAgent(node,p,chat,index){
    }
    return
   }
+  if(p.scope.registry)await (await import('../library/search.js?v=kgrv-33-23d6f9f5b18fcd07')).library()
   const parts=prepare(await authorized(p,chat),p.scope,steps)
   box.innerHTML='<span class="eyebrow">План · '+steps.length+'</span><b>'+esc(p.reason)+'</b>'+
    steps.map((s,i)=>preview(s,p.scope,parts[i].plan)).join('')+

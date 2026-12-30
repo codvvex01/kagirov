@@ -10,6 +10,12 @@ files=re.findall('"([^"]+)"',sw.split(']')[0])+re.findall("'([^']+)'",sw.split('
 # The worker, builder and all shipped assets contribute to this release.
 # Changing any of them invalidates the module graph without a manual bump.
 digest=hashlib.sha256(Path(__file__).read_bytes())
+index=json.loads((root/'library/manifest.json').read_text())
+for path,(size,sha) in index['media'].items():
+    assert re.fullmatch(r'[a-f0-9]{20}-(208|640|1080)\.webp',path)
+    data=(root/'library/media'/path).read_bytes()
+    assert len(data)==size and hashlib.sha256(data).hexdigest()==sha
+digest.update((root/'library/manifest.json').read_bytes())
 for name in sorted(files):
     digest.update(name.encode()+b'\0'+hashlib.sha256((root/name).read_bytes()).digest())
 if len(sys.argv)!=3:raise SystemExit('Pass an isolated API URL ending with /v1/')
@@ -20,7 +26,7 @@ api=urlparse('https://stage.invalid/v1/' if same else sys.argv[2])
 assert api.path=='/v1/' and api.hostname and not api.username and not api.password and not api.query and not api.fragment
 assert api.hostname!='kgrv-ai.kagirovvv768.workers.dev' and (api.scheme=='https' or api.scheme=='http' and api.hostname.startswith('127.'))
 digest.update(sys.argv[2].encode())
-version='kgrv-33-test-'+digest.hexdigest()[:16]
+version='kgrv-34-test-'+digest.hexdigest()[:16]
 out.mkdir(parents=True,exist_ok=True)
 (out/'.nojekyll').touch()
 for name in files:
@@ -72,7 +78,7 @@ const pane=""")
     if name in ['backup.js','editor.js']:
         s=s.replace("'FORGE'","'KGRV_AI_TEST'")
     if name=='profile.js':
-        s=s.replace('kgrv · 3.3','kgrv · 3.3 · Тест · отдельные локальные данные')
+        s=s.replace('kgrv · 3.3 · Control Center','kgrv · 3.4 · Exercise Library · Тест')
     s=s.replace('kgrv-33-23d6f9f5b18fcd07',version)
     if name!='sw.js':
         s=re.sub(r"""(['"])(\.{1,2}/[\w/.-]+\.(?:js|css))\1""",lambda m:m[0] if m[2]=='./sw.js' else m[1]+m[2]+'?v='+version+m[1],s)
@@ -96,4 +102,6 @@ integrity={name:'sha256-'+base64.b64encode(hashlib.sha256((out/name).read_bytes(
 worker=out/'sw.js'
 assert 'const INTEGRITY={}' in worker.read_text()
 worker.write_text(worker.read_text().replace('const INTEGRITY={}', 'const INTEGRITY='+json.dumps(integrity,sort_keys=True)))
+shutil.copytree(root/'library/media',out/'library/media',dirs_exist_ok=True)
+shutil.copyfile(root/'library/manifest.json',out/'library/manifest.json')
 print(version,len(files))

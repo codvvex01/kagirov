@@ -1,5 +1,6 @@
 const VERSION='kgrv-33-23d6f9f5b18fcd07'
 const FILES=[
+  "library/redirects.js","library/legacy.js","library/identity.js","library/assistant.js","library/index.json","library/media.json","library/technique.json","library/search.js","library/images.js","library/map.js","library/view.css","library/view.js",
   "policy.js","remote.js",
   "ai/memory-tool.js","ai/context.js","ai/hub.js","ai/memory.js","ai/tools.js","ai/agent.js","ai/access.js","ai/intent.js","ai/diagnostics.js","ai/insights.js","ai/routing.js",
   "update.js","premium.js","premium.css","entitlement.js",
@@ -80,7 +81,7 @@ const documents=new Map()
 const valid=v=>typeof v==='string'&&/^kgrv-[a-z0-9-]{1,72}$/.test(v)
 function asset(path,version=VERSION){
  const url=new URL(path,ROOT)
- if(/\.(html|js|css)$/.test(path))url.searchParams.set('v',version)
+ if(/\.(html|js|css|json)$/.test(path))url.searchParams.set('v',version)
  return url.href
 }
 const resource=path=>new Request(asset(path),{

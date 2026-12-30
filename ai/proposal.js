@@ -153,7 +153,10 @@ export async function mountProposal(node,proposal,chat,index){
   return show(proposal.status==='applied'?'Предложение уже применено.':conflict)
  }
  let plan
- try{plan=planChange(proposal.command,proposal.targetId)}
+ try{
+  if(proposal.registry)await (await import('../library/search.js?v=kgrv-33-23d6f9f5b18fcd07')).library()
+  plan=planChange(proposal.command,proposal.targetId,undefined,proposal.registry)
+ }
  catch(e){return show(failed(e))}
  card.innerHTML=summary(plan,proposal)
  const preview=card.querySelector('[data-preview]'),body=card.querySelector('.aiPlanDetails')
