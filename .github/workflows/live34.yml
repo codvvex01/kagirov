@@ -114,7 +114,11 @@ jobs:
                   expect(p.locator('.ex-page [data-count]')).to_have_text('1516 из 1516',timeout=20000)
                   return r.from_service_worker
               browse()
-              p.wait_for_function('!!navigator.serviceWorker.controller',timeout=90000)
+              # Poll the browser from the runner. wait_for_function uses eval under this Playwright build.
+              for i in range(180):
+                  if p.evaluate('() => Boolean(navigator.serviceWorker.controller)'):break
+                  p.wait_for_timeout(500)
+              else:raise AssertionError('No service worker controller after 90 s')
               info=p.evaluate("""async()=>{
                  const reg=await navigator.serviceWorker.ready
                  return [reg.scope,reg.active.scriptURL,reg.updateViaCache,await caches.keys()]
