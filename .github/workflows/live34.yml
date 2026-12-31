@@ -107,7 +107,7 @@ jobs:
               def browse():
                   r=p.goto(site)
                   assert r.status==200
-                  p.wait_for_selector('#cal')
+                  p.wait_for_selector('#cal, .tr-head, .tr-session')
                   assert ver in p.locator('script[type=module]').get_attribute('src')
                   if not p.get_by_text('Библиотека упражнений',exact=True).count():p.locator('[data-tab="1"]').click()
                   p.get_by_text('Библиотека упражнений',exact=True).first.click()
@@ -128,6 +128,11 @@ jobs:
               if engine=='chromium':
                   assert info[2]=='none'
                   c.set_offline(True)
+                  assert browse()
+                  print('PASS offline restored route',p.url)
+                  p.close()
+                  p=c.new_page()
+                  p.on('pageerror',lambda e:errors.append(str(e)))
                   assert browse()
                   print('PASS offline public app')
               assert not errors,errors
