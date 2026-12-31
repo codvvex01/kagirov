@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {hours,exception,eventsFor,defaultTask,validLife} from '../schedule.js?v=kgrv-33-23d6f9f5b18fcd07'
-import {stamped} from '../daily.js?v=kgrv-33-23d6f9f5b18fcd07'
+import {hours,exception,eventsFor,defaultTask,validLife} from '../schedule.js?v=kgrv-34-9765b59e5250356d'
+import {stamped} from '../daily.js?v=kgrv-34-9765b59e5250356d'
 test('Сон через полночь, разные смещения и пустая запись',()=>{
  assert.equal(hours('2026-03-01T22:30','2026-03-02T06:30'),8)
  assert.equal(hours('2026-03-01T22:30+01:00','2026-03-02T06:30+02:00'),7)

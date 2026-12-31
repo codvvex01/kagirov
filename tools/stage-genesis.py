@@ -78,8 +78,8 @@ const pane=""")
     if name in ['backup.js','editor.js']:
         s=s.replace("'FORGE'","'KGRV_AI_TEST'")
     if name=='profile.js':
-        s=s.replace('kgrv · 3.3 · Control Center','kgrv · 3.4 · Exercise Library · Тест')
-    s=s.replace('kgrv-33-23d6f9f5b18fcd07',version)
+        s=s.replace('kgrv · 3.4 · Exercise Library','kgrv · 3.4 · Exercise Library · Тест')
+    s=s.replace('kgrv-34-9765b59e5250356d',version)
     if name!='sw.js':
         s=re.sub(r"""(['"])(\.{1,2}/[\w/.-]+\.(?:js|css))\1""",lambda m:m[0] if m[2]=='./sw.js' else m[1]+m[2]+'?v='+version+m[1],s)
     b.write_text(s)

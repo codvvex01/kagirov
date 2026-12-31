@@ -1,9 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import * as rights from '../entitlement.js?v=kgrv-33-23d6f9f5b18fcd07'
-import {describe,allows,taskType,plan} from '../entitlement.js?v=kgrv-33-23d6f9f5b18fcd07'
-import {prepare} from '../ai/memory-tool.js?v=kgrv-33-23d6f9f5b18fcd07'
-import {presets} from '../themes.js?v=kgrv-33-23d6f9f5b18fcd07'
+import * as rights from '../entitlement.js?v=kgrv-34-9765b59e5250356d'
+import {describe,allows,taskType,plan} from '../entitlement.js?v=kgrv-34-9765b59e5250356d'
+import {prepare} from '../ai/memory-tool.js?v=kgrv-34-9765b59e5250356d'
+import {presets} from '../themes.js?v=kgrv-34-9765b59e5250356d'
 const receipt={active:true,start:50,end:200}
 test('Cached subscription survives offline and verification error only until the actual deadline',()=>{
  for(const phase of ['checking','error','']){

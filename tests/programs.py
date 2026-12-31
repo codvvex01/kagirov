@@ -23,13 +23,13 @@ with sync_playwright() as pw:
     js("async()=>await navigator.serviceWorker.ready.then(()=>true)")
     p.reload()
     p.wait_for_selector('#cal')
-    families = js("""async()=>Object.fromEntries(Object.entries((await import('./ai/models.js?v=kgrv-33-23d6f9f5b18fcd07')).models)
+    families = js("""async()=>Object.fromEntries(Object.entries((await import('./ai/models.js?v=kgrv-34-9765b59e5250356d')).models)
         .map(([k,v])=>[k,v.map(x=>x[0])]))""")
     app.models[:] = [dict(id=m, efforts=['high']) for family in families.values() for m in family]
     assert len(app.models) == 17
     js("""async()=>{
-      await (await import('./ai/store.js?v=kgrv-33-23d6f9f5b18fcd07')).setToken('test-session')
-      const {state,id,saveMedia,today}=await import('./core.js?v=kgrv-33-23d6f9f5b18fcd07')
+      await (await import('./ai/store.js?v=kgrv-34-9765b59e5250356d')).setToken('test-session')
+      const {state,id,saveMedia,today}=await import('./core.js?v=kgrv-34-9765b59e5250356d')
       const row=structuredClone(state.programs[0].days[0])
       Object.assign(row.exercises[0].sets[0],{done:true,weight:55})
       state.history.push({...row,id:id(),date:today(),started:Date.now(),duration:45,notes:'PRIVATE_NOTE'})
@@ -41,7 +41,7 @@ with sync_playwright() as pw:
     }""")
 
     def snapshot():
-        return js("async()=>(await import('./core.js?v=kgrv-33-23d6f9f5b18fcd07')).state")
+        return js("async()=>(await import('./core.js?v=kgrv-34-9765b59e5250356d')).state")
 
     def send(text=prompt):
         p.fill('.aiComposer textarea', text)
@@ -113,7 +113,7 @@ with sync_playwright() as pw:
     p.reload()
     p.wait_for_selector('#cal')
     assert snapshot() == original
-    assert js("async()=>{const {state,media}=await import('./core.js?v=kgrv-33-23d6f9f5b18fcd07');return (await media(state.photos[0].id)).text()}") == 'sentinel'
+    assert js("async()=>{const {state,media}=await import('./core.js?v=kgrv-34-9765b59e5250356d');return (await media(state.photos[0].id)).text()}") == 'sentinel'
     c.set_offline(False)
     app.family(p,'chatgpt')
     expect(loc('.aiPlan')).to_contain_text('отменены')
@@ -123,15 +123,15 @@ with sync_playwright() as pw:
     app.reply = 'Сообщение без команды'
     send()
     expect(loc('.aiPlan')).to_contain_text('По вашему запросу')
-    js("async()=>await (await import('./ai/store.js?v=kgrv-33-23d6f9f5b18fcd07')).savePrefs('chatgpt',{changes:false})")
+    js("async()=>await (await import('./ai/store.js?v=kgrv-34-9765b59e5250356d')).savePrefs('chatgpt',{changes:false})")
     confirm('[data-apply]')
     expect(loc('.aiPlan')).to_contain_text('Доступ отключён')
     assert snapshot() == original
-    js("async()=>await (await import('./ai/store.js?v=kgrv-33-23d6f9f5b18fcd07')).savePrefs('chatgpt',{changes:true})")
+    js("async()=>await (await import('./ai/store.js?v=kgrv-34-9765b59e5250356d')).savePrefs('chatgpt',{changes:true})")
     other = c.new_page()
     other.goto(app.url)
     other.wait_for_selector('#cal')
-    other.evaluate("""async()=>{const {state,save}=await import('./core.js?v=kgrv-33-23d6f9f5b18fcd07')
+    other.evaluate("""async()=>{const {state,save}=await import('./core.js?v=kgrv-34-9765b59e5250356d')
         state.programs[0].name='Сторонняя правка';await save(true)}""")
     confirm('[data-apply]')
     expect(loc('.aiPlan')).to_contain_text('данные изменились')

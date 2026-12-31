@@ -2,14 +2,14 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync as file} from 'node:fs'
 import {createHash} from 'node:crypto'
-import {createLibrary} from '../library/search.js?v=kgrv-33-23d6f9f5b18fcd07'
-import {identity,comparable} from '../library/identity.js?v=kgrv-33-23d6f9f5b18fcd07'
-import {replacement} from '../library/view.js?v=kgrv-33-23d6f9f5b18fcd07'
-import {catalog,modes,seed,description} from '../catalog.js?v=kgrv-33-23d6f9f5b18fcd07'
-import {validProgram} from '../editor.js?v=kgrv-33-23d6f9f5b18fcd07'
-import {planChange} from '../ai/commands.js?v=kgrv-33-23d6f9f5b18fcd07'
-import {fresh} from '../core.js?v=kgrv-33-23d6f9f5b18fcd07'
-import {volume} from '../stats.js?v=kgrv-33-23d6f9f5b18fcd07'
+import {createLibrary} from '../library/search.js?v=kgrv-34-9765b59e5250356d'
+import {identity,comparable} from '../library/identity.js?v=kgrv-34-9765b59e5250356d'
+import {replacement} from '../library/view.js?v=kgrv-34-9765b59e5250356d'
+import {catalog,modes,seed,description} from '../catalog.js?v=kgrv-34-9765b59e5250356d'
+import {validProgram} from '../editor.js?v=kgrv-34-9765b59e5250356d'
+import {planChange} from '../ai/commands.js?v=kgrv-34-9765b59e5250356d'
+import {fresh} from '../core.js?v=kgrv-34-9765b59e5250356d'
+import {volume} from '../stats.js?v=kgrv-34-9765b59e5250356d'
 const read=f=>JSON.parse(file('library/'+f+'.json'))
 const data=read('index'),lib=createLibrary(data,read('technique')),manifest=read('manifest')
 const first=q=>lib.searchExercises(q)[0]
@@ -116,7 +116,7 @@ test('Exact catalog name inside proposal; no side effects or model-supplied iden
  assert.throws(()=>planChange(command,'',state,[]))
 })
 test('Retired ids redirect to the same record; a manual link requires the matching snapshot and id',async()=>{
- const {signature}=await import('../library/identity.js?v=kgrv-33-23d6f9f5b18fcd07')
+ const {signature}=await import('../library/identity.js?v=kgrv-34-9765b59e5250356d')
  for(const [k,v] of Object.entries(data.redirects)){
   assert.equal(identity({libraryId:k}),v)
   assert.equal(lib.getExerciseById(k),lib.getExerciseById(v))
@@ -128,7 +128,7 @@ test('Retired ids redirect to the same record; a manual link requires the matchi
  assert.equal(identity({...e,name:'Другой вариант'},prefs),undefined)
 })
 test('Portable export enriches known records only; second pass retains ids and snapshots',async()=>{
- const {portable}=await import('../editor.js?v=kgrv-33-23d6f9f5b18fcd07')
+ const {portable}=await import('../editor.js?v=kgrv-34-9765b59e5250356d')
  const p=seed(),snapshot=structuredClone(p)
  const converted=portable(p)
  assert.equal(converted.days[0].exercises[0].libraryId,first('bench press').id)
@@ -137,8 +137,8 @@ test('Portable export enriches known records only; second pass retains ids and s
  assert.ok(validProgram(converted))
 })
 test('Local assistant selection respects training permission and excludes local photos and notes',async()=>{
- const {suggestions}=await import('../library/assistant.js?v=kgrv-33-23d6f9f5b18fcd07')
- const {state}=await import('../core.js?v=kgrv-33-23d6f9f5b18fcd07')
+ const {suggestions}=await import('../library/assistant.js?v=kgrv-34-9765b59e5250356d')
+ const {state}=await import('../core.js?v=kgrv-34-9765b59e5250356d')
  const saved=globalThis.fetch
  globalThis.fetch=async input=>new Response(file('library/'+new URL(input).pathname.split('/').pop()))
  try{

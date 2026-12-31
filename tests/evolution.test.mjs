@@ -3,8 +3,8 @@ import assert from 'node:assert/strict'
 import {blankBook,entry,retrieve} from '../ai/memory.js'
 import {selectData,allows,period,readTool,filterPrefs} from '../ai/tools.js'
 import {historyFor} from '../ai/context.js'
-import {state} from '../core.js?v=kgrv-33-23d6f9f5b18fcd07'
-import {blank} from '../daily.js?v=kgrv-33-23d6f9f5b18fcd07'
+import {state} from '../core.js?v=kgrv-34-9765b59e5250356d'
+import {blank} from '../daily.js?v=kgrv-34-9765b59e5250356d'
 test('Memory is selective, ordered, deduplicated and revocable',()=>{
  const make=(text,priority=1,category='equipment')=>entry({category,priority,text})
  const b={...blankBook(),enabled:true,entries:[make('Лента'),make('Гантели',3),make('Гантели'),make('Каша',3,'food'),{...make('Старое'),updated:1}]}
@@ -43,7 +43,7 @@ test('Compound plan fails closed on invalid fields, duplicates, injected actions
  assert.equal(JSON.stringify(state),before)
 })
 import {rank} from '../ai/routing.js'
-import {models} from '../ai/models.js?v=kgrv-33-23d6f9f5b18fcd07'
+import {models} from '../ai/models.js?v=kgrv-34-9765b59e5250356d'
 test('Routing filters by catalog and vision, uses observed latency, not price',()=>{
  const ids=Object.values(models).flat().map(x=>x[0])
  const a={models:new Map(ids.map(k=>[k,[]])),vision:new Set([ids[15]])}
@@ -77,7 +77,7 @@ test('Latest confirmed value supersedes old notes about same subject',()=>{
  const latest={...old,text:'Режим: вечером',priority:1,updated:old.updated+10}
  assert.deepEqual(retrieve({...blankBook(),enabled:true,entries:[latest,old]}, {},'режим',()=>true).map(x=>x[3]),[latest.text])
 })
-import {readReply} from '../ai/api.js?v=kgrv-33-23d6f9f5b18fcd07'
+import {readReply} from '../ai/api.js?v=kgrv-34-9765b59e5250356d'
 test('Usage is informational, accepts only real token counters',async()=>{
  const sample={choices:[{message:{content:'Ответ'}}],usage:{prompt_tokens:58,completion_tokens:5}}
  assert.deepEqual(await readReply(Response.json(sample),'x',()=>{}),{input:58,output:5})
